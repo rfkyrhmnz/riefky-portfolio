@@ -264,11 +264,11 @@ export function AboutSection({
 
                 {/* Subtle Interactive Hint Pill */}
                 <div
-                  className={`pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#060913]/75 px-3 py-1 font-mono text-[10px] tracking-wider text-slate-300 backdrop-blur-md transition-opacity duration-300 ${
+                  className={`pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#060913]/75 px-3 py-1 font-mono text-[9px] sm:text-[10px] tracking-wider text-slate-300 backdrop-blur-md transition-opacity duration-300 ${
                     isHoveringPortrait ? 'opacity-0' : 'opacity-90'
                   }`}
                 >
-                  ✦ Geser / arahkan kursor untuk efek overlay
+                  ✦ Sentuh / hover untuk efek overlay
                 </div>
               </div>
             </div>
