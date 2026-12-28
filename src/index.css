@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060913;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Topographic contour SVG background patterns (Dark & Light) */
+.bg-topo-dark {
+  background-color: #060913;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.15'%3E%3Cpath d='M-50 120 C 40 60, 140 170, 240 110 S 430 40, 540 115 S 640 160, 680 120'/%3E%3Cpath d='M-50 220 C 60 150, 160 270, 290 210 S 450 130, 560 220 S 650 260, 680 220'/%3E%3Cpath d='M-50 350 C 50 290, 180 420, 310 340 S 470 250, 580 355 S 650 400, 680 350'/%3E%3Cpath d='M-50 480 C 70 410, 190 540, 330 465 S 490 390, 590 485 S 650 520, 680 480'/%3E%3Cellipse cx='140' cy='150' rx='85' ry='58' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='52' ry='33' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='22' ry='14' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='465' cy='435' rx='108' ry='72' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='72' ry='46' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='38' ry='24' transform='rotate(20 465 435)'/%3E%3Cellipse cx='455' cy='140' rx='66' ry='42' transform='rotate(12 455 140)'/%3E%3Cellipse cx='455' cy='140' rx='32' ry='19' transform='rotate(12 455 140)'/%3E%3Cellipse cx='130' cy='450' rx='74' ry='48' transform='rotate(-22 130 450)'/%3E%3Cellipse cx='130' cy='450' rx='36' ry='22' transform='rotate(-22 130 450)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 620px 620px;
+}
+
+.bg-topo-light {
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%230f172a' stroke-opacity='0.065' stroke-width='1.15'%3E%3Cpath d='M-50 120 C 40 60, 140 170, 240 110 S 430 40, 540 115 S 640 160, 680 120'/%3E%3Cpath d='M-50 220 C 60 150, 160 270, 290 210 S 450 130, 560 220 S 650 260, 680 220'/%3E%3Cpath d='M-50 350 C 50 290, 180 420, 310 340 S 470 250, 580 355 S 650 400, 680 350'/%3E%3Cpath d='M-50 480 C 70 410, 190 540, 330 465 S 490 390, 590 485 S 650 520, 680 480'/%3E%3Cellipse cx='140' cy='150' rx='85' ry='58' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='52' ry='33' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='22' ry='14' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='465' cy='435' rx='108' ry='72' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='72' ry='46' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='38' ry='24' transform='rotate(20 465 435)'/%3E%3Cellipse cx='455' cy='140' rx='66' ry='42' transform='rotate(12 455 140)'/%3E%3Cellipse cx='455' cy='140' rx='32' ry='19' transform='rotate(12 455 140)'/%3E%3Cellipse cx='130' cy='450' rx='74' ry='48' transform='rotate(-22 130 450)'/%3E%3Cellipse cx='130' cy='450' rx='36' ry='22' transform='rotate(-22 130 450)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 620px 620px;
+}
+
+/* Lightweight cinema vignette & subtle micro-texture (60fps GPU-friendly, no heavy feTurbulence) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes emberDrift {
+  0%, 100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translate3d(8px, -24px, 0);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--dur, 3.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-ember {
+  animation: emberDrift var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Soft bottom fade mask for portraits */
+.portrait-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* 3D folder perspective helpers */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 108, 246, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 108, 246, 0.8);
+}
