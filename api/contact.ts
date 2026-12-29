@@ -216,7 +216,7 @@ export async function POST(request: Request): Promise<Response> {
         ok: false,
         code: 'MAIL_NOT_CONFIGURED',
         error:
-          'Email delivery is not activated yet. Please configure GMAIL_APP_PASSWORD, RESEND_API_KEY, or WEB3FORMS_ACCESS_KEY in Vercel Environment Variables, or email directly.',
+          'Direct form delivery is temporarily unavailable. Please reach out directly via email below.',
       },
       { status: 503 }
     )
