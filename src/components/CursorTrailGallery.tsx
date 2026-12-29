@@ -33,11 +33,11 @@ const TRAIL_CARDS = [
     metric: 'Real-Time Tracking',
   },
   {
-    title: '3D Metallic VFX',
+    title: 'Kinetic Text GMV',
     tag: 'AFTER EFFECTS',
     gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
     icon: 'sparkles',
-    metric: 'Typography & Lighting',
+    metric: 'Text Motion & Beat Sync',
   },
   {
     title: 'Rack & Route',

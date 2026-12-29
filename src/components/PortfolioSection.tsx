@@ -328,16 +328,20 @@ export function PortfolioSection({
                   <span className="font-mono uppercase tracking-[0.18em] text-slate-400">
                     Primary Tools
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-3.5 py-1.5 font-semibold text-indigo-800 shadow-sm">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#00005B] text-[10px] font-bold text-[#9999FF]">
-                      Ae
-                    </span>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/90 pl-1.5 pr-3.5 py-1 font-semibold text-indigo-900 shadow-sm">
+                    <img
+                      src="/images/logo-after-effects.png"
+                      alt="Adobe After Effects"
+                      className="h-5 w-5 rounded-md object-contain"
+                    />
                     Adobe After Effects
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1.5 font-semibold text-emerald-800 shadow-sm">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#0B2D26] text-[10px] font-bold text-[#2EE59D]">
-                      AM
-                    </span>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 pl-1.5 pr-3.5 py-1 font-semibold text-emerald-900 shadow-sm">
+                    <img
+                      src="/images/logo-alight-motion.png"
+                      alt="Alight Motion"
+                      className="h-5 w-5 rounded-md object-contain"
+                    />
                     Alight Motion
                   </span>
                 </div>

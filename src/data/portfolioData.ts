@@ -172,13 +172,13 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     accent: 'from-slate-900 via-blue-950 to-sky-700',
   },
   {
-    id: 'metallic-vfx-amv',
-    title: '3D Typography & VFX Sequence',
-    category: 'AMV · Motion VFX',
+    id: 'kinetic-text-gmv',
+    title: 'Kinetic Typography GMV',
+    category: 'GMV · Text Motion',
     format: 'Reel',
     description:
-      'Dark atmospheric motion VFX sequence built with glowing metallic 3D typography, directional motion blur, and layered light-ray compositing.',
-    tags: ['AMV', 'After Effects', '3D Typography', 'VFX Compositing'],
+      'High-energy gaming music video combining bold animated typography, beat-synced text transitions, directional blur, and punchy gameplay cuts.',
+    tags: ['GMV', 'After Effects', 'Kinetic Typography', 'Beat Sync'],
     instagramUrl:
       'https://www.instagram.com/reel/C1ejH_frBGR/?knvt=MWtlMGdwNGNoM25yZw==',
     embedUrl: 'https://www.instagram.com/reel/C1ejH_frBGR/embed/',
@@ -200,17 +200,60 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     accent: 'from-slate-900 via-orange-950 to-amber-600',
   },
   {
-    id: 'freefire-velocity-gmv',
-    title: 'Free Fire Velocity & Impact GMV',
-    category: 'GMV · Velocity & FX',
+    id: 'freefire-gmv',
+    title: 'Free Fire Montage GMV',
+    category: 'GMV · Impact & VFX',
     format: 'IGTV',
     description:
-      'High-tempo Free Fire gameplay montage built around tight beat synchronization, velocity ramping, impact shakes, and layered VFX transitions.',
-    tags: ['GMV', 'Alight Motion', 'Velocity Flow', 'Impact VFX'],
+      'Action-packed Free Fire gameplay montage featuring sharp headshot sync, red glow impact overlays, velocity ramping, and energetic transitions.',
+    tags: ['GMV', 'Alight Motion', 'Gameplay Montage', 'Impact VFX'],
     instagramUrl:
       'https://www.instagram.com/tv/CYXZbnepCY3/?jplx=NDhzbDhjNTBxczBk',
     embedUrl: 'https://www.instagram.com/tv/CYXZbnepCY3/embed/',
+    thumbnail: '/images/video-edit-4.jpg',
     accent: 'from-slate-950 via-indigo-950 to-blue-700',
+  },
+  {
+    id: 'workshop-kulit-jagung',
+    title: 'Corn Husk Craft Workshop Recap',
+    category: 'Event Recap · Film Overlay',
+    format: 'Reel',
+    description:
+      'Community workshop recap for UM BBM 2026 in Purworejo Village, edited with warm double-exposure blends, vintage film grain overlays, and smooth narrative pacing.',
+    tags: ['Event Recap', 'Film Overlay', 'Double Exposure', 'UM BBM 2026'],
+    instagramUrl:
+      'https://www.instagram.com/reel/Da9iYxIPcZ2/?knvt=cWo5NTlhNGozd2R3',
+    embedUrl: 'https://www.instagram.com/reel/Da9iYxIPcZ2/embed/',
+    thumbnail: '/images/video-edit-5.jpg',
+    accent: 'from-amber-950 via-stone-900 to-orange-800',
+  },
+  {
+    id: 'workshop-tiedye',
+    title: 'Tie-Dye Workshop Motion Recap',
+    category: 'Event Recap · Motion Graphics',
+    format: 'Reel',
+    description:
+      'Creative community recap video for the Purworejo TPQ tie-dye tote bag workshop, styled with layered social-card motion graphics and smooth camera transitions.',
+    tags: ['Event Recap', 'Motion Graphics', 'UI Card Animation', 'UM BBM 2026'],
+    instagramUrl:
+      'https://www.instagram.com/reel/DbCsYL6Pdzw/?jplx=MWxsb2NxYTN2NndqZA==',
+    embedUrl: 'https://www.instagram.com/reel/DbCsYL6Pdzw/embed/',
+    thumbnail: '/images/video-edit-6.jpg',
+    accent: 'from-slate-900 via-amber-900 to-rose-900',
+  },
+  {
+    id: 'sign-system-proker',
+    title: 'Sign System Project Aftermovie',
+    category: 'Documentary · Motion VFX',
+    format: 'Reel',
+    description:
+      'Closing KKN UM BBM 2026 documentary capturing the village road sign installation, enhanced with glowing directional motion graphics, dynamic masks, and rhythmic cuts.',
+    tags: ['Documentary', 'Motion VFX', 'Masking & Overlays', 'UM BBM 2026'],
+    instagramUrl:
+      'https://www.instagram.com/reel/DbXPdYnPUah/?bqrl=ajV5M3hqbmljMWR2',
+    embedUrl: 'https://www.instagram.com/reel/DbXPdYnPUah/embed/',
+    thumbnail: '/images/video-edit-7.jpg',
+    accent: 'from-sky-950 via-blue-900 to-slate-900',
   },
 ]
 
@@ -290,7 +333,7 @@ export const CAPABILITY_CARDS: CapabilityCard[] = [
     category: 'Motion & VFX',
     level: 'Specialty',
     description:
-      'Custom 3D camera transitions, metallic typography, glow overlays, directional blurs, and layered compositing built in After Effects and Alight Motion.',
-    tags: ['After Effects', 'Alight Motion', '3D Typography', 'VFX Compositing'],
+      'Custom kinetic typography, UI card animations, glow overlays, directional blurs, and layered compositing built in After Effects and Alight Motion.',
+    tags: ['After Effects', 'Alight Motion', 'Kinetic Typography', 'VFX Compositing'],
   },
 ]
