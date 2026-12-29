@@ -12,12 +12,7 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        obsidian: '#060913',
-        royal: {
-          500: '#3b6cf6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-        },
+        obsidian: '#04060c',
       },
       animation: {
         'float-slow': 'floatSlow 6s ease-in-out infinite',

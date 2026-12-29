@@ -4,11 +4,7 @@ import { ArrowUpRight, Play } from 'lucide-react'
 
 type CursorVariant = 'default' | 'link' | 'play' | 'view' | 'open'
 
-interface CustomCursorProps {
-  isLightTheme: boolean
-}
-
-export function CustomCursor({ isLightTheme }: CustomCursorProps) {
+export function CustomCursor() {
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -17,8 +13,8 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
   const rawX = useMotionValue(-100)
   const rawY = useMotionValue(-100)
 
-  const dotX = useSpring(rawX, { stiffness: 750, damping: 42, mass: 0.25 })
-  const dotY = useSpring(rawY, { stiffness: 750, damping: 42, mass: 0.25 })
+  const dotX = useSpring(rawX, { stiffness: 780, damping: 42, mass: 0.22 })
+  const dotY = useSpring(rawY, { stiffness: 780, damping: 42, mass: 0.22 })
 
   const ringX = useSpring(rawX, { stiffness: 280, damping: 28, mass: 0.45 })
   const ringY = useSpring(rawY, { stiffness: 280, damping: 28, mass: 0.45 })
@@ -78,16 +74,16 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
   if (!enabled) return null
 
   const isPill = variant === 'play' || variant === 'view' || variant === 'open'
-  const ringSize = variant === 'link' ? 44 : 30
+  const ringSize = variant === 'link' ? 46 : 32
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[95] hidden md:block">
-      {/* Outer Follower Ring / Contextual Action Pill */}
+      {/* Futuristic Outer Reticle / Action Pill */}
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
           opacity: visible ? 1 : 0,
-          scale: pressed ? 0.88 : 1,
+          scale: pressed ? 0.86 : 1,
         }}
         transition={{ duration: 0.16, ease: 'easeOut' }}
         className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
@@ -97,28 +93,28 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
             key={variant}
             initial={{ scale: 0.72, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase text-white backdrop-blur-md shadow-[0_12px_32px_rgba(37,99,235,0.45)] border ${
+            transition={{ type: 'spring', stiffness: 440, damping: 26 }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase backdrop-blur-xl border ${
               variant === 'play'
-                ? 'bg-blue-600/90 border-sky-300/60'
+                ? 'bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 border-cyan-200/80 shadow-[0_0_28px_rgba(34,211,238,0.65)]'
                 : variant === 'view'
-                  ? 'bg-slate-900/90 border-blue-400/50'
-                  : 'bg-indigo-600/90 border-cyan-300/50'
+                  ? 'bg-[#070b16]/92 text-cyan-200 border-cyan-400/60 shadow-[0_0_24px_rgba(34,211,238,0.45)]'
+                  : 'bg-violet-500/90 text-white border-violet-300/70 shadow-[0_0_24px_rgba(139,92,246,0.55)]'
             }`}
           >
             {variant === 'play' && (
               <>
-                <Play className="w-3 h-3 fill-white" />
+                <Play className="w-3 h-3 fill-slate-950" />
                 Play
               </>
             )}
             {variant === 'view' && (
               <>
                 Preview
-                <ArrowUpRight className="w-3.5 h-3.5 text-sky-300" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-cyan-300" />
               </>
             )}
-            {variant === 'open' && <>Explore</>}
+            {variant === 'open' && <>Inspect</>}
           </motion.div>
         ) : (
           <motion.div
@@ -127,34 +123,32 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
               height: ringSize,
               borderColor:
                 variant === 'link'
-                  ? 'rgba(59, 130, 246, 0.75)'
-                  : isLightTheme
-                    ? 'rgba(15, 23, 42, 0.28)'
-                    : 'rgba(255, 255, 255, 0.32)',
+                  ? 'rgba(34, 211, 238, 0.85)'
+                  : 'rgba(103, 232, 249, 0.35)',
               backgroundColor:
                 variant === 'link'
-                  ? 'rgba(59, 130, 246, 0.10)'
-                  : 'rgba(255, 255, 255, 0)',
+                  ? 'rgba(34, 211, 238, 0.12)'
+                  : 'rgba(34, 211, 238, 0)',
+              boxShadow:
+                variant === 'link'
+                  ? '0 0 20px rgba(34, 211, 238, 0.35)'
+                  : '0 0 0px rgba(34, 211, 238, 0)',
             }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="rounded-full border-[1.5px] backdrop-blur-[1px]"
+            className="rounded-full border-[1.5px]"
           />
         )}
       </motion.div>
 
-      {/* Center Precision Dot */}
+      {/* Neon Precision Dot */}
       <motion.div
         style={{ x: dotX, y: dotY }}
         animate={{
           opacity: visible && !isPill ? 1 : 0,
-          scale: pressed ? 1.5 : variant === 'link' ? 0.65 : 1,
+          scale: pressed ? 1.6 : variant === 'link' ? 0.6 : 1,
         }}
         transition={{ duration: 0.14 }}
-        className={`fixed top-0 left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform ${
-          isLightTheme
-            ? 'bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.6)]'
-            : 'bg-sky-300 shadow-[0_0_10px_rgba(125,211,252,0.85)]'
-        }`}
+        className="fixed top-0 left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.95)] will-change-transform"
       />
     </div>
   )

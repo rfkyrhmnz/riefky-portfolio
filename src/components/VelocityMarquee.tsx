@@ -18,40 +18,39 @@ interface MarqueeItem {
 }
 
 const ROW_MOTION: MarqueeItem[] = [
-  { label: 'Adobe After Effects', logo: '/images/logo-after-effects.png', accent: 'border-indigo-400/30 bg-indigo-500/10 text-indigo-100' },
-  { label: 'Alight Motion', logo: '/images/logo-alight-motion.png', accent: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100' },
-  { label: 'AMV & GMV Editing', icon: 'film', accent: 'border-sky-400/25 bg-white/[0.04] text-slate-200' },
-  { label: 'Motion VFX Compositing', icon: 'sparkles', accent: 'border-blue-400/25 bg-white/[0.04] text-slate-200' },
-  { label: 'Kinetic Typography', icon: 'wand', accent: 'border-amber-400/25 bg-white/[0.04] text-slate-200' },
+  { label: 'Adobe After Effects', logo: '/images/logo-after-effects.png', accent: 'border-indigo-400/35 bg-indigo-500/12 text-indigo-100 shadow-[0_0_18px_rgba(99,102,241,0.16)]' },
+  { label: 'Alight Motion', logo: '/images/logo-alight-motion.png', accent: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-100 shadow-[0_0_18px_rgba(16,185,129,0.16)]' },
+  { label: 'AMV & GMV Editing', icon: 'film', accent: 'border-cyan-400/25 bg-cyan-400/[0.06] text-cyan-100' },
+  { label: 'Motion VFX Compositing', icon: 'sparkles', accent: 'border-violet-400/25 bg-violet-500/[0.08] text-violet-100' },
+  { label: 'Kinetic Typography', icon: 'wand', accent: 'border-amber-400/25 bg-amber-500/[0.07] text-amber-100' },
   { label: 'Velocity & Beat Sync', icon: 'zap', accent: 'border-cyan-400/25 bg-white/[0.04] text-slate-200' },
   { label: 'Event Aftermovies', icon: 'film', accent: 'border-white/15 bg-white/[0.04] text-slate-200' },
 ]
 
 const ROW_DEV: MarqueeItem[] = [
-  { label: 'React & TypeScript', icon: 'code', accent: 'border-sky-400/30 bg-sky-500/10 text-sky-100' },
-  { label: 'Tailwind CSS', icon: 'layers', accent: 'border-cyan-400/25 bg-white/[0.04] text-slate-200' },
-  { label: 'Framer Motion', icon: 'sparkles', accent: 'border-indigo-400/25 bg-white/[0.04] text-slate-200' },
-  { label: 'Full-Stack Web Apps', icon: 'globe', accent: 'border-blue-400/25 bg-white/[0.04] text-slate-200' },
-  { label: 'Vite & Vercel Cloud', icon: 'zap', accent: 'border-white/20 bg-white/[0.05] text-white' },
-  { label: '3D Web Simulation', icon: 'cpu', accent: 'border-teal-400/25 bg-white/[0.04] text-slate-200' },
+  { label: 'React & TypeScript', icon: 'code', accent: 'border-cyan-400/35 bg-cyan-500/10 text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,0.14)]' },
+  { label: 'Tailwind CSS', icon: 'layers', accent: 'border-sky-400/25 bg-white/[0.04] text-slate-200' },
+  { label: 'Framer Motion', icon: 'sparkles', accent: 'border-violet-400/30 bg-violet-500/10 text-violet-100' },
+  { label: 'Full-Stack Web Apps', icon: 'globe', accent: 'border-white/15 bg-white/[0.04] text-slate-200' },
+  { label: 'Vite & Vercel Cloud', icon: 'zap', accent: 'border-cyan-300/25 bg-white/[0.05] text-white' },
+  { label: '3D Web Simulation', icon: 'cpu', accent: 'border-emerald-400/25 bg-white/[0.04] text-slate-200' },
   { label: 'Responsive UI Systems', icon: 'layers', accent: 'border-white/15 bg-white/[0.04] text-slate-200' },
 ]
 
 function ItemIcon({ type }: { type?: MarqueeItem['icon'] }) {
-  const cls = 'w-3.5 h-3.5 text-sky-300 shrink-0'
   switch (type) {
     case 'code':
-      return <Code2 className={cls} />
+      return <Code2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
     case 'film':
       return <Film className="w-3.5 h-3.5 text-amber-300 shrink-0" />
     case 'sparkles':
-      return <Sparkles className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+      return <Sparkles className="w-3.5 h-3.5 text-violet-300 shrink-0" />
     case 'layers':
-      return <Layers className={cls} />
+      return <Layers className="w-3.5 h-3.5 text-sky-300 shrink-0" />
     case 'globe':
-      return <Globe className={cls} />
+      return <Globe className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
     case 'zap':
-      return <Zap className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+      return <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
     case 'cpu':
       return <Cpu className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
     case 'wand':
@@ -77,12 +76,12 @@ function MarqueeRow({ items, baseVelocity }: MarqueeRowProps) {
     damping: 50,
     stiffness: 350,
   })
-  const velocityFactor = useTransform(smoothVelocity, [-2500, 0, 2500], [-3.8, 0, 3.8])
-  const skewX = useTransform(smoothVelocity, [-2500, 0, 2500], [5, 0, -5])
+  const velocityFactor = useTransform(smoothVelocity, [-2500, 0, 2500], [-4.2, 0, 4.2])
+  const skewX = useTransform(smoothVelocity, [-2500, 0, 2500], [6, 0, -6])
 
   useAnimationFrame((_, delta) => {
     const dt = Math.min(delta, 50) / 1000
-    const hoverScale = isHovered ? 0.3 : 1
+    const hoverScale = isHovered ? 0.25 : 1
     let moveBy = directionFactor.current * Math.abs(baseVelocity) * hoverScale * dt
 
     const vf = velocityFactor.get()
@@ -92,7 +91,7 @@ function MarqueeRow({ items, baseVelocity }: MarqueeRowProps) {
       directionFactor.current = baseVelocity > 0 ? 1 : -1
     }
 
-    moveBy += directionFactor.current * Math.abs(vf) * Math.abs(baseVelocity) * 0.65 * dt
+    moveBy += directionFactor.current * Math.abs(vf) * Math.abs(baseVelocity) * 0.7 * dt
 
     let next = baseX.get() + moveBy
     if (next <= -50) next += 50
@@ -116,7 +115,7 @@ function MarqueeRow({ items, baseVelocity }: MarqueeRowProps) {
         {repeated.map((item, idx) => (
           <div
             key={`${item.label}-${idx}`}
-            className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold backdrop-blur-md transition-colors hover:border-blue-400/50 hover:bg-white/[0.08] ${item.accent}`}
+            className={`inline-flex items-center gap-2.5 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold backdrop-blur-xl transition-all hover:border-cyan-300/60 hover:bg-white/[0.08] ${item.accent}`}
           >
             {item.logo ? (
               <img
@@ -138,13 +137,14 @@ function MarqueeRow({ items, baseVelocity }: MarqueeRowProps) {
 export function VelocityMarquee() {
   return (
     <div className="relative mt-20 sm:mt-24 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-6 mb-5 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-slate-400">
-          Creative &amp; Engineering Stack
+      <div className="mx-auto max-w-6xl px-6 mb-5 flex items-center justify-center gap-3">
+        <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-400/60" />
+        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-cyan-200/80">
+          Active Stack &amp; Motion Engines
         </p>
+        <span className="h-px w-12 bg-gradient-to-l from-transparent to-violet-400/60" />
       </div>
 
-      {/* Seamless horizontal edge fade */}
       <div
         className="space-y-3"
         style={{
@@ -154,8 +154,8 @@ export function VelocityMarquee() {
             'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
         }}
       >
-        <MarqueeRow items={ROW_MOTION} baseVelocity={-2.6} />
-        <MarqueeRow items={ROW_DEV} baseVelocity={2.3} />
+        <MarqueeRow items={ROW_MOTION} baseVelocity={-2.8} />
+        <MarqueeRow items={ROW_DEV} baseVelocity={2.4} />
       </div>
     </div>
   )

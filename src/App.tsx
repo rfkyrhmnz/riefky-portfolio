@@ -1,20 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
+import { FuturisticCanvas } from './components/FuturisticCanvas'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
 import { CustomCursor } from './components/CustomCursor'
 import { HeroParallax } from './components/HeroParallax'
-import { AboutSection } from './components/AboutSection'
+import { AboutSection, type PortfolioTab } from './components/AboutSection'
 import { PortfolioTransition } from './components/PortfolioTransition'
 import { PortfolioSection } from './components/PortfolioSection'
-import { CursorTrailGallery } from './components/CursorTrailGallery'
+import { DisciplineSpotlight } from './components/DisciplineSpotlight'
 import { ContactSection } from './components/ContactSection'
-import type { PortfolioTab } from './components/FolderShowcase3D'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home')
-  const [isLightTheme, setIsLightTheme] = useState(false)
-  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('projects')
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('all')
   const lenisRef = useRef<Lenis | null>(null)
 
   // Butter-smooth inertia scroll (Lenis)
@@ -34,7 +33,6 @@ export default function App() {
     }
     rafId = requestAnimationFrame(raf)
 
-    // Smoothly intercept same-page hash links (#contact, etc.)
     const onAnchorClick = (e: MouseEvent) => {
       const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null
       if (!target) return
@@ -56,7 +54,7 @@ export default function App() {
     }
   }, [])
 
-  // Top scroll progress bar
+  // Top plasma scroll progress bar
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -64,17 +62,13 @@ export default function App() {
     restDelta: 0.001,
   })
 
-  // Track active section & switch navbar Dark <-> Light theme smoothly
+  // Track active section cleanly
   useEffect(() => {
     const handleScroll = () => {
       const scrollMid = window.scrollY + window.innerHeight * 0.42
       const portfolioEl = document.getElementById('portfolio')
       const contactEl = document.getElementById('contact')
       const aboutEl = document.getElementById('about')
-
-      if (portfolioEl) {
-        setIsLightTheme(window.scrollY + 120 >= portfolioEl.offsetTop)
-      }
 
       if (contactEl && scrollMid >= contactEl.offsetTop) {
         setActiveSection('contact')
@@ -102,8 +96,8 @@ export default function App() {
     }
   }, [])
 
-  const handleSelectFolderTab = useCallback(
-    (tab: PortfolioTab) => {
+  const handleGoToWork = useCallback(
+    (tab: PortfolioTab = 'all') => {
       setPortfolioTab(tab)
       scrollToSection('portfolio')
     },
@@ -111,47 +105,46 @@ export default function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-[#060913] selection:bg-blue-500 selection:text-white">
-      {/* Subtle micro-texture & top scroll progress line */}
-      <div className="film-grain pointer-events-none fixed inset-0 z-[70] opacity-60" />
+    <div className="relative min-h-screen bg-[#04060c] selection:bg-cyan-400 selection:text-slate-950">
+      {/* Real-Time Interactive 3D Neural Constellation & Plasma Canvas */}
+      <FuturisticCanvas />
+
+      {/* Subtle micro-dot texture & glowing plasma scroll timeline */}
+      <div className="film-grain pointer-events-none fixed inset-0 z-[70] opacity-55" />
       <motion.div
         style={{ scaleX: smoothProgress }}
-        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-500 shadow-[0_0_12px_rgba(59,130,246,0.75)]"
+        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-cyan-400 via-violet-500 to-amber-400 shadow-[0_0_16px_rgba(34,211,238,0.85)]"
       />
 
-      {/* Sleek Floating Pill Navigation */}
+      {/* Futuristic Liquid-Glass HUD Navigation */}
       <FloatingNavbar
         activeSection={activeSection}
-        isLightTheme={isLightTheme}
         onNavigate={scrollToSection}
       />
 
-      {/* Desktop Contextual Custom Cursor */}
-      <CustomCursor isLightTheme={isLightTheme} />
+      {/* Desktop Holographic Custom Cursor */}
+      <CustomCursor />
 
-      <main>
+      <main className="relative z-10">
         {/* 1. Beach Sunset Parallax Hero */}
         <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
-        {/* 2. About, Clean Studio Portrait, Education & Expertise + 3D Archive */}
-        <AboutSection
-          onGoToProjects={() => handleSelectFolderTab('projects')}
-          onSelectFolderTab={handleSelectFolderTab}
-        />
+        {/* 2. Futuristic Orbital Profile Chamber & Velocity Plasma Marquee */}
+        <AboutSection onGoToWork={handleGoToWork} />
 
-        {/* 3. Scroll-Zoom Dark -> Light Transition */}
+        {/* 3. 3D Perspective Cyber Horizon & Scroll-Scrubbed Ribbon */}
         <PortfolioTransition />
 
-        {/* 4. Portfolio Showcase (Web Projects, Video Production, Capabilities) */}
+        {/* 4. 3D HoloCard Motion VFX Theater + Web Engineering Systems */}
         <PortfolioSection
           activeTab={portfolioTab}
           onTabChange={setPortfolioTab}
         />
 
-        {/* 5. Interactive Visual Highlights Canvas */}
-        <CursorTrailGallery />
+        {/* 5. Interactive Holographic Composition Monitor */}
+        <DisciplineSpotlight onSelectTab={handleGoToWork} />
 
-        {/* 6. Client Contact Form & Direct Links */}
+        {/* 6. Dark Liquid-Glass Contact Command Deck & Horizon Footer */}
         <ContactSection />
       </main>
     </div>

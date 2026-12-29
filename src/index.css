@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    background-color: #060913;
+    background-color: #04060c;
   }
 
   html.lenis,
@@ -26,23 +26,46 @@
   }
 }
 
-/* Topographic contour SVG background patterns (Dark & Light) */
-.bg-topo-dark {
-  background-color: #060913;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.15'%3E%3Cpath d='M-50 120 C 40 60, 140 170, 240 110 S 430 40, 540 115 S 640 160, 680 120'/%3E%3Cpath d='M-50 220 C 60 150, 160 270, 290 210 S 450 130, 560 220 S 650 260, 680 220'/%3E%3Cpath d='M-50 350 C 50 290, 180 420, 310 340 S 470 250, 580 355 S 650 400, 680 350'/%3E%3Cpath d='M-50 480 C 70 410, 190 540, 330 465 S 490 390, 590 485 S 650 520, 680 480'/%3E%3Cellipse cx='140' cy='150' rx='85' ry='58' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='52' ry='33' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='22' ry='14' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='465' cy='435' rx='108' ry='72' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='72' ry='46' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='38' ry='24' transform='rotate(20 465 435)'/%3E%3Cellipse cx='455' cy='140' rx='66' ry='42' transform='rotate(12 455 140)'/%3E%3Cellipse cx='455' cy='140' rx='32' ry='19' transform='rotate(12 455 140)'/%3E%3Cellipse cx='130' cy='450' rx='74' ry='48' transform='rotate(-22 130 450)'/%3E%3Cellipse cx='130' cy='450' rx='36' ry='22' transform='rotate(-22 130 450)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 620px 620px;
+/* Futuristic Deep-Space Spatial Grid */
+.bg-cyber-void {
+  background-color: #04060c;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 55%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
 }
 
-.bg-topo-light {
-  background-color: #f8fafc;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%230f172a' stroke-opacity='0.065' stroke-width='1.15'%3E%3Cpath d='M-50 120 C 40 60, 140 170, 240 110 S 430 40, 540 115 S 640 160, 680 120'/%3E%3Cpath d='M-50 220 C 60 150, 160 270, 290 210 S 450 130, 560 220 S 650 260, 680 220'/%3E%3Cpath d='M-50 350 C 50 290, 180 420, 310 340 S 470 250, 580 355 S 650 400, 680 350'/%3E%3Cpath d='M-50 480 C 70 410, 190 540, 330 465 S 490 390, 590 485 S 650 520, 680 480'/%3E%3Cellipse cx='140' cy='150' rx='85' ry='58' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='52' ry='33' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='140' cy='150' rx='22' ry='14' transform='rotate(-16 140 150)'/%3E%3Cellipse cx='465' cy='435' rx='108' ry='72' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='72' ry='46' transform='rotate(20 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='38' ry='24' transform='rotate(20 465 435)'/%3E%3Cellipse cx='455' cy='140' rx='66' ry='42' transform='rotate(12 455 140)'/%3E%3Cellipse cx='455' cy='140' rx='32' ry='19' transform='rotate(12 455 140)'/%3E%3Cellipse cx='130' cy='450' rx='74' ry='48' transform='rotate(-22 130 450)'/%3E%3Cellipse cx='130' cy='450' rx='36' ry='22' transform='rotate(-22 130 450)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 620px 620px;
+/* Subtle cinema scanline overlay */
+.cinema-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
-/* Lightweight cinema vignette & subtle micro-texture (60fps GPU-friendly, no heavy feTurbulence) */
+/* Lightweight micro-dot texture */
 .film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-image: radial-gradient(rgba(186, 230, 253, 0.035) 1px, transparent 0);
   background-size: 24px 24px;
+}
+
+/* Metallic Chrome Text Gradient */
+.text-chrome {
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 38%, #67e8f9 68%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-solar-plasma {
+  background: linear-gradient(110deg, #38bdf8 0%, #818cf8 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 @keyframes twinkle {
@@ -67,6 +90,42 @@
   }
 }
 
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes holoSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .animate-twinkle {
   animation: twinkle var(--dur, 3.5s) ease-in-out var(--delay, 0s) infinite;
 }
@@ -75,22 +134,29 @@
   animation: emberDrift var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
 }
 
+.animate-orbit-slow {
+  animation: orbitSlow 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 18s linear infinite;
+}
+
+.animate-holo-sheen {
+  animation: holoSheen 5.5s ease-in-out infinite;
+}
+
+.animate-eq {
+  animation: eqPulse var(--eq-dur, 0.9s) ease-in-out var(--eq-delay, 0s) infinite;
+  transform-origin: bottom;
+}
+
 /* Soft bottom fade mask for portraits */
 .portrait-fade-mask {
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 68%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 74%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 74%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* 3D folder perspective helpers */
-.perspective-1000 {
-  perspective: 1100px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-/* Hide scrollbars cleanly for horizontal carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -99,17 +165,14 @@
   scrollbar-width: none;
 }
 
-/* Custom sleek scrollbar */
+/* Futuristic Plasma Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #060913;
+  background: #04060c;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 108, 246, 0.45);
+  background: linear-gradient(180deg, #22d3ee, #8b5cf6, #f59e0b);
   border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 108, 246, 0.8);
 }

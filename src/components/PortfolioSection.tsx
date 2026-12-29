@@ -1,10 +1,8 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Code2,
   Copy,
   ExternalLink,
@@ -23,54 +21,60 @@ import {
   type DevProject,
   type VideoEditItem,
 } from '../data/portfolioData'
-import type { PortfolioTab } from './FolderShowcase3D'
+import type { PortfolioTab } from './AboutSection'
 import { Magnetic } from './Magnetic'
+import { HoloCard } from './HoloCard'
 
 interface PortfolioSectionProps {
   activeTab: PortfolioTab
   onTabChange: (tab: PortfolioTab) => void
 }
 
-function ProjectRealPreview({ project }: { project: DevProject }) {
+type VideoSubFilter = 'all' | 'amv-gmv' | 'event'
+
+function ProjectBrowserFrame({ project }: { project: DevProject }) {
   const shortHost = project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-slate-950 flex flex-col">
-      <div className="relative z-10 flex items-center justify-between gap-2 bg-[#0b1020] px-3 py-2 border-b border-white/10">
+    <div className="relative h-full w-full overflow-hidden bg-[#04060c] flex flex-col">
+      <div className="relative z-10 flex items-center justify-between gap-2 bg-[#0b101e] px-3.5 py-2.5 border-b border-cyan-400/15">
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/90" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
+          <span className="h-2.5 w-2.5 rounded-full bg-cyan-400/75" />
+          <span className="h-2.5 w-2.5 rounded-full bg-violet-400/75" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
         </div>
-        <span className="truncate rounded-md bg-white/[0.07] px-2.5 py-0.5 font-mono text-[10px] text-slate-300 max-w-[70%]">
+        <span className="truncate rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-cyan-100/85 max-w-[68%]">
           {shortHost}
         </span>
         <span className="flex items-center gap-1 shrink-0 font-mono text-[9px] text-emerald-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          LIVE
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+          ONLINE
         </span>
       </div>
 
-      <div className="relative flex-1 overflow-hidden bg-[#060913]">
+      <div className="relative flex-1 overflow-hidden bg-[#04060c]">
         <img
           src={project.previewImage}
           alt={`${project.title} preview`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 cinema-scanlines opacity-25" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#04060c]/70 to-transparent" />
       </div>
     </div>
   )
 }
 
-function VideoEditCard({
+function VideoCinemaCard({
   edit,
   idx,
+  featured = false,
   onSelect,
 }: {
   edit: VideoEditItem
   idx: number
+  featured?: boolean
   onSelect: (edit: VideoEditItem) => void
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -98,144 +102,233 @@ function VideoEditCard({
     }
   }
 
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: idx * 0.06 }}
-      whileHover={{ y: -6 }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="group flex flex-col rounded-3xl bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80 transition-shadow hover:shadow-[0_24px_60px_rgba(37,99,235,0.16)]"
+  const mediaFrame = (
+    <div
+      onClick={() => onSelect(edit)}
+      data-cursor="play"
+      className={`relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br ${edit.accent}`}
     >
-      {/* Widescreen Video Thumbnail + Live Silent Hover-Preview */}
-      <div
-        onClick={() => onSelect(edit)}
-        data-cursor="play"
-        className={`relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br ${edit.accent}`}
-      >
-        {edit.thumbnail ? (
-          <>
-            <img
-              src={edit.thumbnail}
-              alt={edit.title}
-              loading="lazy"
-              className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105 ${
-                isPlaying ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-            {shouldLoadVideo && edit.previewVideo && (
-              <video
-                ref={videoRef}
-                src={edit.previewVideo}
-                muted
-                loop
-                playsInline
-                autoPlay
-                onPlaying={() => {
-                  if (isHovered) setIsPlaying(true)
-                }}
-                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
-                  isHovered && isPlaying ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            )}
-            <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060913]/75 via-[#060913]/15 to-black/25 transition-opacity duration-300 ${
-                isHovered && isPlaying ? 'opacity-45' : 'opacity-100'
-              }`}
-            />
-          </>
-        ) : (
-          <div className="relative h-full w-full flex flex-col items-center justify-center p-6 text-white">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-sky-200 backdrop-blur-md">
-              <Sparkles className="w-3 h-3" />
-              Motion VFX Edit
-            </span>
-            <p className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              {edit.title}
-            </p>
-          </div>
-        )}
-
-        {/* Top Badges */}
-        <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-white">
-          <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur-md border border-white/15">
-            {edit.category}
-          </span>
-          <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur-md border border-white/15">
-            Instagram {edit.format}
-          </span>
-        </div>
-
-        {/* Live Preview Active Indicator */}
-        {edit.previewVideo && (
-          <div
-            className={`pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md transition-all duration-300 ${
-              isHovered && isPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'
+      {edit.thumbnail ? (
+        <>
+          <img
+            src={edit.thumbnail}
+            alt={edit.title}
+            loading="lazy"
+            className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105 ${
+              isPlaying ? 'opacity-0' : 'opacity-100'
             }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Live Preview
-          </div>
-        )}
+          />
+          {shouldLoadVideo && edit.previewVideo && (
+            <video
+              ref={videoRef}
+              src={edit.previewVideo}
+              muted
+              loop
+              playsInline
+              autoPlay
+              onPlaying={() => {
+                if (isHovered) setIsPlaying(true)
+              }}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+                isHovered && isPlaying ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+          <div className="pointer-events-none absolute inset-0 cinema-scanlines opacity-30" />
+          <div
+            className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060c]/85 via-[#04060c]/15 to-black/30 transition-opacity duration-300 ${
+              isHovered && isPlaying ? 'opacity-35' : 'opacity-100'
+            }`}
+          />
+        </>
+      ) : (
+        <div className="relative h-full w-full flex flex-col items-center justify-center p-6 text-white">
+          <Sparkles className="w-5 h-5 text-cyan-300" />
+          <p className="mt-2 font-display text-xl font-bold">{edit.title}</p>
+        </div>
+      )}
 
-        {/* Centered Play Overlay Button (fades softly when live clip plays) */}
+      {/* Top HUD Meta Pills */}
+      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-white">
+        <span className="rounded-lg bg-black/65 px-2.5 py-1 backdrop-blur-md border border-cyan-300/25 text-cyan-100">
+          {edit.category}
+        </span>
+        <span className="rounded-lg bg-black/65 px-2.5 py-1 backdrop-blur-md border border-white/15 text-slate-200">
+          {edit.format}
+        </span>
+      </div>
+
+      {/* Live Preview Active Indicator with Animated Neon Equalizer */}
+      {edit.previewVideo && (
         <div
-          className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
-            isHovered && isPlaying ? 'opacity-0' : 'opacity-100'
+          className={`pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border border-cyan-300/45 bg-black/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-200 backdrop-blur-md shadow-[0_0_16px_rgba(34,211,238,0.3)] transition-all duration-300 ${
+            isHovered && isPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'
           }`}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:bg-blue-600 group-hover:border-blue-400">
-            <Play className="w-5 h-5 fill-white ml-0.5" />
+          <span className="flex items-end gap-0.5 h-2.5">
+            {[0.6, 1, 0.45, 0.9].map((h, i) => (
+              <span
+                key={i}
+                style={
+                  {
+                    height: `${Math.round(h * 100)}%`,
+                    '--eq-dur': `${0.55 + i * 0.12}s`,
+                    '--eq-delay': `${i * 0.08}s`,
+                  } as CSSProperties
+                }
+                className="w-0.5 rounded-full bg-cyan-300 animate-eq"
+              />
+            ))}
+          </span>
+          Live Preview
+        </div>
+      )}
+
+      {/* Centered Holographic Play Orb */}
+      <div
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
+          isHovered && isPlaying ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-cyan-300/55 bg-black/55 text-cyan-200 backdrop-blur-md shadow-[0_0_28px_rgba(34,211,238,0.35)] transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-violet-500 group-hover:text-slate-950 group-hover:border-cyan-200">
+          <Play className="w-5 h-5 fill-current ml-0.5" />
+        </div>
+      </div>
+    </div>
+  )
+
+  if (featured) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55 }}
+      >
+        <HoloCard
+          tiltStrength={3}
+          glowColor="rgba(34, 211, 238, 0.22)"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="group shadow-[0_24px_75px_rgba(0,0,0,0.65)]"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center p-4 sm:p-6">
+            <div className="lg:col-span-7">{mediaFrame}</div>
+
+            <div className="lg:col-span-5 flex flex-col justify-between px-1 sm:px-2 py-1">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-cyan-200">
+                  <Sparkles className="w-3 h-3" />
+                  Featured Reel
+                </span>
+                <h4 className="mt-3.5 font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-cyan-200 transition-colors">
+                  {edit.title}
+                </h4>
+                <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {edit.description}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {edit.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+                <Magnetic strength={0.18}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(edit)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-[0_0_26px_rgba(34,211,238,0.4)] transition-all hover:brightness-110 active:scale-95"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-slate-950" />
+                    Watch Edit
+                  </button>
+                </Magnetic>
+                <a
+                  href={edit.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-300/60 hover:text-cyan-200"
+                >
+                  Instagram
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </HoloCard>
+      </motion.div>
+    )
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
+      className="h-full"
+    >
+      <HoloCard
+        tiltStrength={5}
+        glowColor="rgba(139, 92, 246, 0.2)"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className="group shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
+      >
+        <div className="flex h-full flex-col p-3.5 sm:p-4">
+          {mediaFrame}
+
+          <div className="flex flex-1 flex-col pt-4 px-1">
+            <h4 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
+              {edit.title}
+            </h4>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed flex-1">
+              {edit.description}
+            </p>
+
+            <div className="mt-3.5 flex flex-wrap gap-1.5">
+              {edit.tags.slice(0, 3).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-slate-300"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-4 pt-3.5 border-t border-white/[0.08] flex items-center justify-between gap-2">
+              <Magnetic strength={0.18}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(edit)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-2 text-xs font-bold text-cyan-200 transition-all hover:bg-gradient-to-r hover:from-cyan-400 hover:to-violet-500 hover:text-slate-950 hover:border-transparent active:scale-95"
+                >
+                  <Play className="w-3 h-3 fill-current" />
+                  Watch Edit
+                </button>
+              </Magnetic>
+              <a
+                href={edit.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+              >
+                Instagram
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Card Details */}
-      <div className="flex flex-1 flex-col pt-4 px-1">
-        <h3 className="font-display text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">
-          {edit.title}
-        </h3>
-        <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">
-          {edit.description}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {edit.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-          <Magnetic strength={0.18}>
-            <button
-              type="button"
-              onClick={() => onSelect(edit)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.35)] transition-all hover:brightness-110 active:scale-95"
-            >
-              <Play className="w-3.5 h-3.5 fill-white" />
-              Watch Edit
-            </button>
-          </Magnetic>
-
-          <a
-            href={edit.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
-          >
-            Instagram
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-    </motion.article>
+      </HoloCard>
+    </motion.div>
   )
 }
 
@@ -243,17 +336,11 @@ export function PortfolioSection({
   activeTab,
   onTabChange,
 }: PortfolioSectionProps) {
-  const carouselRef = useRef<HTMLDivElement>(null)
+  const [videoFilter, setVideoFilter] = useState<VideoSubFilter>('all')
   const [selectedProject, setSelectedProject] = useState<DevProject | null>(null)
   const [selectedVideo, setSelectedVideo] = useState<VideoEditItem | null>(null)
   const [modalMode, setModalMode] = useState<'overview' | 'live'>('overview')
   const [copiedUrl, setCopiedUrl] = useState(false)
-
-  const scrollCarousel = (dir: 'left' | 'right') => {
-    if (!carouselRef.current) return
-    const offset = dir === 'left' ? -380 : 380
-    carouselRef.current.scrollBy({ left: offset, behavior: 'smooth' })
-  }
 
   const handleOpenProject = (
     project: DevProject,
@@ -270,44 +357,51 @@ export function PortfolioSection({
       setCopiedUrl(true)
       setTimeout(() => setCopiedUrl(false), 1800)
     } catch {
-      // Ignore clipboard failures in restricted contexts
+      // Ignore clipboard failures
     }
   }
 
-  const tabs: { id: PortfolioTab; label: string; shortLabel: string; badge: string }[] = [
-    { id: 'projects', label: 'Web Projects', shortLabel: 'Web', badge: String(DEV_PROJECTS.length) },
-    { id: 'videos', label: 'Motion & VFX', shortLabel: 'VFX', badge: String(VIDEO_EDITS.length) },
-    { id: 'skills', label: 'Capabilities', shortLabel: 'Skills', badge: String(CAPABILITY_CARDS.length) },
+  const filteredVideos = VIDEO_EDITS.filter((v) => {
+    if (videoFilter === 'all') return true
+    if (videoFilter === 'amv-gmv') {
+      return v.category.includes('GMV') || v.category.includes('AMV')
+    }
+    return v.category.includes('Event') || v.category.includes('Documentary')
+  })
+
+  const showVideos = activeTab === 'all' || activeTab === 'videos'
+  const showProjects = activeTab === 'all' || activeTab === 'projects'
+  const showSkills = activeTab === 'all' || activeTab === 'skills'
+
+  const tabs: { id: PortfolioTab; label: string; count?: string }[] = [
+    { id: 'all', label: 'All Work' },
+    { id: 'videos', label: 'Motion & VFX', count: String(VIDEO_EDITS.length) },
+    { id: 'projects', label: 'Web Apps', count: String(DEV_PROJECTS.length) },
+    { id: 'skills', label: 'Capabilities', count: String(CAPABILITY_CARDS.length) },
   ]
 
   return (
     <section
       id="portfolio"
-      className="relative bg-topo-light text-slate-900 pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden"
+      className="relative z-10 bg-cyber-void/90 text-white py-20 sm:py-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-blue-600">
-            Featured Work
-          </p>
-          <h2 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-            Portfolio
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-600">
-            A curated showcase of deployed web applications, Motion VFX AMV/GMV edits, and core capabilities.
-          </p>
-        </motion.div>
+      <div className="pointer-events-none absolute top-28 left-[-12%] h-[440px] w-[440px] rounded-full bg-cyan-500/[0.08] blur-[155px]" />
+      <div className="pointer-events-none absolute bottom-32 right-[-12%] h-[460px] w-[460px] rounded-full bg-violet-600/[0.1] blur-[160px]" />
 
-        {/* Tab Switcher */}
-        <div className="mt-9 flex justify-center">
-          <div className="grid grid-cols-3 w-full max-w-2xl rounded-2xl bg-white p-2 shadow-[0_14px_45px_rgba(15,23,42,0.09)] border border-slate-200/80">
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
+        {/* Top Futuristic Showcase Header + Plasma Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-cyan-400/15">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-cyan-300">
+              Featured Archive
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+              <span className="text-chrome">Motion Reels &amp;</span>{' '}
+              <span className="text-solar-plasma">Web Systems</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-cyan-400/20 bg-[#080d1a]/90 p-1.5 backdrop-blur-xl">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -315,279 +409,336 @@ export function PortfolioSection({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-3 px-2 text-xs sm:text-sm font-bold transition-colors ${
-                    isActive ? 'text-white' : 'text-slate-700 hover:text-blue-600'
+                  className={`relative inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-[13px] font-semibold transition-colors ${
+                    isActive ? 'text-slate-950' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {isActive && (
-                    <motion.div
-                      layoutId="portfolioActiveTab"
-                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] shadow-[0_8px_24px_rgba(37,99,235,0.38)]"
+                    <motion.span
+                      layoutId="cyberWorkFilterPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 shadow-[0_0_22px_rgba(34,211,238,0.45)]"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    {tab.id === 'projects' && <Code2 className="w-4 h-4" />}
-                    {tab.id === 'videos' && <Film className="w-4 h-4" />}
-                    {tab.id === 'skills' && <Layers className="w-4 h-4" />}
-                    <span className="hidden sm:inline">{tab.label}</span>
-                    <span className="sm:hidden">{tab.shortLabel}</span>
-                  </span>
-                  <span
-                    className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[10px] ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
+                  <span className="relative z-10">{tab.label}</span>
+                  {tab.count && (
+                    <span
+                      className={`relative z-10 rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+                        isActive
+                          ? 'bg-slate-950/20 text-slate-950 font-bold'
+                          : 'bg-white/[0.08] text-slate-400'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  )}
                 </button>
               )
             })}
           </div>
         </div>
 
-        {/* Tab Panels */}
-        <div className="relative mt-12">
-          <AnimatePresence mode="wait">
-            {/* TAB 1: WEB PROJECTS */}
-            {activeTab === 'projects' && (
-              <motion.div
-                key="projects"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4 }}
-                className="relative"
-              >
-                <button
-                  type="button"
-                  onClick={() => scrollCarousel('left')}
-                  aria-label="Previous project"
-                  className="hidden lg:flex absolute -left-5 top-1/2 z-20 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_10px_28px_rgba(37,99,235,0.45)] transition-transform hover:scale-110 active:scale-95"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollCarousel('right')}
-                  aria-label="Next project"
-                  className="hidden lg:flex absolute -right-5 top-1/2 z-20 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_10px_28px_rgba(37,99,235,0.45)] transition-transform hover:scale-110 active:scale-95"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
+        <div className="mt-12 space-y-20 sm:space-y-24">
+          {/* SECTION A: MOTION & VFX CINEMA THEATER */}
+          {showVideos && (
+            <div>
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+                    <Film className="w-6 h-6 text-cyan-400" />
+                    Motion &amp; VFX Theater
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-indigo-500/12 pl-1.5 pr-3 py-1 text-[11px] font-semibold text-indigo-100">
+                      <img
+                        src="/images/logo-after-effects.png"
+                        alt="Adobe After Effects"
+                        className="h-4 w-4 rounded object-contain"
+                      />
+                      After Effects
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/12 pl-1.5 pr-3 py-1 text-[11px] font-semibold text-emerald-100">
+                      <img
+                        src="/images/logo-alight-motion.png"
+                        alt="Alight Motion"
+                        className="h-4 w-4 rounded object-contain"
+                      />
+                      Alight Motion
+                    </span>
+                  </div>
+                </div>
 
-                <div
-                  ref={carouselRef}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
-                >
-                  {DEV_PROJECTS.map((project, idx) => (
-                    <motion.article
-                      key={project.id}
-                      initial={{ opacity: 0, y: 28 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: idx * 0.1 }}
-                      whileHover={{ y: -8 }}
-                      className="group relative flex flex-col rounded-3xl bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80 transition-shadow hover:shadow-[0_24px_60px_rgba(37,99,235,0.16)]"
+                {/* Sub-category filter pills */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { id: 'all', label: `All (${VIDEO_EDITS.length})` },
+                      { id: 'amv-gmv', label: 'AMV & GMV (4)' },
+                      { id: 'event', label: 'Event & Aftermovie (3)' },
+                    ] as { id: VideoSubFilter; label: string }[]
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setVideoFilter(f.id)}
+                      className={`rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition-all ${
+                        videoFilter === f.id
+                          ? 'border-cyan-400/60 bg-cyan-400/15 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)]'
+                          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white'
+                      }`}
                     >
-                      <div
-                        onClick={() => handleOpenProject(project, 'overview')}
-                        data-cursor="view"
-                        className="relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 shadow-inner"
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {videoFilter === 'all' && filteredVideos.length > 0 && (
+                  <VideoCinemaCard
+                    edit={filteredVideos[0]}
+                    idx={0}
+                    featured
+                    onSelect={setSelectedVideo}
+                  />
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {(videoFilter === 'all' ? filteredVideos.slice(1) : filteredVideos).map(
+                    (edit, idx) => (
+                      <VideoCinemaCard
+                        key={edit.id}
+                        edit={edit}
+                        idx={idx}
+                        onSelect={setSelectedVideo}
+                      />
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SECTION B: WEB ENGINEERING 3D HOLOGRAPHIC STAGE */}
+          {showProjects && (
+            <div>
+              <div className="mb-8">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+                  <Code2 className="w-6 h-6 text-violet-400" />
+                  Web Engineering Systems
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-400">
+                  Production web applications engineered with live cloud deployment and interactive previews.
+                </p>
+              </div>
+
+              <div className="space-y-7 sm:space-y-9">
+                {DEV_PROJECTS.map((project, idx) => {
+                  const isReversed = idx % 2 === 1
+                  return (
+                    <motion.div
+                      key={project.id}
+                      initial={{ opacity: 0, y: 26 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.55 }}
+                    >
+                      <HoloCard
+                        tiltStrength={3}
+                        glowColor={
+                          idx % 2 === 0
+                            ? 'rgba(34, 211, 238, 0.2)'
+                            : 'rgba(139, 92, 246, 0.22)'
+                        }
+                        className="group shadow-[0_24px_70px_rgba(0,0,0,0.58)]"
                       >
-                        <ProjectRealPreview project={project} />
-
-                        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#060913]/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              handleOpenProject(project, 'live')
-                            }}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-blue-500 transition-colors"
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-4 sm:p-6">
+                          {/* Browser Preview Deck (7 cols) */}
+                          <div
+                            onClick={() => handleOpenProject(project, 'live')}
+                            data-cursor="view"
+                            className={`lg:col-span-7 relative h-60 sm:h-80 w-full cursor-pointer overflow-hidden rounded-2xl border border-cyan-400/20 shadow-inner ${
+                              isReversed ? 'lg:order-2' : 'lg:order-1'
+                            }`}
                           >
-                            <Globe className="w-3.5 h-3.5" />
-                            Live Preview
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              handleOpenProject(project, 'overview')
-                            }}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-slate-900 shadow-lg hover:bg-slate-100 transition-colors"
+                            <ProjectBrowserFrame project={project} />
+                            <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-[#04060c]/60 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handleOpenProject(project, 'live')
+                                }}
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.5)] hover:brightness-110 transition-all"
+                              >
+                                <Globe className="w-3.5 h-3.5" />
+                                Live Preview
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handleOpenProject(project, 'overview')
+                                }}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-black/75 px-4 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-cyan-300 transition-colors"
+                              >
+                                <Monitor className="w-3.5 h-3.5 text-cyan-300" />
+                                Details
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Details Column (5 cols) */}
+                          <div
+                            className={`lg:col-span-5 flex flex-col justify-between px-1 ${
+                              isReversed ? 'lg:order-1' : 'lg:order-2'
+                            }`}
                           >
-                            <Monitor className="w-3.5 h-3.5 text-blue-600" />
-                            Details
-                          </button>
-                        </div>
-                      </div>
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-200">
+                                  {project.category}
+                                </span>
+                                <span className="font-mono text-[11px] text-slate-400">
+                                  {project.hostBadge} · {project.year}
+                                </span>
+                              </div>
 
-                      <div className="flex flex-1 flex-col pt-4 px-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-600">
-                            {project.category}
-                          </span>
-                          <span className="font-mono text-[11px] text-slate-400">
-                            {project.hostBadge}
-                          </span>
-                        </div>
+                              <h4 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-cyan-200 transition-colors">
+                                {project.title}
+                              </h4>
+                              <p className="mt-1 text-xs font-mono text-violet-300">
+                                {project.subtitle}
+                              </p>
+                              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                {project.shortDescription}
+                              </p>
 
-                        <h3 className="mt-2.5 font-display text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">
-                          {project.title}
-                        </h3>
+                              <ul className="mt-4 space-y-1.5">
+                                {project.highlights.slice(0, 2).map((h) => (
+                                  <li
+                                    key={h}
+                                    className="flex items-start gap-2 text-xs text-slate-400"
+                                  >
+                                    <Check className="w-3.5 h-3.5 shrink-0 mt-0.5 text-cyan-400" />
+                                    <span>{h}</span>
+                                  </li>
+                                ))}
+                              </ul>
 
-                        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 line-clamp-3">
-                          {project.shortDescription}
-                        </p>
+                              <div className="mt-4 flex flex-wrap gap-1.5">
+                                {project.techStack.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
 
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {project.techStack.slice(0, 3).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <Magnetic strength={0.18}>
+                            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+                              <Magnetic strength={0.18}>
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenProject(project, 'live')}
+                                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.38)] transition-all hover:brightness-110 active:scale-95"
+                                >
+                                  <Globe className="w-3.5 h-3.5" />
+                                  Live Preview
+                                </button>
+                              </Magnetic>
                               <button
                                 type="button"
                                 onClick={() => handleOpenProject(project, 'overview')}
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.35)] transition-all hover:brightness-110 active:scale-95"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-300/60 hover:text-cyan-200"
                               >
                                 Details
                                 <ArrowRight className="w-3.5 h-3.5" />
                               </button>
-                            </Magnetic>
-                            <button
-                              type="button"
-                              onClick={() => handleOpenProject(project, 'live')}
-                              title="Open interactive website preview"
-                              className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50/70 px-2.5 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
-                            >
-                              <Globe className="w-3.5 h-3.5" />
-                              <span className="hidden sm:inline">Preview</span>
-                            </button>
+                              <a
+                                href={project.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:text-white hover:border-white/25"
+                              >
+                                Visit
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            </div>
                           </div>
-
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
-                          >
-                            Visit
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
                         </div>
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
-              </motion.div>
-            )}
+                      </HoloCard>
+                    </motion.div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
-            {/* TAB 2: MOTION & VFX (REAL AMV / GMV EDITS!) */}
-            {activeTab === 'videos' && (
-              <motion.div
-                key="videos"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4 }}
-                className="space-y-6"
-              >
-                <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs">
-                  <span className="font-mono uppercase tracking-[0.18em] text-slate-400">
-                    Primary Tools
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/90 pl-1.5 pr-3.5 py-1 font-semibold text-indigo-900 shadow-sm">
-                    <img
-                      src="/images/logo-after-effects.png"
-                      alt="Adobe After Effects"
-                      className="h-5 w-5 rounded-md object-contain"
-                    />
-                    Adobe After Effects
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 pl-1.5 pr-3.5 py-1 font-semibold text-emerald-900 shadow-sm">
-                    <img
-                      src="/images/logo-alight-motion.png"
-                      alt="Alight Motion"
-                      className="h-5 w-5 rounded-md object-contain"
-                    />
-                    Alight Motion
-                  </span>
-                </div>
+          {/* SECTION C: CAPABILITIES REACTOR GRID */}
+          {showSkills && (
+            <div>
+              <div className="mb-8">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+                  <Layers className="w-6 h-6 text-cyan-400" />
+                  Core Capabilities
+                </h3>
+              </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-                  {VIDEO_EDITS.map((edit, idx) => (
-                    <VideoEditCard
-                      key={edit.id}
-                      edit={edit}
-                      idx={idx}
-                      onSelect={setSelectedVideo}
-                    />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-            {/* TAB 3: CAPABILITIES */}
-            {activeTab === 'skills' && (
-              <motion.div
-                key="skills"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-6"
-              >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                 {CAPABILITY_CARDS.map((card, idx) => (
                   <motion.div
                     key={card.id}
-                    initial={{ opacity: 0, y: 22 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: idx * 0.08 }}
-                    whileHover={{ y: -5 }}
-                    className="rounded-3xl bg-white p-6 shadow-[0_14px_40px_rgba(15,23,42,0.07)] border border-slate-200/80"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06 }}
+                    className="h-full"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
-                        {card.category}
-                      </span>
-                      <span className="font-mono text-xs text-slate-400">
-                        {card.level}
-                      </span>
-                    </div>
+                    <HoloCard
+                      tiltStrength={4.5}
+                      glowColor={
+                        idx % 2 === 0
+                          ? 'rgba(34, 211, 238, 0.2)'
+                          : 'rgba(139, 92, 246, 0.22)'
+                      }
+                    >
+                      <div className="p-6">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-200">
+                            {card.category}
+                          </span>
+                          <span className="font-mono text-[11px] text-violet-300">
+                            {card.level}
+                          </span>
+                        </div>
 
-                    <h3 className="mt-4 font-display text-xl font-extrabold text-slate-900">
-                      {card.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {card.description}
-                    </p>
+                        <h4 className="mt-4 font-display text-xl font-bold text-white">
+                          {card.name}
+                        </h4>
+                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-400">
+                          {card.description}
+                        </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {card.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {card.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </HoloCard>
                   </motion.div>
                 ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -599,36 +750,36 @@ export function PortfolioSection({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060913]/75 p-3 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#02040a]/85 p-3 sm:p-6 backdrop-blur-xl"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 18 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-[0_30px_90px_rgba(0,0,0,0.45)] border border-slate-200"
+              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#080d1a] text-white shadow-[0_30px_100px_rgba(0,0,0,0.75),0_0_40px_rgba(34,211,238,0.12)] border border-cyan-400/25"
             >
-              <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-4 sm:px-6 py-3.5 sm:py-4 backdrop-blur-md">
+              <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#080d1a]/95 px-4 sm:px-6 py-3.5 sm:py-4 backdrop-blur-md">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-blue-600">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
                     {selectedProject.category} · {selectedProject.year}
                   </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                     {selectedProject.title}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                  <div className="inline-flex rounded-xl bg-white/[0.06] p-1 border border-white/10">
                     <button
                       type="button"
                       onClick={() => setModalMode('overview')}
                       className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                         modalMode === 'overview'
-                          ? 'bg-white text-blue-600 shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-slate-950 shadow-sm'
+                          : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       Overview
@@ -638,8 +789,8 @@ export function PortfolioSection({
                       onClick={() => setModalMode('live')}
                       className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                         modalMode === 'live'
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 shadow-sm'
+                          : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       <Globe className="w-3.5 h-3.5" />
@@ -651,7 +802,7 @@ export function PortfolioSection({
                     type="button"
                     onClick={() => setSelectedProject(null)}
                     aria-label="Close modal"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -661,25 +812,25 @@ export function PortfolioSection({
               <div className="p-4 sm:p-6">
                 {modalMode === 'overview' ? (
                   <>
-                    <div className="h-56 sm:h-80 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                      <ProjectRealPreview project={selectedProject} />
+                    <div className="h-56 sm:h-80 w-full overflow-hidden rounded-2xl border border-cyan-400/20">
+                      <ProjectBrowserFrame project={selectedProject} />
                     </div>
 
-                    <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-600">
+                    <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-300">
                       {selectedProject.fullDescription}
                     </p>
 
                     <div className="mt-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
                         Key Highlights
                       </p>
                       <ul className="mt-2.5 space-y-2">
                         {selectedProject.highlights.map((h) => (
                           <li
                             key={h}
-                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                            className="flex items-start gap-2.5 text-sm text-slate-300"
                           >
-                            <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                            <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-400/20 text-cyan-300">
                               <Check className="w-3 h-3" />
                             </span>
                             <span>{h}</span>
@@ -692,7 +843,7 @@ export function PortfolioSection({
                       {selectedProject.techStack.map((t) => (
                         <span
                           key={t}
-                          className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700"
+                          className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200"
                         >
                           {t}
                         </span>
@@ -701,7 +852,7 @@ export function PortfolioSection({
                   </>
                 ) : (
                   <div className="space-y-3">
-                    <div className="relative h-[300px] sm:h-[430px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
+                    <div className="relative h-[300px] sm:h-[430px] w-full overflow-hidden rounded-2xl border border-cyan-400/25 bg-slate-950">
                       <iframe
                         src={selectedProject.url}
                         title={selectedProject.title}
@@ -709,25 +860,26 @@ export function PortfolioSection({
                         loading="lazy"
                       />
                     </div>
-                    <p className="text-xs text-slate-500">
-                      If the embedded preview is restricted by your browser, use <strong>Visit Live Website</strong> below to open it directly in a new tab.
+                    <p className="text-xs text-slate-400">
+                      If the embedded preview is restricted by your browser, use{' '}
+                      <strong className="text-white">Visit Live Website</strong> below to open it directly in a new tab.
                     </p>
                   </div>
                 )}
 
-                <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 min-w-0 sm:max-w-[60%]">
-                    <span className="font-mono text-xs text-slate-600 truncate min-w-0">
+                <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 min-w-0 sm:max-w-[60%]">
+                    <span className="font-mono text-xs text-slate-300 truncate min-w-0">
                       {selectedProject.url}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyUrl(selectedProject.url)}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-cyan-400 hover:text-slate-950 transition-colors"
                     >
                       {copiedUrl ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-600" />
+                          <Check className="w-3 h-3 text-emerald-400" />
                           Copied
                         </>
                       ) : (
@@ -743,7 +895,7 @@ export function PortfolioSection({
                     href={selectedProject.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] hover:brightness-110 transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-[0_0_26px_rgba(34,211,238,0.4)] hover:brightness-110 transition-all"
                   >
                     Visit Live Website
                     <ExternalLink className="w-4 h-4" />
@@ -755,7 +907,7 @@ export function PortfolioSection({
         )}
       </AnimatePresence>
 
-      {/* MOTION VFX VIDEO PLAYER OVERLAY MODAL (OFFICIAL INSTAGRAM EMBED) */}
+      {/* MOTION VFX VIDEO PLAYER OVERLAY MODAL */}
       <AnimatePresence>
         {selectedVideo && (
           <motion.div
@@ -763,23 +915,23 @@ export function PortfolioSection({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedVideo(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060913]/80 p-3 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#02040a]/85 p-3 sm:p-6 backdrop-blur-xl"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 18 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-[0_30px_90px_rgba(0,0,0,0.5)] border border-slate-200"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#080d1a] text-white shadow-[0_30px_100px_rgba(0,0,0,0.75),0_0_40px_rgba(139,92,246,0.16)] border border-cyan-400/25"
             >
-              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur-md">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/10 bg-[#080d1a]/95 px-5 py-4 backdrop-blur-md">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-blue-600">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-300">
                     {selectedVideo.category}
                   </p>
-                  <h3 className="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-white">
                     {selectedVideo.title}
                   </h3>
                 </div>
@@ -787,14 +939,14 @@ export function PortfolioSection({
                   type="button"
                   onClick={() => setSelectedVideo(null)}
                   aria-label="Close video player"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="p-4 sm:p-5">
-                <div className="relative h-[470px] sm:h-[520px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#060913]">
+                <div className="relative h-[470px] sm:h-[520px] w-full overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#04060c]">
                   <iframe
                     src={selectedVideo.embedUrl}
                     title={selectedVideo.title}
@@ -805,7 +957,7 @@ export function PortfolioSection({
                   />
                 </div>
 
-                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600">
+                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-300">
                   {selectedVideo.description}
                 </p>
 
@@ -813,19 +965,19 @@ export function PortfolioSection({
                   {selectedVideo.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
+                      className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-300"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100 flex justify-end">
+                <div className="mt-5 pt-4 border-t border-white/10 flex justify-end">
                   <a
                     href={selectedVideo.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] hover:brightness-110 transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-[0_0_26px_rgba(34,211,238,0.4)] hover:brightness-110 transition-all"
                   >
                     Watch Full Resolution on Instagram
                     <ExternalLink className="w-4 h-4" />
