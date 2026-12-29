@@ -75,6 +75,10 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                 </span>
               </div>
 
+              <p className="font-display text-lg sm:text-2xl font-bold text-purple-300 mb-1.5">
+                Hello, I&apos;m
+              </p>
+
               <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.02]">
                 <span className="text-white">Muhammad Riefky</span>{' '}
                 <span className="text-amethyst">Rahmana</span>
