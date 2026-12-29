@@ -11,6 +11,7 @@ import { ContactSection } from './components/ContactSection'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home')
+  const [isLightTheme, setIsLightTheme] = useState(false)
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('projects')
   const lenisRef = useRef<Lenis | null>(null)
 
@@ -52,7 +53,7 @@ export default function App() {
     }
   }, [])
 
-  // Minimal hairline scroll progress bar
+  // Vibrant sunset-to-cobalt motion playhead scroll progress bar
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 200,
@@ -66,6 +67,11 @@ export default function App() {
       const portfolioEl = document.getElementById('portfolio')
       const contactEl = document.getElementById('contact')
       const aboutEl = document.getElementById('about')
+
+      // Switch navbar & cursor cleanly from dark Hero to sunlit Motion Studio at #about
+      if (aboutEl) {
+        setIsLightTheme(window.scrollY + 72 >= aboutEl.offsetTop)
+      }
 
       if (contactEl && scrollMid >= contactEl.offsetTop) {
         setActiveSection('contact')
@@ -102,30 +108,31 @@ export default function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-[#050506] selection:bg-white selection:text-black">
-      {/* Hairline Scroll Progress */}
+    <div className="relative min-h-screen bg-[#faf8f5] selection:bg-orange-500 selection:text-white">
+      {/* Vibrant Motion Playhead Scroll Line */}
       <motion.div
         style={{ scaleX: smoothProgress }}
-        className="fixed top-0 left-0 right-0 z-[75] h-[2px] origin-left bg-white/90"
+        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-orange-500 via-pink-500 to-blue-600"
       />
 
-      {/* Minimal Architectural Header */}
+      {/* Clean Adaptive Studio Header */}
       <FloatingNavbar
         activeSection={activeSection}
+        isLightTheme={isLightTheme}
         onNavigate={scrollToSection}
       />
 
-      {/* Minimal Monochrome Custom Cursor (Desktop) */}
-      <CustomCursor />
+      {/* Contextual Adaptive Custom Cursor (Desktop) */}
+      <CustomCursor isLightTheme={isLightTheme} />
 
       <main>
         {/* 1. Beach Sunset Parallax Hero */}
         <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
-        {/* 2. Roto-Layer Portrait, Profile & Kinetic Marquee */}
+        {/* 2. Sunlit Roto-Layer Portrait, Profile & Kinetic Marquee */}
         <AboutSection onGoToWork={handleGoToWork} />
 
-        {/* 3. Motion-Graph Keyframe Scrub Divider */}
+        {/* 3. Vibrant After Effects Graph Editor Motion Divider */}
         <PortfolioTransition />
 
         {/* 4. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
@@ -134,7 +141,7 @@ export default function App() {
           onTabChange={setPortfolioTab}
         />
 
-        {/* 5. Clean Matte Contact & Footer */}
+        {/* 5. Bright Studio Contact & Footer */}
         <ContactSection />
       </main>
     </div>

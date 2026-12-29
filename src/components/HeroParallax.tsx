@@ -225,10 +225,10 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
           </Magnetic>
         </div>
 
-        {/* Scroll-linked dark transition veil */}
+        {/* Scroll-linked sunlit transition veil into #faf8f5 studio */}
         <motion.div
           style={{ opacity: darkCurtainOpacity }}
-          className="pointer-events-none absolute inset-0 z-30 bg-[#050506]"
+          className="pointer-events-none absolute inset-0 z-30 bg-[#faf8f5]"
         />
       </div>
     </section>

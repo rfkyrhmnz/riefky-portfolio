@@ -4,7 +4,11 @@ import { ArrowUpRight, Play } from 'lucide-react'
 
 type CursorVariant = 'default' | 'link' | 'play' | 'view'
 
-export function CustomCursor() {
+interface CustomCursorProps {
+  isLightTheme: boolean
+}
+
+export function CustomCursor({ isLightTheme }: CustomCursorProps) {
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -13,8 +17,8 @@ export function CustomCursor() {
   const rawX = useMotionValue(-100)
   const rawY = useMotionValue(-100)
 
-  const x = useSpring(rawX, { stiffness: 360, damping: 32, mass: 0.35 })
-  const y = useSpring(rawY, { stiffness: 360, damping: 32, mass: 0.35 })
+  const x = useSpring(rawX, { stiffness: 380, damping: 32, mass: 0.35 })
+  const y = useSpring(rawY, { stiffness: 380, damping: 32, mass: 0.35 })
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (min-width: 768px)')
@@ -88,12 +92,14 @@ export function CustomCursor() {
             key={variant}
             initial={{ scale: 0.78, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-black shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+            transition={{ type: 'spring', stiffness: 460, damping: 28 }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-white shadow-[0_12px_28px_rgba(15,23,42,0.28)] ${
+              variant === 'play' ? 'bg-orange-500' : 'bg-blue-600'
+            }`}
           >
             {variant === 'play' ? (
               <>
-                <Play className="w-3 h-3 fill-black" />
+                <Play className="w-3 h-3 fill-white" />
                 Play
               </>
             ) : (
@@ -109,9 +115,13 @@ export function CustomCursor() {
               width: variant === 'link' ? 32 : 10,
               height: variant === 'link' ? 32 : 10,
               backgroundColor:
-                variant === 'link' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.9)',
-              borderWidth: variant === 'link' ? 1 : 0,
-              borderColor: 'rgba(255, 255, 255, 0.45)',
+                variant === 'link'
+                  ? 'rgba(249, 115, 22, 0.16)'
+                  : isLightTheme
+                    ? 'rgba(15, 23, 42, 0.85)'
+                    : 'rgba(255, 255, 255, 0.9)',
+              borderWidth: variant === 'link' ? 1.5 : 0,
+              borderColor: 'rgba(249, 115, 22, 0.75)',
             }}
             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
             className="rounded-full"

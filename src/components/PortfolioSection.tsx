@@ -35,27 +35,27 @@ function ProjectBrowserFrame({ project }: { project: DevProject }) {
   const shortHost = project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0a0a0d] flex flex-col">
-      <div className="relative z-10 flex items-center justify-between gap-2 bg-[#111115] px-3.5 py-2.5 border-b border-white/[0.08]">
+    <div className="relative h-full w-full overflow-hidden bg-slate-900 flex flex-col">
+      <div className="relative z-10 flex items-center justify-between gap-2 bg-slate-950 px-3.5 py-2.5 border-b border-white/10">
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
         </div>
-        <span className="truncate font-mono text-[10px] text-zinc-400 max-w-[70%]">
+        <span className="truncate rounded-md bg-white/[0.08] px-2.5 py-0.5 font-mono text-[10px] text-slate-300 max-w-[68%]">
           {shortHost}
         </span>
-        <span className="font-mono text-[10px] text-zinc-500 shrink-0">
-          {project.year}
+        <span className="font-mono text-[10px] text-emerald-400 shrink-0">
+          Live
         </span>
       </div>
 
-      <div className="relative flex-1 overflow-hidden bg-[#050506]">
+      <div className="relative flex-1 overflow-hidden bg-slate-950">
         <img
           src={project.previewImage}
           alt={`${project.title} preview`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
     </div>
@@ -98,11 +98,13 @@ function VideoFrameCard({
     }
   }
 
+  const isEvent = edit.category.includes('Event') || edit.category.includes('Documentary')
+
   const mediaFrame = (
     <div
       onClick={() => onSelect(edit)}
       data-cursor="play"
-      className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10]"
+      className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-900/10 bg-slate-950 shadow-[0_12px_32px_rgba(15,23,42,0.1)]"
     >
       {edit.thumbnail && (
         <img
@@ -133,40 +135,45 @@ function VideoFrameCard({
       )}
 
       <div
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20 transition-opacity duration-300 ${
-          isHovered && isPlaying ? 'opacity-25' : 'opacity-100'
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-black/20 transition-opacity duration-300 ${
+          isHovered && isPlaying ? 'opacity-20' : 'opacity-100'
         }`}
       />
 
-      {/* Minimal Top Meta */}
-      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-white/90">
-        <span className="rounded-full bg-black/60 px-2.5 py-1 backdrop-blur-md border border-white/10">
+      {/* Crisp Top Category & Format Tags */}
+      <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-white">
+        <span
+          className={`rounded-full px-2.5 py-1 backdrop-blur-md font-semibold ${
+            isEvent ? 'bg-emerald-600/85' : 'bg-orange-500/90'
+          }`}
+        >
           {edit.category}
         </span>
-        <span className="rounded-full bg-black/60 px-2.5 py-1 backdrop-blur-md border border-white/10">
+        <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur-md border border-white/15">
           {edit.format}
         </span>
       </div>
 
-      {/* Subtle Bottom Preview Status */}
+      {/* Live Preview Playing Badge */}
       {edit.previewVideo && (
         <div
-          className={`pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90 backdrop-blur-md border border-white/15 transition-all duration-300 ${
+          className={`pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-950 shadow-md transition-all duration-300 ${
             isHovered && isPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'
           }`}
         >
+          <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse" />
           Playing Preview
         </div>
       )}
 
-      {/* Clean Center Play Trigger */}
+      {/* Vibrant Center Play Button */}
       <div
         className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
           isHovered && isPlaying ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-white group-hover:text-black">
-          <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
+        <div className="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white/90 text-slate-950 shadow-[0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white">
+          <Play className="w-5 h-5 fill-current ml-0.5" />
         </div>
       </div>
     </div>
@@ -178,26 +185,26 @@ function VideoFrameCard({
         <article
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-10 border-b border-white/10"
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-3xl border border-slate-900/[0.08] bg-white p-4 sm:p-6 shadow-[0_16px_45px_rgba(15,23,42,0.06)]"
         >
           <div className="lg:col-span-7">{mediaFrame}</div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between">
+          <div className="lg:col-span-5 flex flex-col justify-between px-1">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+              <span className="inline-block rounded-full bg-orange-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700">
                 Featured Edit
-              </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              </span>
+              <h3 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
                 {edit.title}
               </h3>
-              <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
                 {edit.description}
               </p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {edit.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 px-3 py-1 text-[11px] font-medium text-zinc-300"
+                    className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
                   >
                     {tag}
                   </span>
@@ -205,14 +212,14 @@ function VideoFrameCard({
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
               <Magnetic strength={0.18}>
                 <button
                   type="button"
                   onClick={() => onSelect(edit)}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+                  className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_22px_rgba(249,115,22,0.3)] transition-colors hover:bg-orange-600"
                 >
-                  <Play className="w-3.5 h-3.5 fill-black" />
+                  <Play className="w-3.5 h-3.5 fill-white" />
                   Watch Edit
                 </button>
               </Magnetic>
@@ -220,7 +227,7 @@ function VideoFrameCard({
                 href={edit.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-orange-300 hover:text-orange-600"
               >
                 Instagram
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -237,13 +244,13 @@ function VideoFrameCard({
       <article
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="group flex h-full flex-col"
+        className="group flex h-full flex-col rounded-3xl border border-slate-900/[0.08] bg-white p-4 shadow-[0_12px_36px_rgba(15,23,42,0.05)] transition-all hover:shadow-[0_20px_50px_rgba(15,23,42,0.1)]"
       >
         {mediaFrame}
 
-        <div className="flex flex-1 flex-col pt-4">
+        <div className="flex flex-1 flex-col pt-4 px-1">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
+            <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 group-hover:text-orange-600 transition-colors">
               {edit.title}
             </h3>
             <a
@@ -251,36 +258,44 @@ function VideoFrameCard({
               target="_blank"
               rel="noreferrer"
               title="Open on Instagram"
-              className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-white/12 text-zinc-400 transition-colors hover:border-white hover:bg-white hover:text-black"
+              className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-white"
             >
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
 
-          <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed flex-1">
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">
             {edit.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08]">
-            <div className="flex flex-wrap gap-1.5">
-              {edit.tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-[10px] uppercase tracking-wider text-zinc-500"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {edit.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
+          <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
             <button
               type="button"
               onClick={() => onSelect(edit)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-zinc-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-orange-500"
             >
               <Play className="w-3 h-3 fill-white" />
-              Watch
+              Watch Edit
             </button>
+            <a
+              href={edit.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors"
+            >
+              Open Reel →
+            </a>
           </div>
         </div>
       </article>
@@ -330,25 +345,48 @@ export function PortfolioSection({
     label: string
     count: string
     icon: 'code' | 'film' | 'layers'
+    activeClass: string
   }[] = [
-    { id: 'projects', label: 'Web Development', count: String(DEV_PROJECTS.length), icon: 'code' },
-    { id: 'videos', label: 'Video Edits', count: String(VIDEO_EDITS.length), icon: 'film' },
-    { id: 'skills', label: 'Capabilities', count: String(CAPABILITY_CARDS.length), icon: 'layers' },
+    {
+      id: 'projects',
+      label: 'Web Development',
+      count: String(DEV_PROJECTS.length),
+      icon: 'code',
+      activeClass: 'bg-blue-600 text-white border-blue-600 shadow-[0_8px_24px_rgba(37,99,235,0.28)]',
+    },
+    {
+      id: 'videos',
+      label: 'Video Edits',
+      count: String(VIDEO_EDITS.length),
+      icon: 'film',
+      activeClass: 'bg-orange-500 text-white border-orange-500 shadow-[0_8px_24px_rgba(249,115,22,0.28)]',
+    },
+    {
+      id: 'skills',
+      label: 'Capabilities',
+      count: String(CAPABILITY_CARDS.length),
+      icon: 'layers',
+      activeClass: 'bg-slate-950 text-white border-slate-950 shadow-[0_8px_24px_rgba(15,23,42,0.2)]',
+    },
   ]
 
   return (
     <section
       id="portfolio"
-      className="relative bg-[#050506] text-white py-20 sm:py-28 border-t border-white/10"
+      className="relative bg-motion-studio text-slate-950 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Clean Architectural Discipline Switcher (Strict Dev vs Video Edits Separation) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
+        {/* Clean Discipline Group Switcher (Dev strictly separate from Video Edits!) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-slate-900/10">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
-              Archive
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-orange-500">
+              {activeTab === 'projects'
+                ? 'Development Showcase'
+                : activeTab === 'videos'
+                  ? 'Motion & VFX Archive'
+                  : 'Skills & Focus'}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
+            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-slate-950">
               <MaskReveal>
                 {activeTab === 'projects'
                   ? 'Web Development Projects'
@@ -367,10 +405,10 @@ export function PortfolioSection({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                     isActive
-                      ? 'border-white bg-white text-black'
-                      : 'border-white/12 bg-transparent text-zinc-400 hover:border-white/35 hover:text-white'
+                      ? tab.activeClass
+                      : 'border-slate-900/12 bg-white text-slate-700 hover:border-slate-900/35 hover:text-slate-950'
                   }`}
                 >
                   {tab.icon === 'code' && <Code2 className="w-3.5 h-3.5" />}
@@ -378,8 +416,8 @@ export function PortfolioSection({
                   {tab.icon === 'layers' && <Layers className="w-3.5 h-3.5" />}
                   <span>{tab.label}</span>
                   <span
-                    className={`font-mono text-[11px] ${
-                      isActive ? 'text-black/60' : 'text-zinc-500'
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     {tab.count}
@@ -390,8 +428,8 @@ export function PortfolioSection({
           </div>
         </div>
 
-        {/* STRICTLY GROUPED CONTENT PER DISCIPLINE */}
-        <div className="mt-12">
+        {/* STRICTLY GROUPED CONTENT */}
+        <div className="mt-10 sm:mt-12">
           <AnimatePresence mode="wait">
             {/* GROUP 1: WEB DEVELOPMENT PROJECTS ONLY */}
             {activeTab === 'projects' && (
@@ -401,34 +439,30 @@ export function PortfolioSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: MOTION_EASE }}
-                className="divide-y divide-white/10"
+                className="space-y-8"
               >
                 {DEV_PROJECTS.map((project, idx) => {
                   const isReversed = idx % 2 === 1
                   return (
-                    <ClipReveal
-                      key={project.id}
-                      delay={idx * 0.06}
-                      className={idx === 0 ? 'pb-14 sm:pb-16' : 'py-14 sm:py-16'}
-                    >
-                      <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <ClipReveal key={project.id} delay={idx * 0.06}>
+                      <article className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-3xl border border-slate-900/[0.08] bg-white p-4 sm:p-6 shadow-[0_14px_45px_rgba(15,23,42,0.06)] transition-shadow hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]">
                         {/* Real Browser Preview (7 cols) */}
                         <div
                           onClick={() => handleOpenProject(project, 'live')}
                           data-cursor="view"
-                          className={`lg:col-span-7 relative h-60 sm:h-80 w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 ${
+                          className={`lg:col-span-7 relative h-60 sm:h-80 w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200 ${
                             isReversed ? 'lg:order-2' : 'lg:order-1'
                           }`}
                         >
                           <ProjectBrowserFrame project={project} />
-                          <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-black/55 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+                          <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-slate-950/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 handleOpenProject(project, 'live')
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-zinc-200 transition-colors"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-lg hover:bg-blue-500 transition-colors"
                             >
                               <Globe className="w-3.5 h-3.5" />
                               Live Preview
@@ -439,9 +473,9 @@ export function PortfolioSection({
                                 e.stopPropagation()
                                 handleOpenProject(project, 'overview')
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/70 px-4 py-2 text-xs font-semibold text-white hover:border-white transition-colors"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow-lg hover:bg-slate-100 transition-colors"
                             >
-                              <Monitor className="w-3.5 h-3.5" />
+                              <Monitor className="w-3.5 h-3.5 text-blue-600" />
                               Overview
                             </button>
                           </div>
@@ -449,25 +483,28 @@ export function PortfolioSection({
 
                         {/* Project Case Study Details (5 cols) */}
                         <div
-                          className={`lg:col-span-5 flex flex-col justify-between ${
+                          className={`lg:col-span-5 flex flex-col justify-between px-1 ${
                             isReversed ? 'lg:order-1' : 'lg:order-2'
                           }`}
                         >
                           <div>
-                            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                              <span>{project.category}</span>
-                              <span>·</span>
-                              <span>{project.hostBadge}</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="rounded-full bg-blue-50 border border-blue-100 px-3 py-0.5 text-[11px] font-bold text-blue-700">
+                                {project.category}
+                              </span>
+                              <span className="font-mono text-[11px] text-slate-400">
+                                {project.hostBadge} · {project.year}
+                              </span>
                             </div>
 
-                            <h3 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                            <h3 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 group-hover:text-blue-600 transition-colors">
                               {project.title}
                             </h3>
-                            <p className="mt-1 text-xs sm:text-sm font-medium text-zinc-400">
+                            <p className="mt-1 text-xs sm:text-sm font-semibold text-blue-600/85">
                               {project.subtitle}
                             </p>
 
-                            <p className="mt-4 text-sm text-zinc-300 leading-relaxed">
+                            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                               {project.shortDescription}
                             </p>
 
@@ -475,9 +512,11 @@ export function PortfolioSection({
                               {project.highlights.slice(0, 2).map((h) => (
                                 <li
                                   key={h}
-                                  className="flex items-start gap-2.5 text-xs text-zinc-400"
+                                  className="flex items-start gap-2 text-xs text-slate-600"
                                 >
-                                  <Check className="w-3.5 h-3.5 shrink-0 mt-0.5 text-white" />
+                                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                                    <Check className="w-2.5 h-2.5" />
+                                  </span>
                                   <span>{h}</span>
                                 </li>
                               ))}
@@ -487,7 +526,7 @@ export function PortfolioSection({
                               {project.techStack.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-zinc-400"
+                                  className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600"
                                 >
                                   {tech}
                                 </span>
@@ -495,12 +534,12 @@ export function PortfolioSection({
                             </div>
                           </div>
 
-                          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                          <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
                             <Magnetic strength={0.18}>
                               <button
                                 type="button"
                                 onClick={() => handleOpenProject(project, 'live')}
-                                className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-black transition-colors hover:bg-zinc-200"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_22px_rgba(37,99,235,0.28)] transition-colors hover:bg-blue-700"
                               >
                                 <Globe className="w-3.5 h-3.5" />
                                 Live Preview
@@ -509,7 +548,7 @@ export function PortfolioSection({
                             <button
                               type="button"
                               onClick={() => handleOpenProject(project, 'overview')}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/40"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-600"
                             >
                               Details
                             </button>
@@ -517,7 +556,7 @@ export function PortfolioSection({
                               href={project.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
                             >
                               Visit
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -539,15 +578,15 @@ export function PortfolioSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: MOTION_EASE }}
-                className="space-y-10"
+                className="space-y-8"
               >
-                {/* Clean Software & Sub-Filter Header */}
+                {/* Official Software & Sub-Filter Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                       Edited In
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#0d0d10] pl-1.5 pr-3.5 py-1 text-xs font-medium text-white">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white pl-1.5 pr-3.5 py-1 text-xs font-bold text-indigo-950 shadow-sm">
                       <img
                         src="/images/logo-after-effects.png"
                         alt="Adobe After Effects"
@@ -555,7 +594,7 @@ export function PortfolioSection({
                       />
                       Adobe After Effects
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#0d0d10] pl-1.5 pr-3.5 py-1 text-xs font-medium text-white">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white pl-1.5 pr-3.5 py-1 text-xs font-bold text-emerald-950 shadow-sm">
                       <img
                         src="/images/logo-alight-motion.png"
                         alt="Alight Motion"
@@ -577,10 +616,10 @@ export function PortfolioSection({
                         key={f.id}
                         type="button"
                         onClick={() => setVideoFilter(f.id)}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                           videoFilter === f.id
-                            ? 'bg-white text-black'
-                            : 'border border-white/12 text-zinc-400 hover:border-white/30 hover:text-white'
+                            ? 'bg-orange-500 text-white shadow-sm'
+                            : 'border border-slate-200 bg-white text-slate-600 hover:border-orange-300 hover:text-orange-600'
                         }`}
                       >
                         {f.label}
@@ -589,7 +628,7 @@ export function PortfolioSection({
                   </div>
                 </div>
 
-                {/* Featured Lead Edit (when All is active) */}
+                {/* Featured Lead Edit */}
                 {videoFilter === 'all' && filteredVideos.length > 0 && (
                   <VideoFrameCard
                     edit={filteredVideos[0]}
@@ -599,8 +638,8 @@ export function PortfolioSection({
                   />
                 )}
 
-                {/* Clean 2-Column Cinema Grid for Remaining Edits */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                {/* 2-Column Cinema Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
                   {(videoFilter === 'all' ? filteredVideos.slice(1) : filteredVideos).map(
                     (edit, idx) => (
                       <VideoFrameCard
@@ -615,7 +654,7 @@ export function PortfolioSection({
               </motion.div>
             )}
 
-            {/* GROUP 3: CAPABILITIES (CLEANLY SEPARATED BY DISCIPLINE) */}
+            {/* GROUP 3: CAPABILITIES */}
             {activeTab === 'skills' && (
               <motion.div
                 key="skills"
@@ -623,37 +662,50 @@ export function PortfolioSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: MOTION_EASE }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-px rounded-2xl overflow-hidden border border-white/10 bg-white/10"
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
-                {CAPABILITY_CARDS.map((card) => (
-                  <div
-                    key={card.id}
-                    className="bg-[#08080a] p-7 sm:p-9 transition-colors hover:bg-[#0e0e12]"
-                  >
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                      <span>{card.category}</span>
-                      <span>{card.level}</span>
-                    </div>
-
-                    <h3 className="mt-4 font-display text-xl sm:text-2xl font-bold text-white">
-                      {card.name}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                      {card.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {card.tags.map((tag) => (
+                {CAPABILITY_CARDS.map((card) => {
+                  const isMotion = card.category === 'Motion & VFX'
+                  return (
+                    <div
+                      key={card.id}
+                      className="rounded-3xl border border-slate-900/[0.08] bg-white p-7 sm:p-8 shadow-[0_12px_36px_rgba(15,23,42,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(15,23,42,0.09)]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
                         <span
-                          key={tag}
-                          className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-300"
+                          className={`rounded-full px-3 py-1 text-xs font-bold ${
+                            isMotion
+                              ? 'bg-orange-100 text-orange-700'
+                              : 'bg-blue-100 text-blue-700'
+                          }`}
                         >
-                          {tag}
+                          {card.category}
                         </span>
-                      ))}
+                        <span className="font-mono text-xs text-slate-400">
+                          {card.level}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-display text-xl sm:text-2xl font-extrabold text-slate-950">
+                        {card.name}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                        {card.description}
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {card.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                })}
               </motion.div>
             )}
           </AnimatePresence>
@@ -668,7 +720,7 @@ export function PortfolioSection({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 p-3 sm:p-6 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -677,27 +729,27 @@ export function PortfolioSection({
               transition={{ duration: 0.35, ease: MOTION_EASE }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0c0c0f] text-white shadow-2xl border border-white/12"
+              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white text-slate-950 shadow-2xl border border-slate-200"
             >
-              <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0c0c0f]/95 px-5 py-4 backdrop-blur-md">
+              <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur-md">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600">
                     {selectedProject.category} · {selectedProject.year}
                   </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-950">
                     {selectedProject.title}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="inline-flex rounded-full bg-white/[0.06] p-1 border border-white/10">
+                  <div className="inline-flex rounded-full bg-slate-100 p-1">
                     <button
                       type="button"
                       onClick={() => setModalMode('overview')}
-                      className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                      className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
                         modalMode === 'overview'
-                          ? 'bg-white text-black'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-white text-blue-600 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-950'
                       }`}
                     >
                       Overview
@@ -705,10 +757,10 @@ export function PortfolioSection({
                     <button
                       type="button"
                       onClick={() => setModalMode('live')}
-                      className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
                         modalMode === 'live'
-                          ? 'bg-white text-black'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'text-slate-600 hover:text-slate-950'
                       }`}
                     >
                       <Globe className="w-3.5 h-3.5" />
@@ -720,7 +772,7 @@ export function PortfolioSection({
                     type="button"
                     onClick={() => setSelectedProject(null)}
                     aria-label="Close modal"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-zinc-400 hover:border-white hover:text-white transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-950 transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -730,25 +782,27 @@ export function PortfolioSection({
               <div className="p-5 sm:p-6">
                 {modalMode === 'overview' ? (
                   <>
-                    <div className="h-56 sm:h-80 w-full overflow-hidden rounded-xl border border-white/10">
+                    <div className="h-56 sm:h-80 w-full overflow-hidden rounded-2xl border border-slate-200">
                       <ProjectBrowserFrame project={selectedProject} />
                     </div>
 
-                    <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-300">
+                    <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-600">
                       {selectedProject.fullDescription}
                     </p>
 
                     <div className="mt-5">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Key Highlights
                       </p>
                       <ul className="mt-2.5 space-y-2">
                         {selectedProject.highlights.map((h) => (
                           <li
                             key={h}
-                            className="flex items-start gap-2.5 text-sm text-zinc-300"
+                            className="flex items-start gap-2.5 text-sm text-slate-700"
                           >
-                            <Check className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+                            <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                              <Check className="w-3 h-3" />
+                            </span>
                             <span>{h}</span>
                           </li>
                         ))}
@@ -759,7 +813,7 @@ export function PortfolioSection({
                       {selectedProject.techStack.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-zinc-300"
+                          className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700"
                         >
                           {t}
                         </span>
@@ -768,7 +822,7 @@ export function PortfolioSection({
                   </>
                 ) : (
                   <div className="space-y-3">
-                    <div className="relative h-[300px] sm:h-[430px] w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                    <div className="relative h-[300px] sm:h-[430px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
                       <iframe
                         src={selectedProject.url}
                         title={selectedProject.title}
@@ -776,26 +830,26 @@ export function PortfolioSection({
                         loading="lazy"
                       />
                     </div>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-slate-500">
                       If the embedded preview is restricted by your browser, use{' '}
-                      <strong className="text-white">Visit Live Website</strong> below to open it directly in a new tab.
+                      <strong className="text-slate-900">Visit Live Website</strong> below to open it directly in a new tab.
                     </p>
                   </div>
                 )}
 
-                <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center justify-between gap-2 rounded-full bg-white/[0.04] border border-white/10 px-3.5 py-1.5 min-w-0 sm:max-w-[60%]">
-                    <span className="font-mono text-xs text-zinc-400 truncate min-w-0">
+                <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2 rounded-full bg-slate-50 border border-slate-200 px-3.5 py-1.5 min-w-0 sm:max-w-[60%]">
+                    <span className="font-mono text-xs text-slate-600 truncate min-w-0">
                       {selectedProject.url}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyUrl(selectedProject.url)}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-white hover:text-black transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors"
                     >
                       {copiedUrl ? (
                         <>
-                          <Check className="w-3 h-3" />
+                          <Check className="w-3 h-3 text-emerald-600" />
                           Copied
                         </>
                       ) : (
@@ -811,7 +865,7 @@ export function PortfolioSection({
                     href={selectedProject.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
                   >
                     Visit Live Website
                     <ExternalLink className="w-4 h-4" />
@@ -831,7 +885,7 @@ export function PortfolioSection({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedVideo(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -840,14 +894,14 @@ export function PortfolioSection({
               transition={{ duration: 0.35, ease: MOTION_EASE }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0c0c0f] text-white shadow-2xl border border-white/12"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white text-slate-950 shadow-2xl border border-slate-200"
             >
-              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/10 bg-[#0c0c0f]/95 px-5 py-4 backdrop-blur-md">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur-md">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-500">
                     {selectedVideo.category}
                   </p>
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                  <h3 className="font-display text-lg sm:text-xl font-extrabold text-slate-950">
                     {selectedVideo.title}
                   </h3>
                 </div>
@@ -855,14 +909,14 @@ export function PortfolioSection({
                   type="button"
                   onClick={() => setSelectedVideo(null)}
                   aria-label="Close video player"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-zinc-400 hover:border-white hover:text-white transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-950 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="p-5">
-                <div className="relative h-[470px] sm:h-[520px] w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                <div className="relative h-[470px] sm:h-[520px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
                   <iframe
                     src={selectedVideo.embedUrl}
                     title={selectedVideo.title}
@@ -873,7 +927,7 @@ export function PortfolioSection({
                   />
                 </div>
 
-                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-zinc-300">
+                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600">
                   {selectedVideo.description}
                 </p>
 
@@ -881,19 +935,19 @@ export function PortfolioSection({
                   {selectedVideo.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[11px] text-zinc-400"
+                      className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/10 flex justify-end">
+                <div className="mt-5 pt-4 border-t border-slate-100 flex justify-end">
                   <a
                     href={selectedVideo.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
                   >
                     Watch Full Resolution on Instagram
                     <ExternalLink className="w-4 h-4" />

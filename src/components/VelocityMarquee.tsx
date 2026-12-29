@@ -12,25 +12,25 @@ import {
 interface MarqueeToken {
   label: string
   logo?: string
-  muted?: boolean
+  accent?: 'orange' | 'blue' | 'default'
 }
 
 const ROW_TOP: MarqueeToken[] = [
   { label: 'After Effects', logo: '/images/logo-after-effects.png' },
-  { label: 'Motion VFX', muted: true },
+  { label: 'Motion VFX', accent: 'orange' },
   { label: 'Alight Motion', logo: '/images/logo-alight-motion.png' },
-  { label: 'AMV & GMV', muted: true },
+  { label: 'AMV & GMV', accent: 'orange' },
   { label: 'Kinetic Typography' },
-  { label: 'Event Aftermovies', muted: true },
+  { label: 'Event Aftermovies', accent: 'orange' },
 ]
 
 const ROW_BOTTOM: MarqueeToken[] = [
-  { label: 'React & TypeScript' },
-  { label: 'Full-Stack Web', muted: true },
-  { label: 'Tailwind CSS' },
-  { label: 'Framer Motion', muted: true },
-  { label: '3D Simulation' },
-  { label: 'Vercel Cloud', muted: true },
+  { label: 'React & TypeScript', accent: 'blue' },
+  { label: 'Full-Stack Web' },
+  { label: 'Tailwind CSS', accent: 'blue' },
+  { label: 'Framer Motion' },
+  { label: '3D Web Simulation', accent: 'blue' },
+  { label: 'Vercel Cloud' },
 ]
 
 function KineticTrack({
@@ -80,16 +80,16 @@ function KineticTrack({
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="overflow-hidden py-2 select-none"
+      className="overflow-hidden py-1.5 select-none"
     >
       <motion.div
         style={{ x, skewX }}
-        className="flex w-max items-center gap-8 sm:gap-12 will-change-transform"
+        className="flex w-max items-center gap-7 sm:gap-11 will-change-transform"
       >
         {repeated.map((item, idx) => (
           <div
             key={`${item.label}-${idx}`}
-            className="flex items-center gap-8 sm:gap-12 whitespace-nowrap"
+            className="flex items-center gap-7 sm:gap-11 whitespace-nowrap"
           >
             <div className="inline-flex items-center gap-3">
               {item.logo && (
@@ -100,14 +100,18 @@ function KineticTrack({
                 />
               )}
               <span
-                className={`font-display text-2xl sm:text-4xl font-bold tracking-[-0.02em] ${
-                  item.muted ? 'text-zinc-600' : 'text-white'
+                className={`font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.02em] ${
+                  item.accent === 'orange'
+                    ? 'text-orange-500'
+                    : item.accent === 'blue'
+                      ? 'text-blue-600'
+                      : 'text-slate-900'
                 }`}
               >
                 {item.label}
               </span>
             </div>
-            <span className="h-1.5 w-1.5 rotate-45 bg-zinc-700 shrink-0" />
+            <span className="h-2 w-2 rounded-full bg-slate-300 shrink-0" />
           </div>
         ))}
       </motion.div>
@@ -117,18 +121,18 @@ function KineticTrack({
 
 export function VelocityMarquee() {
   return (
-    <div className="mt-20 sm:mt-28 border-y border-white/10 py-6 sm:py-8 overflow-hidden">
+    <div className="mt-20 sm:mt-24 border-y border-slate-900/10 bg-white/80 py-6 sm:py-8 overflow-hidden backdrop-blur-sm">
       <div
-        className="space-y-1 sm:space-y-2"
+        className="space-y-1.5 sm:space-y-2"
         style={{
           WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+            'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
           maskImage:
-            'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+            'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
         }}
       >
-        <KineticTrack items={ROW_TOP} baseVelocity={-2.5} />
-        <KineticTrack items={ROW_BOTTOM} baseVelocity={2.2} />
+        <KineticTrack items={ROW_TOP} baseVelocity={-2.6} />
+        <KineticTrack items={ROW_BOTTOM} baseVelocity={2.3} />
       </div>
     </div>
   )

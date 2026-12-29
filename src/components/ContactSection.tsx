@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Copy,
   Loader2,
+  MapPin,
   Send,
 } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
@@ -134,48 +135,55 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-[#050506] text-white pt-24 pb-12 sm:pt-32 sm:pb-14 border-t border-white/10"
+      className="relative bg-[#faf8f5] text-slate-950 pt-20 pb-12 sm:pt-28 sm:pb-14 border-t border-slate-900/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      {/* Subtle Warm Sunlit Blushes */}
+      <div className="pointer-events-none absolute top-10 right-[-8%] h-[360px] w-[360px] rounded-full bg-orange-400/12 blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-10 left-[-8%] h-[360px] w-[360px] rounded-full bg-blue-500/10 blur-[130px]" />
+
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT COLUMN (5 cols) */}
-          <div className="lg:col-span-5 space-y-10">
+          <div className="lg:col-span-5 space-y-8">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">
-                Contact
-              </p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white">
-                <MaskReveal>Let&apos;s work</MaskReveal>
-                <MaskReveal delay={0.08} className="text-zinc-500">
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                Available for Projects
+              </span>
+
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02] text-slate-950">
+                <MaskReveal>Let&apos;s create</MaskReveal>
+                <MaskReveal delay={0.08} className="text-orange-500">
                   together.
                 </MaskReveal>
               </h2>
-              <p className="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Available for web development projects, AMV/GMV motion editing, and event aftermovies. Send your brief directly and I will respond promptly.
+
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Have a web project, AMV/GMV commission, or event aftermovie in mind? Send a message directly and I will respond promptly.
               </p>
             </div>
 
-            {/* Direct Email & Location */}
-            <div className="space-y-4 pt-6 border-t border-white/10">
+            {/* Direct Contact Card */}
+            <div className="rounded-3xl border border-slate-900/[0.08] bg-white p-5 sm:p-6 shadow-[0_10px_32px_rgba(15,23,42,0.05)] space-y-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  Email
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                  Direct Email
                 </p>
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-sm sm:text-base font-semibold text-white hover:text-zinc-300 transition-colors truncate"
+                    className="text-sm sm:text-base font-bold text-slate-950 hover:text-orange-600 transition-colors truncate"
                   >
                     {PROFILE.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-zinc-300 hover:border-white hover:text-white transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-600 transition-colors"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3 h-3" />
+                        <Check className="w-3 h-3 text-emerald-600" />
                         Copied
                       </>
                     ) : (
@@ -188,38 +196,53 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  Location
-                </p>
-                <p className="mt-1 text-sm text-zinc-300">{PROFILE.location}</p>
+              <div className="pt-3.5 border-t border-slate-100 flex items-center gap-3 text-sm text-slate-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <MapPin className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Location
+                  </p>
+                  <p className="font-semibold text-slate-900">{PROFILE.location}</p>
+                </div>
               </div>
             </div>
 
-            {/* Clean Monochrome Social List */}
-            <div className="divide-y divide-white/10 border-y border-white/10">
-              {PROFILE.socials.map((s) => (
-                <a
-                  key={s.id}
-                  href={s.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between py-3.5 transition-colors hover:text-white"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-zinc-400 group-hover:text-white transition-colors">
-                      <SocialIcon id={s.id} className="w-4 h-4" />
-                    </span>
-                    <span className="text-sm font-medium text-zinc-200 group-hover:text-white">
-                      {s.name}
-                    </span>
-                    <span className="font-mono text-xs text-zinc-500">
-                      {s.handle}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                </a>
-              ))}
+            {/* Brand-Colored Social Channels */}
+            <div className="space-y-2.5">
+              {PROFILE.socials.map((s) => {
+                const iconStyle =
+                  s.id === 'github'
+                    ? 'bg-slate-900 text-white'
+                    : s.id === 'instagram'
+                      ? 'bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white'
+                      : 'bg-black text-white'
+                return (
+                  <a
+                    key={s.id}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between rounded-2xl border border-slate-900/[0.08] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition-all hover:border-orange-300 hover:-translate-y-0.5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`flex h-9 w-9 items-center justify-center rounded-xl ${iconStyle}`}
+                      >
+                        <SocialIcon id={s.id} className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-bold text-slate-950">{s.name}</p>
+                        <p className="font-mono text-[11px] text-slate-500">
+                          {s.handle}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-500" />
+                  </a>
+                )
+              })}
             </div>
           </div>
 
@@ -229,12 +252,12 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: MOTION_EASE }}
-            className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#0b0b0e] p-6 sm:p-9 panel-bevel"
+            className="lg:col-span-7 rounded-3xl border border-slate-900/[0.08] bg-white p-6 sm:p-9 shadow-[0_18px_50px_rgba(15,23,42,0.07)]"
           >
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-              Send a message
+            <h3 className="font-display text-2xl font-extrabold text-slate-950">
+              Send a Message
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-slate-500">
               Share your project scope, references, and preferred timeline.
             </p>
 
@@ -243,7 +266,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-medium text-zinc-400 mb-2"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
                   >
                     Full Name
                   </label>
@@ -254,14 +277,14 @@ export function ContactSection() {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-white/10 bg-[#050506] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:border-white/45 focus:outline-none transition-colors"
+                    className="w-full rounded-xl border border-slate-200 bg-[#faf8f5] px-4 py-3 text-base sm:text-sm text-slate-950 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/15 transition-all"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-medium text-zinc-400 mb-2"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
                   >
                     Email Address
                   </label>
@@ -272,7 +295,7 @@ export function ContactSection() {
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/10 bg-[#050506] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:border-white/45 focus:outline-none transition-colors"
+                    className="w-full rounded-xl border border-slate-200 bg-[#faf8f5] px-4 py-3 text-base sm:text-sm text-slate-950 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/15 transition-all"
                   />
                 </div>
               </div>
@@ -280,7 +303,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-type"
-                  className="block text-xs font-medium text-zinc-400 mb-2"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
                   Project Type
                 </label>
@@ -288,7 +311,7 @@ export function ContactSection() {
                   id="contact-type"
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-[#050506] px-4 py-3 text-base sm:text-sm text-white focus:border-white/45 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-[#faf8f5] px-4 py-3 text-base sm:text-sm text-slate-950 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/15 transition-all"
                 >
                   <option value="Web Development Project">Web Development Project</option>
                   <option value="Motion VFX Editing (AMV / GMV)">Motion VFX Editing (AMV / GMV)</option>
@@ -301,7 +324,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium text-zinc-400 mb-2"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
                   Message
                 </label>
@@ -312,7 +335,7 @@ export function ContactSection() {
                   value={senderMessage}
                   onChange={(e) => setSenderMessage(e.target.value)}
                   placeholder="Tell me about your project, goals, and timeline..."
-                  className="w-full resize-none rounded-xl border border-white/10 bg-[#050506] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:border-white/45 focus:outline-none transition-colors"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-[#faf8f5] px-4 py-3 text-base sm:text-sm text-slate-950 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-500/15 transition-all"
                 />
               </div>
 
@@ -320,7 +343,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-semibold text-black transition-all hover:bg-zinc-200 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_rgba(249,115,22,0.32)] transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -342,9 +365,9 @@ export function ContactSection() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-start gap-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 text-xs sm:text-sm text-emerald-200"
+                    className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-800"
                   >
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                     <span>
                       Message sent successfully. Thank you for reaching out. I will reply to your email shortly.
                     </span>
@@ -356,15 +379,15 @@ export function ContactSection() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="space-y-2 rounded-xl bg-rose-500/10 border border-rose-500/25 px-4 py-3 text-xs sm:text-sm text-rose-200"
+                    className="space-y-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm text-rose-800"
                   >
                     <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                       <span>{errorDetail}</span>
                     </div>
                     <a
                       href={mailtoFallback}
-                      className="inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
+                      className="inline-flex items-center gap-1.5 font-semibold text-orange-600 hover:underline"
                     >
                       Open directly in your email app →
                     </a>
@@ -375,14 +398,14 @@ export function ContactSection() {
           </motion.div>
         </div>
 
-        {/* Clean Minimal Footer */}
-        <footer className="mt-20 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
+        {/* Clean Studio Footer */}
+        <footer className="mt-20 pt-7 border-t border-slate-900/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
           <p>
-            © 2026 <strong className="font-semibold text-white">zrfkyyy</strong>. All rights reserved.
+            © 2026 <strong className="font-semibold text-slate-900">zrfkyyy</strong>. All rights reserved.
           </p>
           <a
             href="#home"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-orange-600 transition-colors"
           >
             Back to top
             <ArrowUp className="w-3.5 h-3.5" />
