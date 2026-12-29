@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Code2, Film, GraduationCap, MapPin, School } from 'lucide-react'
-import { EDUCATION_TIMELINE, PROFILE } from '../data/portfolioData'
+import { EDUCATION_TIMELINE, PROFILE, PROGRAMMING_LANGUAGES } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
+import { LanguageIcon } from './LanguageIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal } from './MotionReveal'
 import { RollingText } from './RollingText'
@@ -209,31 +210,51 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                 </SurfaceCard>
               </MotionReveal>
 
-              {/* Official Editing Tools SurfaceCard */}
+              {/* Official Editing Tools & Programming Languages SurfaceCard */}
               <MotionReveal delay={0.15} className="h-full">
                 <SurfaceCard tilt={3.5}>
-                  <div className="p-5 sm:p-6 flex h-full flex-col justify-between">
+                  <div className="p-5 sm:p-6 flex h-full flex-col justify-between gap-5">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300 mb-4">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300 mb-3">
+                        Programming Languages
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {PROGRAMMING_LANGUAGES.map((lang) => (
+                          <button
+                            key={lang.id}
+                            type="button"
+                            onClick={() => onGoToWork('projects')}
+                            title={`${lang.name} · ${lang.focus}`}
+                            className="inline-flex items-center gap-2 rounded-xl border border-purple-300/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-white transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
+                          >
+                            <LanguageIcon id={lang.id} className="h-4 w-4 shrink-0" />
+                            <span>{lang.name}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300 mb-3">
                         Motion Software
                       </p>
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         <button
                           type="button"
                           onClick={() => onGoToWork('videos')}
-                          className="group flex w-full items-center justify-between rounded-2xl border border-purple-300/15 bg-white/[0.04] p-3.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
+                          className="group flex w-full items-center justify-between rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
                         >
                           <div className="flex items-center gap-3">
                             <img
                               src="/images/logo-after-effects.png"
                               alt="Adobe After Effects"
-                              className="h-9 w-9 rounded-xl object-contain"
+                              className="h-7 w-7 rounded-lg object-contain"
                             />
                             <div>
-                              <p className="text-sm font-semibold text-white">
+                              <p className="text-xs sm:text-sm font-semibold text-white">
                                 Adobe After Effects
                               </p>
-                              <p className="text-xs text-zinc-400">
+                              <p className="text-[11px] text-zinc-400">
                                 Motion Graphics &amp; VFX
                               </p>
                             </div>
@@ -244,19 +265,19 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                         <button
                           type="button"
                           onClick={() => onGoToWork('videos')}
-                          className="group flex w-full items-center justify-between rounded-2xl border border-purple-300/15 bg-white/[0.04] p-3.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
+                          className="group flex w-full items-center justify-between rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
                         >
                           <div className="flex items-center gap-3">
                             <img
                               src="/images/logo-alight-motion.png"
                               alt="Alight Motion"
-                              className="h-9 w-9 rounded-xl object-contain"
+                              className="h-7 w-7 rounded-lg object-contain"
                             />
                             <div>
-                              <p className="text-sm font-semibold text-white">
+                              <p className="text-xs sm:text-sm font-semibold text-white">
                                 Alight Motion
                               </p>
-                              <p className="text-xs text-zinc-400">
+                              <p className="text-[11px] text-zinc-400">
                                 AMV, GMV &amp; Velocity
                               </p>
                             </div>
@@ -264,11 +285,6 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                           <ArrowUpRight className="w-4 h-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-300" />
                         </button>
                       </div>
-                    </div>
-
-                    <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-medium text-purple-200/80">
-                      <span>3 Live Web Apps</span>
-                      <span>7 Video Edits</span>
                     </div>
                   </div>
                 </SurfaceCard>

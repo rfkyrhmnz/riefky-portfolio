@@ -16,11 +16,13 @@ import {
 import {
   CAPABILITY_CARDS,
   DEV_PROJECTS,
+  PROGRAMMING_LANGUAGES,
   VIDEO_EDITS,
   type DevProject,
   type VideoEditItem,
 } from '../data/portfolioData'
 import type { PortfolioTab } from './AboutSection'
+import { LanguageIcon } from './LanguageIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal, MOTION_EASE, ParallaxMedia } from './MotionReveal'
 import { RollingText } from './RollingText'
@@ -456,6 +458,22 @@ export function PortfolioSection({
                 transition={{ duration: 0.4, ease: MOTION_EASE }}
                 className="space-y-8"
               >
+                {/* Programming Languages Bar (Mirrors "Edited In" in Video Edits!) */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+                    Languages
+                  </span>
+                  {PROGRAMMING_LANGUAGES.map((lang) => (
+                    <span
+                      key={lang.id}
+                      className="inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-[#140e24] pl-1.5 pr-3.5 py-1 text-xs font-semibold text-white"
+                    >
+                      <LanguageIcon id={lang.id} className="h-5 w-5 shrink-0" />
+                      {lang.name}
+                    </span>
+                  ))}
+                </div>
+
                 {DEV_PROJECTS.map((project, idx) => {
                   const isReversed = idx % 2 === 1
                   return (

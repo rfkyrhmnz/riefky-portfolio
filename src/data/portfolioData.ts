@@ -48,6 +48,20 @@ export interface CapabilityCard {
   tags: string[]
 }
 
+export interface ProgrammingLanguage {
+  id: 'javascript' | 'typescript' | 'python' | 'html' | 'css'
+  name: string
+  focus: string
+}
+
+export const PROGRAMMING_LANGUAGES: ProgrammingLanguage[] = [
+  { id: 'javascript', name: 'JavaScript', focus: 'Web & Interactive Apps' },
+  { id: 'typescript', name: 'TypeScript', focus: 'Type-Safe Frontend' },
+  { id: 'python', name: 'Python', focus: 'Automation & Backend' },
+  { id: 'html', name: 'HTML5', focus: 'Semantic Markup' },
+  { id: 'css', name: 'CSS3', focus: 'Responsive Styling' },
+]
+
 export const PROFILE = {
   fullName: 'Muhammad Riefky Rahmana',
   firstName: 'Riefky',
