@@ -3,9 +3,11 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
 import { CustomCursor } from './components/CustomCursor'
+import { LiquidSilkCanvas } from './components/LiquidSilkCanvas'
 import { VelvetAmbientLight } from './components/VelvetAmbientLight'
 import { HeroParallax } from './components/HeroParallax'
 import { AboutSection, type PortfolioTab } from './components/AboutSection'
+import { ShowreelBanner } from './components/ShowreelBanner'
 import { PortfolioSection } from './components/PortfolioSection'
 import { ContactSection } from './components/ContactSection'
 
@@ -103,6 +105,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#08060e] selection:bg-purple-500 selection:text-white">
+      {/* Real-Time Velvet Purple Liquid Silk WebGL Shader Background */}
+      <LiquidSilkCanvas />
+
       {/* Purple Scroll Timeline Line */}
       <motion.div
         style={{ scaleX: smoothProgress }}
@@ -121,20 +126,23 @@ export default function App() {
       {/* Contextual Purple Custom Cursor (Desktop) */}
       <CustomCursor />
 
-      <main>
+      <main className="relative z-10">
         {/* 1. Beach Sunset Parallax Hero (melts seamlessly into #08060e) */}
         <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
         {/* 2. Living Velvet Purple Profile, Roto-Layer Portrait & Tools */}
         <AboutSection onGoToWork={handleGoToWork} />
 
-        {/* 3. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
+        {/* 3. Full-Width CinemaScope Showreel Banner (Real Edits Montage) */}
+        <ShowreelBanner onSelectWork={handleGoToWork} />
+
+        {/* 4. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
         <PortfolioSection
           activeTab={portfolioTab}
           onTabChange={setPortfolioTab}
         />
 
-        {/* 4. Velvet Purple-Black Contact & Footer */}
+        {/* 5. Velvet Purple-Black Contact & Footer */}
         <ContactSection />
       </main>
     </div>

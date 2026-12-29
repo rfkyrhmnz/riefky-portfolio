@@ -16,6 +16,7 @@ import { SocialIcon } from './SocialIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal } from './MotionReveal'
 import { RollingText } from './RollingText'
+import { ScrollBackdropText } from './ScrollBackdropText'
 import { SurfaceCard } from './SurfaceCard'
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
@@ -137,11 +138,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-velvet-dark bg-velvet-grid text-white pt-20 pb-12 sm:pt-28 sm:pb-14 border-t border-purple-300/12 overflow-hidden"
+      className="relative bg-[#08060e]/45 text-white pt-20 pb-12 sm:pt-28 sm:pb-14 border-t border-purple-300/12 overflow-hidden"
     >
-      {/* Living Purple Aurora Depth */}
-      <div className="pointer-events-none absolute top-10 right-[-8%] h-[420px] w-[420px] rounded-full bg-purple-600/20 blur-[150px] animate-aurora-drift" />
-      <div className="pointer-events-none absolute bottom-10 left-[-8%] h-[380px] w-[380px] rounded-full bg-fuchsia-600/15 blur-[150px] animate-aurora-drift-alt" />
+      {/* Scroll-Converging Giant Syne Backdrop Typography */}
+      <ScrollBackdropText
+        topLine="CONNECT"
+        bottomLine="ZRFKYYY"
+        className="absolute top-6 inset-x-0"
+      />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

@@ -53,7 +53,7 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
     <section
       id="about"
       ref={stageRef}
-      className="relative bg-velvet-dark bg-velvet-grid text-white pt-24 pb-20 sm:pt-32 sm:pb-28 overflow-hidden"
+      className="relative bg-gradient-to-b from-[#08060e] via-[#08060e]/40 to-[#08060e]/25 text-white pt-24 pb-16 sm:pt-32 sm:pb-20 overflow-hidden"
     >
       {/* Living Drifting Velvet Purple Aurora Washes */}
       <div className="pointer-events-none absolute -top-20 right-[-6%] h-[460px] w-[460px] rounded-full bg-purple-600/20 blur-[140px] animate-aurora-drift" />

@@ -26,6 +26,7 @@ import { LanguageIcon } from './LanguageIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal, MOTION_EASE, ParallaxMedia } from './MotionReveal'
 import { RollingText } from './RollingText'
+import { ScrollBackdropText } from './ScrollBackdropText'
 import { SurfaceCard } from './SurfaceCard'
 
 interface PortfolioSectionProps {
@@ -381,11 +382,14 @@ export function PortfolioSection({
   return (
     <section
       id="portfolio"
-      className="relative bg-velvet-dark text-white py-20 sm:py-28 border-t border-purple-300/12 overflow-hidden"
+      className="relative bg-[#08060e]/30 text-white py-20 sm:py-28 border-t border-purple-300/12 overflow-hidden"
     >
-      {/* Living Drifting Velvet Purple Background Depth */}
-      <div className="pointer-events-none absolute top-24 left-[-10%] h-[440px] w-[440px] rounded-full bg-purple-600/18 blur-[150px] animate-aurora-drift" />
-      <div className="pointer-events-none absolute bottom-20 right-[-10%] h-[440px] w-[440px] rounded-full bg-fuchsia-600/14 blur-[150px] animate-aurora-drift-alt" />
+      {/* Scroll-Converging Giant Syne Backdrop Typography */}
+      <ScrollBackdropText
+        topLine="SELECTED"
+        bottomLine="SHOWCASE"
+        className="absolute top-6 inset-x-0"
+      />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         {/* Strictly Grouped Discipline Switcher: Dev Projects vs Video Edits */}
