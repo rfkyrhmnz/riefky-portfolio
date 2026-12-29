@@ -392,8 +392,8 @@ export function PortfolioSection({
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         {/* Strictly Grouped Discipline Switcher: Dev Projects vs Video Edits */}
-        <MotionReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-purple-300/12">
-          <div>
+        <MotionReveal className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-10 border-b border-purple-300/12">
+          <div className="min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-purple-300">
               {activeTab === 'projects'
                 ? 'Development Projects'
@@ -401,7 +401,7 @@ export function PortfolioSection({
                   ? 'Motion & VFX Archive'
                   : 'Core Skills'}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl xl:text-[44px] font-extrabold tracking-tight text-white">
               {activeTab === 'projects'
                 ? 'Web Development'
                 : activeTab === 'videos'
@@ -410,7 +410,7 @@ export function PortfolioSection({
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-purple-300/15 bg-[#110c1d]/90 p-1.5 backdrop-blur-xl">
+          <div className="inline-flex w-full sm:w-auto shrink-0 self-start xl:self-end items-center justify-between sm:justify-start gap-1 sm:gap-1.5 rounded-2xl border border-purple-300/15 bg-[#110c1d]/90 p-1.5 backdrop-blur-xl">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -418,7 +418,7 @@ export function PortfolioSection({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`relative flex-1 sm:flex-none inline-flex items-center justify-center whitespace-nowrap rounded-xl px-2 sm:px-4 py-2.5 text-[11px] sm:text-sm font-semibold transition-colors ${
                     isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -429,11 +429,18 @@ export function PortfolioSection({
                       className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 shadow-[0_8px_24px_rgba(147,51,234,0.4)]"
                     />
                   )}
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    {tab.icon === 'code' && <Code2 className="w-3.5 h-3.5" />}
-                    {tab.icon === 'film' && <Film className="w-3.5 h-3.5" />}
-                    {tab.icon === 'layers' && <Layers className="w-3.5 h-3.5" />}
-                    <span>{tab.label}</span>
+                  <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
+                    {tab.icon === 'code' && <Code2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
+                    {tab.icon === 'film' && <Film className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
+                    {tab.icon === 'layers' && <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />}
+                    {tab.id === 'projects' ? (
+                      <>
+                        <span className="sm:hidden">Web Dev</span>
+                        <span className="hidden sm:inline">{tab.label}</span>
+                      </>
+                    ) : (
+                      <span>{tab.label}</span>
+                    )}
                     <span
                       className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
                         isActive ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-zinc-400'
