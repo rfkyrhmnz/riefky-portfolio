@@ -322,9 +322,28 @@ export function PortfolioSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7"
+                className="space-y-6"
               >
-                {VIDEO_EDITS.map((edit, idx) => (
+                <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs">
+                  <span className="font-mono uppercase tracking-[0.18em] text-slate-400">
+                    Primary Tools
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-3.5 py-1.5 font-semibold text-indigo-800 shadow-sm">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#00005B] text-[10px] font-bold text-[#9999FF]">
+                      Ae
+                    </span>
+                    Adobe After Effects
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1.5 font-semibold text-emerald-800 shadow-sm">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#0B2D26] text-[10px] font-bold text-[#2EE59D]">
+                      AM
+                    </span>
+                    Alight Motion
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+                  {VIDEO_EDITS.map((edit, idx) => (
                   <motion.article
                     key={edit.id}
                     initial={{ opacity: 0, y: 24 }}
@@ -437,7 +456,8 @@ export function PortfolioSection({
                       </div>
                     </div>
                   </motion.article>
-                ))}
+                  ))}
+                </div>
               </motion.div>
             )}
 

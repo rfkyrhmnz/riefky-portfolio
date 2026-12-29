@@ -20,7 +20,7 @@ const TRAIL_CARDS = [
   },
   {
     title: 'Call of Duty GMV',
-    tag: 'MOTION VFX',
+    tag: 'AFTER EFFECTS',
     gradient: 'from-slate-900 via-indigo-900 to-blue-600',
     icon: 'film',
     metric: '3D Camera & Beat Sync',
@@ -34,7 +34,7 @@ const TRAIL_CARDS = [
   },
   {
     title: '3D Metallic VFX',
-    tag: 'AMV COMPOSITING',
+    tag: 'AFTER EFFECTS',
     gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
     icon: 'sparkles',
     metric: 'Typography & Lighting',
@@ -48,10 +48,10 @@ const TRAIL_CARDS = [
   },
   {
     title: 'AMV Kinetic Flow',
-    tag: 'VELOCITY & FX',
+    tag: 'ALIGHT MOTION',
     gradient: 'from-blue-700 via-indigo-700 to-sky-600',
     icon: 'film',
-    metric: 'Rhythmic Editing',
+    metric: 'Velocity & Impact FX',
   },
 ]
 

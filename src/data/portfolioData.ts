@@ -56,7 +56,7 @@ export const PROFILE = {
   heroTagline:
     'Web developer and motion VFX editor building clean web applications and high-energy AMV/GMV visual edits.',
   aboutBio:
-    'I am an Informatics Engineering Education student at Universitas Negeri Malang working in web development and motion VFX editing. On the engineering side, I build responsive web applications; on the creative side, I specialize in AMV and GMV editing with dynamic motion graphics, visual effects compositing, and rhythmic velocity flow.',
+    'I am an Informatics Engineering Education student at Universitas Negeri Malang working in web development and motion VFX editing. On the engineering side, I build responsive web applications; on the creative side, I craft AMV and GMV edits in Adobe After Effects and Alight Motion with dynamic motion graphics, visual effects compositing, and rhythmic velocity flow.',
   images: {
     heroBackground: '/images/hero-beach-sunset.jpg',
     heroSubject: '/images/hero-subject.png',
@@ -164,7 +164,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     format: 'Reel',
     description:
       'Game music video edit combining dynamic 3D camera sweeps, beat-synced transitions, velocity flow, and crisp visual effects compositing.',
-    tags: ['GMV', 'Motion VFX', '3D Camera', 'Beat Sync'],
+    tags: ['GMV', 'After Effects', '3D Camera', 'Beat Sync'],
     instagramUrl:
       'https://www.instagram.com/reel/DbySj0eAhKj/?bqrl=MWx1ajd4cXgzanRxaA==',
     embedUrl: 'https://www.instagram.com/reel/DbySj0eAhKj/embed/',
@@ -178,7 +178,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     format: 'Reel',
     description:
       'Dark atmospheric motion VFX sequence built with glowing metallic 3D typography, directional motion blur, and layered light-ray compositing.',
-    tags: ['AMV', '3D Typography', 'VFX Compositing', 'Lighting FX'],
+    tags: ['AMV', 'After Effects', '3D Typography', 'VFX Compositing'],
     instagramUrl:
       'https://www.instagram.com/reel/C1ejH_frBGR/?knvt=MWtlMGdwNGNoM25yZw==',
     embedUrl: 'https://www.instagram.com/reel/C1ejH_frBGR/embed/',
@@ -192,7 +192,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     format: 'Reel',
     description:
       'Story-driven animated edit combining warm golden color grading, atmospheric bloom overlays, and smooth kinetic typography synced to the track.',
-    tags: ['AMV', 'Kinetic Text', 'Color Grading', 'Glow Overlays'],
+    tags: ['AMV', 'Alight Motion', 'Kinetic Text', 'Color Grading'],
     instagramUrl:
       'https://www.instagram.com/reel/DbtRP0GSaxw/?fqnt=MWc1MTlxMWhnNGlkbg==',
     embedUrl: 'https://www.instagram.com/reel/DbtRP0GSaxw/embed/',
@@ -206,7 +206,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     format: 'IGTV',
     description:
       'High-tempo Free Fire gameplay montage built around tight beat synchronization, velocity ramping, impact shakes, and layered VFX transitions.',
-    tags: ['GMV', 'Velocity Flow', 'Impact VFX', 'IGTV'],
+    tags: ['GMV', 'Alight Motion', 'Velocity Flow', 'Impact VFX'],
     instagramUrl:
       'https://www.instagram.com/tv/CYXZbnepCY3/?jplx=NDhzbDhjNTBxczBk',
     embedUrl: 'https://www.instagram.com/tv/CYXZbnepCY3/embed/',
@@ -249,7 +249,7 @@ export const EXPERTISE_TIMELINE: TimelineItem[] = [
     id: 2,
     org: 'Motion Graphics & VFX Editing',
     role: 'AMV, GMV & Visual Effects Compositing',
-    meta: '3D Camera Motion · Velocity Flow · Kinetic Typography · VFX',
+    meta: 'Adobe After Effects · Alight Motion · Velocity Flow · VFX',
     tag: 'Motion VFX',
     period: 'Active',
     icon: 'film',
@@ -281,8 +281,8 @@ export const CAPABILITY_CARDS: CapabilityCard[] = [
     category: 'Motion & VFX',
     level: 'Core Craft',
     description:
-      'High-impact anime and gaming music video edits crafted with frame-accurate beat sync, smooth velocity curves, and energetic pacing.',
-    tags: ['AMV', 'GMV', 'Velocity Flow', 'Beat Sync'],
+      'High-impact anime and gaming music video edits crafted in Adobe After Effects and Alight Motion with frame-accurate beat sync, smooth velocity curves, and energetic pacing.',
+    tags: ['After Effects', 'Alight Motion', 'AMV & GMV', 'Velocity & Beat Sync'],
   },
   {
     id: 'motion-vfx',
@@ -290,7 +290,7 @@ export const CAPABILITY_CARDS: CapabilityCard[] = [
     category: 'Motion & VFX',
     level: 'Specialty',
     description:
-      'Custom 3D camera transitions, metallic typography, glow overlays, directional blurs, and visual effects tailored for standout short-form and showcase edits.',
-    tags: ['Motion VFX', '3D Typography', 'Compositing', 'Color Grading'],
+      'Custom 3D camera transitions, metallic typography, glow overlays, directional blurs, and layered compositing built in After Effects and Alight Motion.',
+    tags: ['After Effects', 'Alight Motion', '3D Typography', 'VFX Compositing'],
   },
 ]
