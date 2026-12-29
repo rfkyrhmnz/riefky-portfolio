@@ -160,7 +160,7 @@ export function ContactSection() {
                 <span className="text-amethyst">together.</span>
               </h2>
               <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                Have a web project, AMV/GMV edit, or event aftermovie in mind? Send a message directly and I will respond promptly.
+                Have a web project, motion graphics piece, or AMV/GMV edit in mind? Send a message directly and I will respond promptly.
               </p>
             </div>
 
@@ -304,7 +304,7 @@ export function ContactSection() {
                     >
                       <option value="Web Development Project">Web Development Project</option>
                       <option value="Motion VFX Editing (AMV / GMV)">Motion VFX Editing (AMV / GMV)</option>
-                      <option value="Event Recap & Aftermovie">Event Recap &amp; Aftermovie</option>
+                      <option value="Motion Graphics & Velocity Edit">Motion Graphics &amp; Velocity Edit</option>
                       <option value="Web & Video Package">Web &amp; Video Package</option>
                       <option value="General Collaboration">General Collaboration</option>
                     </select>

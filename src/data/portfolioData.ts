@@ -234,12 +234,12 @@ export const VIDEO_EDITS: VideoEditItem[] = [
   },
   {
     id: 'workshop-kulit-jagung',
-    title: 'Corn Husk Craft Workshop Recap',
-    category: 'Event Recap · Film Overlay',
+    title: 'Layered Motion Graphics Edit',
+    category: 'Motion Graphics · Compositing',
     format: 'Reel',
     description:
-      'Community workshop recap for UM BBM 2026 in Purworejo Village, edited with warm double-exposure blends, vintage film grain overlays, and smooth narrative pacing.',
-    tags: ['Event Recap', 'Film Overlay', 'Double Exposure', 'UM BBM 2026'],
+      'Motion graphics edit featuring layered double-exposure blends, animated vintage film overlays, and smooth visual transitions.',
+    tags: ['Motion Graphics', 'Compositing', 'Film Overlay', 'Smooth Transitions'],
     instagramUrl:
       'https://www.instagram.com/reel/Da9iYxIPcZ2/?knvt=cWo5NTlhNGozd2R3',
     embedUrl: 'https://www.instagram.com/reel/Da9iYxIPcZ2/embed/',
@@ -249,12 +249,12 @@ export const VIDEO_EDITS: VideoEditItem[] = [
   },
   {
     id: 'workshop-tiedye',
-    title: 'Tie-Dye Workshop Motion Recap',
-    category: 'Event Recap · Motion Graphics',
+    title: 'Social UI Motion Graphics',
+    category: 'Motion Graphics · UI Animation',
     format: 'Reel',
     description:
-      'Creative community recap video for the Purworejo TPQ tie-dye tote bag workshop, styled with layered social-card motion graphics and smooth camera transitions.',
-    tags: ['Event Recap', 'Motion Graphics', 'UI Card Animation', 'UM BBM 2026'],
+      'Motion graphics edit built around floating social-card UI layouts, smooth 3D camera keyframes, and clean layered transitions.',
+    tags: ['Motion Graphics', 'UI Animation', '3D Camera', 'Keyframing'],
     instagramUrl:
       'https://www.instagram.com/reel/DbCsYL6Pdzw/?jplx=MWxsb2NxYTN2NndqZA==',
     embedUrl: 'https://www.instagram.com/reel/DbCsYL6Pdzw/embed/',
@@ -264,12 +264,12 @@ export const VIDEO_EDITS: VideoEditItem[] = [
   },
   {
     id: 'sign-system-proker',
-    title: 'Sign System Project Aftermovie',
-    category: 'Documentary · Motion VFX',
+    title: 'Beat-Sync Velocity & VFX Edit',
+    category: 'Velocity · Beat-Sync VFX',
     format: 'Reel',
     description:
-      'Closing KKN UM BBM 2026 documentary capturing the village road sign installation, enhanced with glowing directional motion graphics, dynamic masks, and rhythmic cuts.',
-    tags: ['Documentary', 'Motion VFX', 'Masking & Overlays', 'UM BBM 2026'],
+      'High-impact beat-synced velocity edit combining punchy bass-drop transitions, rhythmic camera shakes, glowing motion overlays, and dynamic masking.',
+    tags: ['Beat Sync', 'Velocity Edit', 'Impact VFX', 'Motion Overlays'],
     instagramUrl:
       'https://www.instagram.com/reel/DbXPdYnPUah/?bqrl=ajV5M3hqbmljMWR2',
     embedUrl: 'https://www.instagram.com/reel/DbXPdYnPUah/embed/',

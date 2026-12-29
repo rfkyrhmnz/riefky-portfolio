@@ -34,7 +34,7 @@ interface PortfolioSectionProps {
   onTabChange: (tab: PortfolioTab) => void
 }
 
-type VideoSubFilter = 'all' | 'amv-gmv' | 'event'
+type VideoSubFilter = 'all' | 'amv-gmv' | 'motion'
 
 function ProjectBrowserFrame({ project }: { project: DevProject }) {
   const shortHost = project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
@@ -364,7 +364,7 @@ export function PortfolioSection({
     if (videoFilter === 'amv-gmv') {
       return v.category.includes('GMV') || v.category.includes('AMV')
     }
-    return v.category.includes('Event') || v.category.includes('Documentary')
+    return !v.category.includes('GMV') && !v.category.includes('AMV')
   })
 
   const tabs: {
@@ -656,7 +656,7 @@ export function PortfolioSection({
                       [
                         { id: 'all', label: `All (${VIDEO_EDITS.length})` },
                         { id: 'amv-gmv', label: 'AMV & GMV (4)' },
-                        { id: 'event', label: 'Event & Aftermovie (3)' },
+                        { id: 'motion', label: 'Motion & Beat-Sync (3)' },
                       ] as { id: VideoSubFilter; label: string }[]
                     ).map((f) => (
                       <button
