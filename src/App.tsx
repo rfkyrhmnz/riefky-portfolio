@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
+import Lenis from 'lenis'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
+import { CustomCursor } from './components/CustomCursor'
 import { HeroParallax } from './components/HeroParallax'
 import { AboutSection } from './components/AboutSection'
 import { PortfolioTransition } from './components/PortfolioTransition'
@@ -13,6 +15,46 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home')
   const [isLightTheme, setIsLightTheme] = useState(false)
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('projects')
+  const lenisRef = useRef<Lenis | null>(null)
+
+  // Butter-smooth inertia scroll (Lenis)
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    })
+    lenisRef.current = lenis
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    // Smoothly intercept same-page hash links (#contact, etc.)
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null
+      if (!target) return
+      const hash = target.getAttribute('href')
+      if (!hash || hash === '#') return
+      const el = document.querySelector(hash)
+      if (el instanceof HTMLElement) {
+        e.preventDefault()
+        lenis.scrollTo(el, { offset: 0, duration: 1.25 })
+      }
+    }
+    document.addEventListener('click', onAnchorClick)
+
+    return () => {
+      document.removeEventListener('click', onAnchorClick)
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
 
   // Top scroll progress bar
   const { scrollYProgress } = useScroll()
@@ -52,7 +94,10 @@ export default function App() {
 
   const scrollToSection = useCallback((id: NavSectionId) => {
     const el = document.getElementById(id)
-    if (el) {
+    if (!el) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: 0, duration: 1.25 })
+    } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }, [])
@@ -80,6 +125,9 @@ export default function App() {
         isLightTheme={isLightTheme}
         onNavigate={scrollToSection}
       />
+
+      {/* Desktop Contextual Custom Cursor */}
+      <CustomCursor isLightTheme={isLightTheme} />
 
       <main>
         {/* 1. Beach Sunset Parallax Hero */}

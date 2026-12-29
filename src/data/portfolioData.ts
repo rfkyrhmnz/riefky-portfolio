@@ -25,6 +25,7 @@ export interface VideoEditItem {
   instagramUrl: string
   embedUrl: string
   thumbnail?: string
+  previewVideo?: string
   accent: string
 }
 
@@ -169,6 +170,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/DbySj0eAhKj/?bqrl=MWx1ajd4cXgzanRxaA==',
     embedUrl: 'https://www.instagram.com/reel/DbySj0eAhKj/embed/',
     thumbnail: '/images/video-edit-1.jpg',
+    previewVideo: '/videos/preview-1.mp4',
     accent: 'from-slate-900 via-blue-950 to-sky-700',
   },
   {
@@ -183,6 +185,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/C1ejH_frBGR/?knvt=MWtlMGdwNGNoM25yZw==',
     embedUrl: 'https://www.instagram.com/reel/C1ejH_frBGR/embed/',
     thumbnail: '/images/video-edit-2.jpg',
+    previewVideo: '/videos/preview-2.mp4',
     accent: 'from-slate-950 via-amber-950 to-yellow-700',
   },
   {
@@ -197,6 +200,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/DbtRP0GSaxw/?fqnt=MWc1MTlxMWhnNGlkbg==',
     embedUrl: 'https://www.instagram.com/reel/DbtRP0GSaxw/embed/',
     thumbnail: '/images/video-edit-3.jpg',
+    previewVideo: '/videos/preview-3.mp4',
     accent: 'from-slate-900 via-orange-950 to-amber-600',
   },
   {
@@ -211,6 +215,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/tv/CYXZbnepCY3/?jplx=NDhzbDhjNTBxczBk',
     embedUrl: 'https://www.instagram.com/tv/CYXZbnepCY3/embed/',
     thumbnail: '/images/video-edit-4.jpg',
+    previewVideo: '/videos/preview-4.mp4',
     accent: 'from-slate-950 via-indigo-950 to-blue-700',
   },
   {
@@ -225,6 +230,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/Da9iYxIPcZ2/?knvt=cWo5NTlhNGozd2R3',
     embedUrl: 'https://www.instagram.com/reel/Da9iYxIPcZ2/embed/',
     thumbnail: '/images/video-edit-5.jpg',
+    previewVideo: '/videos/preview-5.mp4',
     accent: 'from-amber-950 via-stone-900 to-orange-800',
   },
   {
@@ -239,6 +245,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/DbCsYL6Pdzw/?jplx=MWxsb2NxYTN2NndqZA==',
     embedUrl: 'https://www.instagram.com/reel/DbCsYL6Pdzw/embed/',
     thumbnail: '/images/video-edit-6.jpg',
+    previewVideo: '/videos/preview-6.mp4',
     accent: 'from-slate-900 via-amber-900 to-rose-900',
   },
   {
@@ -253,6 +260,7 @@ export const VIDEO_EDITS: VideoEditItem[] = [
       'https://www.instagram.com/reel/DbXPdYnPUah/?bqrl=ajV5M3hqbmljMWR2',
     embedUrl: 'https://www.instagram.com/reel/DbXPdYnPUah/embed/',
     thumbnail: '/images/video-edit-7.jpg',
+    previewVideo: '/videos/preview-7.mp4',
     accent: 'from-sky-950 via-blue-900 to-slate-900',
   },
 ]

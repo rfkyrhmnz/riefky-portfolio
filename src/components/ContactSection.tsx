@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
+import { Magnetic } from './Magnetic'
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -254,23 +255,25 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {status === 'submitting' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending Message...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
-              </button>
+              <Magnetic strength={0.1} className="block w-full">
+                <button
+                  type="submit"
+                  disabled={status === 'submitting'}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {status === 'submitting' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending Message...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              </Magnetic>
 
               <AnimatePresence>
                 {status === 'success' && (

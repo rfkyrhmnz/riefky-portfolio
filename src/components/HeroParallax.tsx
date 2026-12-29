@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
+import { Magnetic } from './Magnetic'
 
 interface HeroParallaxProps {
   onExploreAbout: () => void
@@ -206,19 +207,23 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#060913] via-[#060913]/50 to-transparent" />
 
         {/* Clean Scroll Indicator */}
-        <motion.button
-          type="button"
-          onClick={onExploreAbout}
-          style={{ opacity: scrollIndicatorOpacity }}
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-5 right-4 sm:bottom-7 sm:right-10 z-30 flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#060913]/65 px-3.5 py-2 text-amber-100/90 backdrop-blur-md hover:border-amber-300/60 hover:text-white transition-colors"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em]">
-            Scroll
-          </span>
-          <ArrowDown className="w-3.5 h-3.5 text-amber-300" />
-        </motion.button>
+        <div className="absolute bottom-5 right-4 sm:bottom-7 sm:right-10 z-30">
+          <Magnetic strength={0.3}>
+            <motion.button
+              type="button"
+              onClick={onExploreAbout}
+              style={{ opacity: scrollIndicatorOpacity }}
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#060913]/65 px-3.5 py-2 text-amber-100/90 backdrop-blur-md hover:border-amber-300/60 hover:text-white transition-colors"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em]">
+                Scroll
+              </span>
+              <ArrowDown className="w-3.5 h-3.5 text-amber-300" />
+            </motion.button>
+          </Magnetic>
+        </div>
 
         {/* Scroll-linked dark transition veil */}
         <motion.div

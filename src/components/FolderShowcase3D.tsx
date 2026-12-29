@@ -144,6 +144,7 @@ export function FolderShowcase3D({ onSelectTab }: FolderShowcase3DProps) {
               onMouseLeave={() => setHoveredId(null)}
               onFocus={() => setHoveredId(folder.id)}
               onClick={() => onSelectTab(folder.id)}
+              data-cursor="open"
               className="group relative mx-auto w-full max-w-[300px] h-[245px] perspective-1000 text-left focus:outline-none"
             >
               <div

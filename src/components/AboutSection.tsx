@@ -14,6 +14,8 @@ import {
   type TimelineItem,
 } from '../data/portfolioData'
 import { FolderShowcase3D, type PortfolioTab } from './FolderShowcase3D'
+import { Magnetic } from './Magnetic'
+import { VelocityMarquee } from './VelocityMarquee'
 
 interface AboutSectionProps {
   onGoToProjects: () => void
@@ -108,20 +110,24 @@ export function AboutSection({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <button
-                type="button"
-                onClick={onGoToProjects}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.03] hover:brightness-110"
-              >
-                View Projects
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white/85 backdrop-blur-md transition-all hover:border-blue-400/50 hover:bg-white/[0.08] hover:text-white"
-              >
-                Get in Touch
-              </a>
+              <Magnetic>
+                <button
+                  type="button"
+                  onClick={onGoToProjects}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.03] hover:brightness-110"
+                >
+                  View Projects
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white/85 backdrop-blur-md transition-all hover:border-blue-400/50 hover:bg-white/[0.08] hover:text-white"
+                >
+                  Get in Touch
+                </a>
+              </Magnetic>
             </div>
           </motion.div>
 
@@ -323,6 +329,9 @@ export function AboutSection({
 
       {/* 4. 3D Interactive Glassmorphic Archive Folders */}
       <FolderShowcase3D onSelectTab={onSelectFolderTab} />
+
+      {/* 5. Scroll Velocity-Reactive Tools & Skills Marquee */}
+      <VelocityMarquee />
     </section>
   )
 }
