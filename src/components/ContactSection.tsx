@@ -46,31 +46,28 @@ export function ContactSection() {
     setErrorDetail('')
 
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: senderName.trim(),
-            email: senderEmail.trim(),
-            inquiry_type: subject,
-            message: senderMessage.trim(),
-            _replyto: senderEmail.trim(),
-            _subject: `Portfolio Inquiry (${subject}) — ${senderName.trim()}`,
-            _template: 'table',
-            _captcha: 'false',
-          }),
-        }
-      )
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: senderName.trim(),
+          email: senderEmail.trim(),
+          inquiry_type: subject,
+          message: senderMessage.trim(),
+        }),
+      })
 
-      const data = await response.json().catch(() => null)
-      if (!response.ok || (data && data.success === 'false')) {
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean
+        error?: string
+      } | null
+
+      if (!response.ok || !data?.ok) {
         throw new Error(
-          data?.message || 'Unable to send your message right now. Please try email directly.'
+          data?.error || 'Unable to send your message right now. Please try email directly.'
         )
       }
 
