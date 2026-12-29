@@ -8,7 +8,7 @@ export default defineConfig({
     host: true,
     proxy: {
       '/api': {
-        target: 'https://riefky-portfolio.vercel.app',
+        target: 'https://zrfkyyy.vercel.app',
         changeOrigin: true,
       },
     },

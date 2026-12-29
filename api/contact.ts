@@ -58,7 +58,7 @@ function buildHtmlEmail(data: {
           ${safeMessage}
         </div>
         <p style="margin: 20px 0 0; font-size: 12px; color: #94a3b8;">
-          Sent via riefky-portfolio.vercel.app · Click Reply to respond directly to ${safeName}.
+          Sent via zrfkyyy.vercel.app · Click Reply to respond directly to ${safeName}.
         </p>
       </div>
     </div>
@@ -115,7 +115,7 @@ export async function POST(request: Request): Promise<Response> {
     if (resendKey) {
       provider = 'resend'
       const fromAddress =
-        process.env.RESEND_FROM_EMAIL || 'Riefky Portfolio <onboarding@resend.dev>'
+        process.env.RESEND_FROM_EMAIL || 'zrfkyyy Portfolio <onboarding@resend.dev>'
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -190,7 +190,7 @@ export async function POST(request: Request): Promise<Response> {
           email,
           subject: emailSubject,
           message: `Inquiry Type: ${inquiryType}\n\n${message}`,
-          from_name: 'Riefky Portfolio',
+          from_name: 'zrfkyyy Portfolio',
         }),
       })
 
