@@ -245,16 +245,14 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {PROGRAMMING_LANGUAGES.map((lang) => (
-                          <button
+                          <span
                             key={lang.id}
-                            type="button"
-                            onClick={() => onGoToWork('projects')}
                             title={`${lang.name} · ${lang.focus}`}
-                            className="inline-flex items-center gap-2 rounded-xl border border-purple-300/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-white transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
+                            className="inline-flex items-center gap-2 rounded-xl border border-purple-300/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-white"
                           >
                             <LanguageIcon id={lang.id} className="h-4 w-4 shrink-0" />
                             <span>{lang.name}</span>
-                          </button>
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -264,51 +262,37 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                         Motion Software
                       </p>
                       <div className="space-y-2.5">
-                        <button
-                          type="button"
-                          onClick={() => onGoToWork('videos')}
-                          className="group flex w-full items-center justify-between rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
-                        >
-                          <div className="flex items-center gap-3">
-                            <img
-                              src="/images/logo-after-effects.png"
-                              alt="Adobe After Effects"
-                              className="h-7 w-7 rounded-lg object-contain"
-                            />
-                            <div>
-                              <p className="text-xs sm:text-sm font-semibold text-white">
-                                Adobe After Effects
-                              </p>
-                              <p className="text-[11px] text-zinc-400">
-                                Motion Graphics &amp; VFX
-                              </p>
-                            </div>
+                        <div className="flex w-full items-center gap-3 rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5">
+                          <img
+                            src="/images/logo-after-effects.png"
+                            alt="Adobe After Effects"
+                            className="h-7 w-7 rounded-lg object-contain shrink-0"
+                          />
+                          <div>
+                            <p className="text-xs sm:text-sm font-semibold text-white">
+                              Adobe After Effects
+                            </p>
+                            <p className="text-[11px] text-zinc-400">
+                              Motion Graphics &amp; VFX
+                            </p>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-300" />
-                        </button>
+                        </div>
 
-                        <button
-                          type="button"
-                          onClick={() => onGoToWork('videos')}
-                          className="group flex w-full items-center justify-between rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5 text-left transition-all hover:border-purple-400/55 hover:bg-purple-500/15"
-                        >
-                          <div className="flex items-center gap-3">
-                            <img
-                              src="/images/logo-alight-motion.png"
-                              alt="Alight Motion"
-                              className="h-7 w-7 rounded-lg object-contain"
-                            />
-                            <div>
-                              <p className="text-xs sm:text-sm font-semibold text-white">
-                                Alight Motion
-                              </p>
-                              <p className="text-[11px] text-zinc-400">
-                                AMV, GMV &amp; Velocity
-                              </p>
-                            </div>
+                        <div className="flex w-full items-center gap-3 rounded-xl border border-purple-300/15 bg-white/[0.04] px-3 py-2.5">
+                          <img
+                            src="/images/logo-alight-motion.png"
+                            alt="Alight Motion"
+                            className="h-7 w-7 rounded-lg object-contain shrink-0"
+                          />
+                          <div>
+                            <p className="text-xs sm:text-sm font-semibold text-white">
+                              Alight Motion
+                            </p>
+                            <p className="text-[11px] text-zinc-400">
+                              AMV, GMV &amp; Velocity
+                            </p>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-300" />
-                        </button>
+                        </div>
                       </div>
                     </div>
                   </div>
