@@ -431,7 +431,7 @@ export function ContactSection() {
         {/* Footer */}
         <footer className="mt-20 pt-8 border-t border-slate-200/80 text-center">
           <p className="text-xs sm:text-sm text-slate-500">
-            © 2026 <strong className="font-semibold text-slate-800">{PROFILE.fullName}</strong>. All rights reserved.
+            © 2026 <strong className="font-semibold text-slate-800">zrfkyyy</strong>. All rights reserved.
           </p>
         </footer>
       </div>
