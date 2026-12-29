@@ -53,9 +53,9 @@ export const PROFILE = {
   location: 'Malang, East Java, Indonesia',
   headlineRole: 'Video Editor & Web Developer',
   heroTagline:
-    'Building modern web applications and crafting high-impact video edits — focused on clarity, smooth motion, and measurable results.',
+    'Web developer and video editor building clean web applications and visual content.',
   aboutBio:
-    'I am an Informatics Engineering Education student at Universitas Negeri Malang working across web development and video post-production. I design and build responsive web applications while crafting structured, cinematic edits tailored to elevate brands, events, and digital products.',
+    'I am an Informatics Engineering Education student at Universitas Negeri Malang working in web development and video editing. I build responsive web applications and produce clean, engaging video edits for brands, organizations, and events.',
   images: {
     heroBackground: '/images/hero-beach-sunset.jpg',
     heroSubject: '/images/hero-subject.png',
@@ -139,7 +139,7 @@ export const DEV_PROJECTS: DevProject[] = [
     url: 'https://rack-and-route.vercel.app/',
     hostBadge: 'Vercel',
     shortDescription:
-      'An interactive 3D educational simulation for Informatics students — design data center topologies, configure IP addressing, secure VLANs, and troubleshoot network incidents.',
+      'An interactive 3D educational simulation for Informatics students to design data center topologies, configure IP addresses, secure VLANs, and solve network incidents.',
     fullDescription:
       'Rack & Route is a browser-based 3D computer networking simulation tailored for Informatics Engineering education. Users step into the role of a data center architect to build topologies across ISP, Router, Switch, and Server nodes while solving structured networking missions.',
     highlights: [
@@ -162,7 +162,7 @@ export const VIDEO_PRODUCTION_CARDS: VideoServiceCard[] = [
     style: '9:16 Vertical · High-Retention Pacing',
     aspect: '9:16',
     description:
-      'Fast-paced vertical edits engineered for TikTok and Instagram Reels — combining beat-synced transitions, kinetic typography, clean audio mixing, and strong visual hooks.',
+      'Vertical edits built for TikTok and Instagram Reels with beat-synced transitions, clean typography, balanced audio mixing, and strong opening hooks.',
     deliverables: ['TikTok & Reels', 'Kinetic Typography', 'Sound Design'],
     watchUrl: 'https://www.tiktok.com/@rfkyrhmnz?_r=1&_t=ZS-9CbT5Kry8cG',
     watchLabel: 'Watch on TikTok',

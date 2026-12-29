@@ -236,7 +236,7 @@ export function ContactSection() {
                   >
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                     <span>
-                      Message sent successfully. Thank you for reaching out — I will reply to your email shortly.
+                      Message sent successfully. Thank you for reaching out. I will reply to your email shortly.
                     </span>
                   </motion.div>
                 )}

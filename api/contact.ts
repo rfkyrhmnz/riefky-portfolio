@@ -106,7 +106,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     const recipient = process.env.CONTACT_TO_EMAIL || TARGET_EMAIL
-    const emailSubject = `[Portfolio] ${inquiryType} — ${name}`
+    const emailSubject = `[Portfolio] ${inquiryType}: ${name}`
     const html = buildHtmlEmail({ name, email, inquiryType, message })
     const plainText = `New Portfolio Inquiry\n\nName: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`
 

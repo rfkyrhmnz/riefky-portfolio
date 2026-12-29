@@ -40,13 +40,13 @@ function PalmCanopySvg({ flip = false }: { flip?: boolean }) {
     >
       {/* Natural arched coastal palm fronds entering gracefully from top-left corner */}
       <g fill="#060812">
-        {/* Frond 1 — sweeping upper arc */}
+        {/* Frond 1: sweeping upper arc */}
         <path d="M-20 45 C48 16 142 12 248 48 C186 44 128 52 72 72 C136 62 192 66 254 88 C182 84 114 90 54 108 C110 100 162 106 218 128 C148 122 86 124 30 138 L-20 112 Z" />
-        {/* Frond 2 — mid-diagonal sweeping palm frond with organic feathered leaf blades */}
+        {/* Frond 2: mid-diagonal sweeping palm frond */}
         <path d="M-25 88 C62 84 156 106 268 168 C210 154 162 148 112 148 C166 164 212 184 254 212 C196 196 144 186 92 182 C138 202 178 224 212 252 C156 230 108 214 58 206 C96 228 128 252 154 278 C102 252 56 232 8 222 L-25 170 Z" />
-        {/* Frond 3 — lower drooping coastal palm frond */}
+        {/* Frond 3: lower drooping coastal palm frond */}
         <path d="M-20 148 C34 176 86 218 134 282 C96 256 64 238 32 226 C64 260 90 296 112 338 C76 306 46 278 16 256 C34 288 46 318 54 352 C26 316 4 282 -20 248 Z" />
-        {/* Frond 4 — top-edge silhouette */}
+        {/* Frond 4: top-edge silhouette */}
         <path d="M-15 -10 C75 -10 178 4 295 36 C224 28 162 28 104 38 C166 38 222 46 280 68 C206 58 138 56 76 66 L-15 36 Z" />
       </g>
       {/* Subtle warm golden sunset rim light tracing frond spines */}
@@ -188,10 +188,10 @@ export function HeroParallax({
           <PalmCanopySvg flip />
         </motion.div>
 
-        {/* LAYER 5: Executive Identity Header */}
+        {/* LAYER 5: Clean Minimal Hero Header */}
         <motion.div
           style={{ y: identityY, opacity: identityOpacity }}
-          className="relative z-30 flex h-full flex-col items-center justify-start pt-20 sm:pt-28 px-5 text-center pointer-events-none"
+          className="relative z-30 flex h-full flex-col items-center justify-start pt-24 sm:pt-32 px-5 text-center pointer-events-none"
         >
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -208,23 +208,11 @@ export function HeroParallax({
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-4xl font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.85)]"
-          >
-            Muhammad{' '}
-            <span className="bg-gradient-to-r from-white via-amber-100 to-orange-300 bg-clip-text text-transparent">
-              Riefky Rahmana
-            </span>
-          </motion.h1>
-
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.32 }}
-            className="mt-3 max-w-xl text-xs sm:text-sm md:text-base text-amber-50/90 leading-relaxed drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]"
+            transition={{ duration: 0.7, delay: 0.22 }}
+            className="mt-4 max-w-lg text-sm sm:text-base md:text-lg font-medium text-amber-50/95 leading-relaxed drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]"
           >
             {PROFILE.heroTagline}
           </motion.p>
@@ -232,7 +220,7 @@ export function HeroParallax({
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.42 }}
+            transition={{ duration: 0.7, delay: 0.34 }}
             className="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
           >
             <button
