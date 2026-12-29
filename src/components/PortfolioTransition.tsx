@@ -21,9 +21,6 @@ export function PortfolioTransition() {
           style={{ scale: textScale, opacity: textOpacity }}
           className="relative z-10 text-center select-none will-change-transform"
         >
-          <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.32em] sm:tracking-[0.38em] text-blue-400 mb-3">
-            02 // SELECTED WORKS
-          </p>
           <h2 className="font-display text-[13vw] sm:text-[11vw] lg:text-[142px] font-black tracking-tight leading-none text-white">
             PORTFOLIO
           </h2>

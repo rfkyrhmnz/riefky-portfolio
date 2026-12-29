@@ -68,9 +68,6 @@ export function AboutSection({
           style={{ scale: aboutScale, opacity: aboutOpacity }}
           className="text-center will-change-transform"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.34em] text-blue-400/90 mb-3">
-            01 // PROFILE
-          </p>
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white">
             About Me
           </h2>

@@ -1,11 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Code2, Film } from 'lucide-react'
+import { ArrowDown, Code2, Film } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
-import { SocialIcon } from './SocialIcon'
 
 interface HeroParallaxProps {
-  onExploreProjects: () => void
   onExploreAbout: () => void
 }
 
@@ -59,10 +57,7 @@ function PalmCanopySvg({ flip = false }: { flip?: boolean }) {
   )
 }
 
-export function HeroParallax({
-  onExploreProjects,
-  onExploreAbout,
-}: HeroParallaxProps) {
+export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   const mouseX = useMotionValue(0)
@@ -206,46 +201,6 @@ export function HeroParallax({
               <Code2 className="w-3.5 h-3.5 text-sky-300" />
               Web Developer
             </span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-4 max-w-lg text-sm sm:text-base md:text-lg font-medium text-amber-50/95 leading-relaxed drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]"
-          >
-            {PROFILE.heroTagline}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.34 }}
-            className="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
-          >
-            <button
-              type="button"
-              onClick={onExploreProjects}
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.45)] transition-all hover:scale-[1.03] hover:brightness-110"
-            >
-              View Projects
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-
-            <div className="flex items-center gap-1.5 rounded-full border border-white/20 bg-[#090d1b]/60 p-1 backdrop-blur-md">
-              {PROFILE.socials.map((s) => (
-                <a
-                  key={s.id}
-                  href={s.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  title={`${s.name} (${s.handle})`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-white/85 transition-all hover:bg-white hover:text-slate-950 hover:scale-110"
-                >
-                  <SocialIcon id={s.id} className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
           </motion.div>
         </motion.div>
 

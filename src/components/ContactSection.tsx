@@ -153,10 +153,7 @@ export function ContactSection() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-blue-600">
-            03 // CONTACT
-          </p>
-          <h2 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
             Let&apos;s Work Together
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-600">

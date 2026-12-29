@@ -83,10 +83,7 @@ export default function App() {
 
       <main>
         {/* 1. Beach Sunset Parallax Hero */}
-        <HeroParallax
-          onExploreProjects={() => handleSelectFolderTab('projects')}
-          onExploreAbout={() => scrollToSection('about')}
-        />
+        <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
         {/* 2. About, Clean Studio Portrait, Education & Expertise + 3D Archive */}
         <AboutSection
