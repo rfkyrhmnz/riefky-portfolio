@@ -201,7 +201,7 @@ export function HeroParallax({
           >
             <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-amber-50">
               <Film className="w-3.5 h-3.5 text-amber-300" />
-              Video Editor
+              Motion VFX Editor
               <span className="text-white/40">&amp;</span>
               <Code2 className="w-3.5 h-3.5 text-sky-300" />
               Web Developer

@@ -106,7 +106,7 @@ export function AboutSection({
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-200">
                 <Film className="w-3.5 h-3.5" />
-                Video Editor
+                Motion VFX Editor
               </span>
             </div>
 

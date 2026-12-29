@@ -232,8 +232,8 @@ export function ContactSection() {
                     className="w-full appearance-none rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
                   >
                     <option value="Web Development Project">Web Development Project</option>
-                    <option value="Video Editing & Post-Production">Video Editing &amp; Post-Production</option>
-                    <option value="Full-Stack & Visual Collaboration">Full-Stack &amp; Visual Collaboration</option>
+                    <option value="Motion VFX Editing (AMV / GMV)">Motion VFX Editing (AMV / GMV)</option>
+                    <option value="Full-Stack & Motion Collaboration">Full-Stack &amp; Motion Collaboration</option>
                     <option value="General Inquiry">General Inquiry</option>
                   </select>
                 </div>

@@ -15,15 +15,16 @@ export interface DevProject {
   year: string
 }
 
-export interface VideoServiceCard {
+export interface VideoEditItem {
   id: string
   title: string
-  style: string
-  aspect: '16:9' | '9:16'
+  category: string
+  format: 'Reel' | 'IGTV'
   description: string
-  deliverables: string[]
-  watchUrl: string
-  watchLabel: string
+  tags: string[]
+  instagramUrl: string
+  embedUrl: string
+  thumbnail?: string
   accent: string
 }
 
@@ -40,7 +41,7 @@ export interface TimelineItem {
 export interface CapabilityCard {
   id: string
   name: string
-  category: 'Web Development' | 'Video Production' | 'Visual Craft'
+  category: 'Web Development' | 'Motion & VFX' | 'Visual Craft'
   level: string
   description: string
   tags: string[]
@@ -51,11 +52,11 @@ export const PROFILE = {
   firstName: 'Riefky',
   email: 'riefkyrahmana35@gmail.com',
   location: 'Malang, East Java, Indonesia',
-  headlineRole: 'Video Editor & Web Developer',
+  headlineRole: 'Motion VFX Editor & Web Developer',
   heroTagline:
-    'Web developer and video editor building clean web applications and visual content.',
+    'Web developer and motion VFX editor building clean web applications and high-energy AMV/GMV visual edits.',
   aboutBio:
-    'I am an Informatics Engineering Education student at Universitas Negeri Malang working in web development and video editing. I build responsive web applications and produce clean, engaging video edits for brands, organizations, and events.',
+    'I am an Informatics Engineering Education student at Universitas Negeri Malang working in web development and motion VFX editing. On the engineering side, I build responsive web applications; on the creative side, I specialize in AMV and GMV editing with dynamic motion graphics, visual effects compositing, and rhythmic velocity flow.',
   images: {
     heroBackground: '/images/hero-beach-sunset.jpg',
     heroSubject: '/images/hero-subject.png',
@@ -155,42 +156,61 @@ export const DEV_PROJECTS: DevProject[] = [
   },
 ]
 
-export const VIDEO_PRODUCTION_CARDS: VideoServiceCard[] = [
+export const VIDEO_EDITS: VideoEditItem[] = [
   {
-    id: 'short-form-social',
-    title: 'Short-Form Social & Reels',
-    style: '9:16 Vertical · High-Retention Pacing',
-    aspect: '9:16',
+    id: 'cod-gmv',
+    title: 'Call of Duty GMV Edit',
+    category: 'GMV · Motion VFX',
+    format: 'Reel',
     description:
-      'Vertical edits built for TikTok and Instagram Reels with beat-synced transitions, clean typography, balanced audio mixing, and strong opening hooks.',
-    deliverables: ['TikTok & Reels', 'Kinetic Typography', 'Sound Design'],
-    watchUrl: 'https://www.tiktok.com/@rfkyrhmnz?_r=1&_t=ZS-9CbT5Kry8cG',
-    watchLabel: 'Watch on TikTok',
-    accent: 'from-slate-900 via-blue-950 to-blue-700',
+      'Game music video edit combining dynamic 3D camera sweeps, beat-synced transitions, velocity flow, and crisp visual effects compositing.',
+    tags: ['GMV', 'Motion VFX', '3D Camera', 'Beat Sync'],
+    instagramUrl:
+      'https://www.instagram.com/reel/DbySj0eAhKj/?bqrl=MWx1ajd4cXgzanRxaA==',
+    embedUrl: 'https://www.instagram.com/reel/DbySj0eAhKj/embed/',
+    thumbnail: '/images/video-edit-1.jpg',
+    accent: 'from-slate-900 via-blue-950 to-sky-700',
   },
   {
-    id: 'commercial-brand',
-    title: 'Brand & Promotional Edits',
-    style: '16:9 Widescreen · Color & Motion',
-    aspect: '16:9',
+    id: 'metallic-vfx-amv',
+    title: '3D Typography & VFX Sequence',
+    category: 'AMV · Motion VFX',
+    format: 'Reel',
     description:
-      'Polished promotional videos and product showcases featuring balanced color grading, seamless motion overlays, and clear narrative structure tailored for client campaigns.',
-    deliverables: ['Color Grading', 'Motion Overlays', 'Brand Storytelling'],
-    watchUrl: 'https://www.instagram.com/zrfkyyy_?bqrl=aHJvMWMxOXhnczN3&utm_source=qr',
-    watchLabel: 'View on Instagram',
-    accent: 'from-slate-900 via-indigo-950 to-sky-700',
+      'Dark atmospheric motion VFX sequence built with glowing metallic 3D typography, directional motion blur, and layered light-ray compositing.',
+    tags: ['AMV', '3D Typography', 'VFX Compositing', 'Lighting FX'],
+    instagramUrl:
+      'https://www.instagram.com/reel/C1ejH_frBGR/?knvt=MWtlMGdwNGNoM25yZw==',
+    embedUrl: 'https://www.instagram.com/reel/C1ejH_frBGR/embed/',
+    thumbnail: '/images/video-edit-2.jpg',
+    accent: 'from-slate-950 via-amber-950 to-yellow-700',
   },
   {
-    id: 'event-aftermovie',
-    title: 'Event Recaps & Aftermovies',
-    style: '16:9 Cinema · Dynamic Storytelling',
-    aspect: '16:9',
+    id: 'sunset-kinetic-amv',
+    title: 'Atmospheric AMV & Kinetic Lyrics',
+    category: 'AMV · Kinetic Motion',
+    format: 'Reel',
     description:
-      'Energetic event highlights and campus or organization aftermovies built around rhythmic speed-ramps, match cuts, and atmospheric soundscapes.',
-    deliverables: ['Speed Ramping', 'Match Cuts', 'Atmospheric Audio'],
-    watchUrl: '#contact',
-    watchLabel: 'Request Showreel',
-    accent: 'from-slate-900 via-cyan-950 to-teal-700',
+      'Story-driven animated edit combining warm golden color grading, atmospheric bloom overlays, and smooth kinetic typography synced to the track.',
+    tags: ['AMV', 'Kinetic Text', 'Color Grading', 'Glow Overlays'],
+    instagramUrl:
+      'https://www.instagram.com/reel/DbtRP0GSaxw/?fqnt=MWc1MTlxMWhnNGlkbg==',
+    embedUrl: 'https://www.instagram.com/reel/DbtRP0GSaxw/embed/',
+    thumbnail: '/images/video-edit-3.jpg',
+    accent: 'from-slate-900 via-orange-950 to-amber-600',
+  },
+  {
+    id: 'freefire-velocity-gmv',
+    title: 'Free Fire Velocity & Impact GMV',
+    category: 'GMV · Velocity & FX',
+    format: 'IGTV',
+    description:
+      'High-tempo Free Fire gameplay montage built around tight beat synchronization, velocity ramping, impact shakes, and layered VFX transitions.',
+    tags: ['GMV', 'Velocity Flow', 'Impact VFX', 'IGTV'],
+    instagramUrl:
+      'https://www.instagram.com/tv/CYXZbnepCY3/?jplx=NDhzbDhjNTBxczBk',
+    embedUrl: 'https://www.instagram.com/tv/CYXZbnepCY3/embed/',
+    accent: 'from-slate-950 via-indigo-950 to-blue-700',
   },
 ]
 
@@ -227,10 +247,10 @@ export const EXPERTISE_TIMELINE: TimelineItem[] = [
   },
   {
     id: 2,
-    org: 'Video Editing & Post-Production',
-    role: 'Visual Storytelling, Pacing & Motion Graphics',
-    meta: 'Color Grading · Kinetic Overlays · Short-Form & Event Edits',
-    tag: 'Post-Production',
+    org: 'Motion Graphics & VFX Editing',
+    role: 'AMV, GMV & Visual Effects Compositing',
+    meta: '3D Camera Motion · Velocity Flow · Kinetic Typography · VFX',
+    tag: 'Motion VFX',
     period: 'Active',
     icon: 'film',
   },
@@ -256,21 +276,21 @@ export const CAPABILITY_CARDS: CapabilityCard[] = [
     tags: ['Framer Motion', 'Responsive Design', 'UI Architecture', 'Performance'],
   },
   {
-    id: 'video-editing',
-    name: 'Video Editing & Pacing',
-    category: 'Video Production',
+    id: 'amv-gmv-editing',
+    name: 'AMV & GMV Editing',
+    category: 'Motion & VFX',
     level: 'Core Craft',
     description:
-      'Structured editing for commercial promos, short-form social content, and event recaps with precise rhythm, color balance, and clean audio layering.',
-    tags: ['Storytelling', 'Beat Sync', 'Color Grading', 'Audio Mixing'],
+      'High-impact anime and gaming music video edits crafted with frame-accurate beat sync, smooth velocity curves, and energetic pacing.',
+    tags: ['AMV', 'GMV', 'Velocity Flow', 'Beat Sync'],
   },
   {
-    id: 'motion-graphics',
-    name: 'Motion Graphics & Overlays',
-    category: 'Visual Craft',
-    level: 'Post-Production',
+    id: 'motion-vfx',
+    name: 'Motion Graphics & VFX Compositing',
+    category: 'Motion & VFX',
+    level: 'Specialty',
     description:
-      'Custom typography animations, transitions, and visual overlays designed to give video campaigns and web experiences a distinct, modern polish.',
-    tags: ['Kinetic Text', 'Compositing', 'Transitions', 'Visual Identity'],
+      'Custom 3D camera transitions, metallic typography, glow overlays, directional blurs, and visual effects tailored for standout short-form and showcase edits.',
+    tags: ['Motion VFX', '3D Typography', 'Compositing', 'Color Grading'],
   },
 ]

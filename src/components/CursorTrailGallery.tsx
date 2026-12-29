@@ -19,11 +19,11 @@ const TRAIL_CARDS = [
     metric: '10 Faculties · 80 Programs',
   },
   {
-    title: 'Color Grading',
-    tag: 'POST-PRODUCTION',
+    title: 'Call of Duty GMV',
+    tag: 'MOTION VFX',
     gradient: 'from-slate-900 via-indigo-900 to-blue-600',
     icon: 'film',
-    metric: 'Cinematic Finishing',
+    metric: '3D Camera & Beat Sync',
   },
   {
     title: 'ZibbWash Laundry',
@@ -33,11 +33,11 @@ const TRAIL_CARDS = [
     metric: 'Real-Time Tracking',
   },
   {
-    title: 'Motion Overlays',
-    tag: 'VISUAL CRAFT',
+    title: '3D Metallic VFX',
+    tag: 'AMV COMPOSITING',
     gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
     icon: 'sparkles',
-    metric: 'Kinetic Typography',
+    metric: 'Typography & Lighting',
   },
   {
     title: 'Rack & Route',
@@ -47,11 +47,11 @@ const TRAIL_CARDS = [
     metric: 'Networking Lab',
   },
   {
-    title: 'Short-Form Cuts',
-    tag: 'SOCIAL REELS',
+    title: 'AMV Kinetic Flow',
+    tag: 'VELOCITY & FX',
     gradient: 'from-blue-700 via-indigo-700 to-sky-600',
     icon: 'film',
-    metric: 'High Retention',
+    metric: 'Rhythmic Editing',
   },
 ]
 
