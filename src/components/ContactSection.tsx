@@ -46,29 +46,78 @@ export function ContactSection() {
     setErrorDetail('')
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: senderName.trim(),
-          email: senderEmail.trim(),
-          inquiry_type: subject,
-          message: senderMessage.trim(),
-        }),
-      })
+      const accessKey =
+        import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+        '017ead9e-b2e9-41b4-aa2b-b70c0b228efc'
 
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean
-        error?: string
-      } | null
+      // Primary: Direct Web3Forms submission (official browser-safe endpoint)
+      let delivered = false
+      let lastError = 'Unable to send your message right now. Please try email directly.'
 
-      if (!response.ok || !data?.ok) {
-        throw new Error(
-          data?.error || 'Unable to send your message right now. Please try email directly.'
-        )
+      try {
+        const w3fRes = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `[Portfolio] ${subject}: ${senderName.trim()}`,
+            from_name: 'zrfkyyy Portfolio',
+            name: senderName.trim(),
+            email: senderEmail.trim(),
+            replyto: senderEmail.trim(),
+            inquiry_type: subject,
+            message: senderMessage.trim(),
+            botcheck: '',
+          }),
+        })
+
+        const w3fData = (await w3fRes.json().catch(() => null)) as {
+          success?: boolean
+          message?: string
+        } | null
+
+        if (w3fRes.ok && w3fData?.success) {
+          delivered = true
+        } else if (w3fData?.message) {
+          lastError = w3fData.message
+        }
+      } catch {
+        // Fall back to same-origin Vercel serverless endpoint
+      }
+
+      // Fallback: Same-origin Vercel serverless /api/contact
+      if (!delivered) {
+        const apiRes = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: senderName.trim(),
+            email: senderEmail.trim(),
+            inquiry_type: subject,
+            message: senderMessage.trim(),
+          }),
+        })
+
+        const apiData = (await apiRes.json().catch(() => null)) as {
+          ok?: boolean
+          error?: string
+        } | null
+
+        if (apiRes.ok && apiData?.ok) {
+          delivered = true
+        } else if (apiData?.error) {
+          lastError = apiData.error
+        }
+      }
+
+      if (!delivered) {
+        throw new Error(lastError)
       }
 
       setStatus('success')
