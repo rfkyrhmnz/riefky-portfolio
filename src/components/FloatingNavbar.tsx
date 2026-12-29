@@ -4,7 +4,6 @@ export type NavSectionId = 'home' | 'about' | 'portfolio' | 'contact'
 
 interface FloatingNavbarProps {
   activeSection: NavSectionId
-  isLightTheme: boolean
   onNavigate: (id: NavSectionId) => void
 }
 
@@ -17,74 +16,61 @@ const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
 
 export function FloatingNavbar({
   activeSection,
-  isLightTheme,
   onNavigate,
 }: FloatingNavbarProps) {
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 border-b backdrop-blur-xl transition-colors duration-400 ${
-        isLightTheme
-          ? 'border-slate-900/[0.08] bg-[#faf8f5]/85'
-          : 'border-white/[0.1] bg-[#0b0d14]/45'
-      }`}
-    >
-      <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        {/* Crisp Brand Mark */}
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          className={`group flex items-center gap-1 font-display text-base sm:text-lg font-extrabold tracking-tight transition-colors ${
-            isLightTheme ? 'text-slate-950' : 'text-white'
-          }`}
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="mx-auto max-w-6xl">
+        <nav
+          aria-label="Primary Navigation"
+          className="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl border border-purple-300/15 bg-[#0e0a19]/80 px-4 sm:px-6 py-2.5 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
         >
-          <span>zrfkyyy</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-orange-500 transition-transform group-hover:scale-125" />
-        </button>
+          {/* Brand Wordmark in Syne */}
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="font-display text-base sm:text-lg font-extrabold tracking-tight text-white transition-colors hover:text-purple-300"
+          >
+            zrfkyyy<span className="text-purple-400">.</span>
+          </button>
 
-        {/* Clean Motion Navigation Links */}
-        <nav aria-label="Primary Navigation" className="flex items-center gap-4 sm:gap-8">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative py-1 text-xs sm:text-sm font-semibold transition-colors ${
-                  isActive
-                    ? isLightTheme
-                      ? 'text-slate-950'
-                      : 'text-white'
-                    : isLightTheme
-                      ? 'text-slate-500 hover:text-slate-950'
-                      : 'text-white/70 hover:text-white'
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="studioNavUnderline"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute left-0 right-0 -bottom-[17px] sm:-bottom-[21px] h-[2px] bg-orange-500"
-                  />
-                )}
-              </button>
-            )
-          })}
+          {/* Clean Purple Pill Links */}
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`relative rounded-xl px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="velvetNavPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-purple-600/90 shadow-[0_6px_20px_rgba(147,51,234,0.45)]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Direct Contact CTA (Desktop) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('contact')}
+            className="hidden md:inline-flex items-center rounded-xl border border-purple-300/25 bg-purple-500/15 px-4 py-1.5 text-xs font-semibold text-purple-100 transition-all hover:bg-purple-500 hover:text-white hover:border-purple-400"
+          >
+            Let&apos;s Talk
+          </button>
         </nav>
-
-        {/* Direct CTA (Desktop) */}
-        <button
-          type="button"
-          onClick={() => onNavigate('contact')}
-          className={`hidden md:inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
-            isLightTheme
-              ? 'bg-slate-950 text-white hover:bg-orange-500'
-              : 'bg-white text-slate-950 hover:bg-orange-400 hover:text-white'
-          }`}
-        >
-          Let&apos;s Talk
-        </button>
       </div>
     </header>
   )

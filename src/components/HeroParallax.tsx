@@ -104,7 +104,7 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
     <section
       id="home"
       ref={containerRef}
-      className="relative h-[155vh] w-full bg-[#050506]"
+      className="relative h-[155vh] w-full bg-[#08060e]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* LAYER 1: Golden-Hour Beach Sunset Horizon Backdrop */}
@@ -119,7 +119,7 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
               className="h-full w-full object-cover object-center brightness-[0.94] contrast-[1.06]"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050506]/65 via-orange-950/10 to-[#050506]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#08060e]/65 via-purple-950/15 to-[#08060e]" />
 
           {/* Soft golden horizon sun glow */}
           <div className="pointer-events-none absolute left-1/2 top-[49%] -translate-x-1/2 -translate-y-1/2 h-[320px] w-[480px] rounded-full bg-gradient-to-t from-orange-500/28 via-amber-300/22 to-rose-400/10 blur-[95px] animate-pulse-glow" />
@@ -203,8 +203,8 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
           ))}
         </div>
 
-        {/* Bottom seamless vignette into #050506 */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#050506] via-[#050506]/55 to-transparent" />
+        {/* Bottom seamless vignette into #08060e */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-[#08060e] via-[#08060e]/65 to-transparent" />
 
         {/* Clean Scroll Indicator */}
         <div className="absolute bottom-5 right-4 sm:bottom-7 sm:right-10 z-30">
@@ -225,10 +225,10 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
           </Magnetic>
         </div>
 
-        {/* Scroll-linked sunlit transition veil into #faf8f5 studio */}
+        {/* Scroll-linked seamless twilight transition veil into #08060e */}
         <motion.div
           style={{ opacity: darkCurtainOpacity }}
-          className="pointer-events-none absolute inset-0 z-30 bg-[#faf8f5]"
+          className="pointer-events-none absolute inset-0 z-30 bg-[#08060e]"
         />
       </div>
     </section>

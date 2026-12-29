@@ -5,13 +5,11 @@ import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
 import { CustomCursor } from './components/CustomCursor'
 import { HeroParallax } from './components/HeroParallax'
 import { AboutSection, type PortfolioTab } from './components/AboutSection'
-import { PortfolioTransition } from './components/PortfolioTransition'
 import { PortfolioSection } from './components/PortfolioSection'
 import { ContactSection } from './components/ContactSection'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home')
-  const [isLightTheme, setIsLightTheme] = useState(false)
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('projects')
   const lenisRef = useRef<Lenis | null>(null)
 
@@ -53,7 +51,7 @@ export default function App() {
     }
   }, [])
 
-  // Vibrant sunset-to-cobalt motion playhead scroll progress bar
+  // Sleek purple scroll progress indicator
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 200,
@@ -67,11 +65,6 @@ export default function App() {
       const portfolioEl = document.getElementById('portfolio')
       const contactEl = document.getElementById('contact')
       const aboutEl = document.getElementById('about')
-
-      // Switch navbar & cursor cleanly from dark Hero to sunlit Motion Studio at #about
-      if (aboutEl) {
-        setIsLightTheme(window.scrollY + 72 >= aboutEl.offsetTop)
-      }
 
       if (contactEl && scrollMid >= contactEl.offsetTop) {
         setActiveSection('contact')
@@ -108,40 +101,36 @@ export default function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-[#faf8f5] selection:bg-orange-500 selection:text-white">
-      {/* Vibrant Motion Playhead Scroll Line */}
+    <div className="relative min-h-screen bg-[#08060e] selection:bg-purple-500 selection:text-white">
+      {/* Purple Scroll Timeline Line */}
       <motion.div
         style={{ scaleX: smoothProgress }}
-        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-orange-500 via-pink-500 to-blue-600"
+        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-300"
       />
 
-      {/* Clean Adaptive Studio Header */}
+      {/* Velvet Purple-Black Floating Header */}
       <FloatingNavbar
         activeSection={activeSection}
-        isLightTheme={isLightTheme}
         onNavigate={scrollToSection}
       />
 
-      {/* Contextual Adaptive Custom Cursor (Desktop) */}
-      <CustomCursor isLightTheme={isLightTheme} />
+      {/* Contextual Purple Custom Cursor (Desktop) */}
+      <CustomCursor />
 
       <main>
-        {/* 1. Beach Sunset Parallax Hero */}
+        {/* 1. Beach Sunset Parallax Hero (melts seamlessly into #08060e) */}
         <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
-        {/* 2. Sunlit Roto-Layer Portrait, Profile & Kinetic Marquee */}
+        {/* 2. Living Velvet Purple Profile, Roto-Layer Portrait & Tools */}
         <AboutSection onGoToWork={handleGoToWork} />
 
-        {/* 3. Vibrant After Effects Graph Editor Motion Divider */}
-        <PortfolioTransition />
-
-        {/* 4. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
+        {/* 3. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
         <PortfolioSection
           activeTab={portfolioTab}
           onTabChange={setPortfolioTab}
         />
 
-        {/* 5. Bright Studio Contact & Footer */}
+        {/* 4. Velvet Purple-Black Contact & Footer */}
         <ContactSection />
       </main>
     </div>

@@ -4,11 +4,7 @@ import { ArrowUpRight, Play } from 'lucide-react'
 
 type CursorVariant = 'default' | 'link' | 'play' | 'view'
 
-interface CustomCursorProps {
-  isLightTheme: boolean
-}
-
-export function CustomCursor({ isLightTheme }: CustomCursorProps) {
+export function CustomCursor() {
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -93,9 +89,7 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
             initial={{ scale: 0.78, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 460, damping: 28 }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-white shadow-[0_12px_28px_rgba(15,23,42,0.28)] ${
-              variant === 'play' ? 'bg-orange-500' : 'bg-blue-600'
-            }`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-[0_10px_28px_rgba(147,51,234,0.5)]"
           >
             {variant === 'play' ? (
               <>
@@ -116,12 +110,10 @@ export function CustomCursor({ isLightTheme }: CustomCursorProps) {
               height: variant === 'link' ? 32 : 10,
               backgroundColor:
                 variant === 'link'
-                  ? 'rgba(249, 115, 22, 0.16)'
-                  : isLightTheme
-                    ? 'rgba(15, 23, 42, 0.85)'
-                    : 'rgba(255, 255, 255, 0.9)',
+                  ? 'rgba(168, 85, 247, 0.2)'
+                  : 'rgba(233, 213, 255, 0.95)',
               borderWidth: variant === 'link' ? 1.5 : 0,
-              borderColor: 'rgba(249, 115, 22, 0.75)',
+              borderColor: 'rgba(192, 132, 252, 0.85)',
             }}
             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
             className="rounded-full"
