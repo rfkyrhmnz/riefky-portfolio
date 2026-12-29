@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import {
   ArrowUpRight,
   Check,
@@ -22,7 +22,8 @@ import {
 } from '../data/portfolioData'
 import type { PortfolioTab } from './AboutSection'
 import { Magnetic } from './Magnetic'
-import { MotionReveal, MOTION_EASE } from './MotionReveal'
+import { MotionReveal, MOTION_EASE, ParallaxMedia } from './MotionReveal'
+import { RollingText } from './RollingText'
 import { SurfaceCard } from './SurfaceCard'
 
 interface PortfolioSectionProps {
@@ -52,12 +53,14 @@ function ProjectBrowserFrame({ project }: { project: DevProject }) {
       </div>
 
       <div className="relative flex-1 overflow-hidden bg-[#08060e]">
-        <img
-          src={project.previewImage}
-          alt={`${project.title} preview`}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
+        <ParallaxMedia intensity={5}>
+          <img
+            src={project.previewImage}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        </ParallaxMedia>
       </div>
     </div>
   )
@@ -74,68 +77,85 @@ function VideoFrameCard({
   featured?: boolean
   onSelect: (edit: VideoEditItem) => void
 }) {
+  const frameRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
+  const isInView = useInView(frameRef, { amount: 0.35 })
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(featured)
   const [isHovered, setIsHovered] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
 
+  // Featured edit auto-plays muted loop whenever visible (Desktop & Mobile);
+  // other cards play cleanly on hover.
+  const shouldPlay = Boolean(edit.previewVideo) && (featured ? isInView : isHovered)
+
+  useEffect(() => {
+    if (shouldPlay) {
+      if (!shouldLoadVideo) setShouldLoadVideo(true)
+      const vid = videoRef.current
+      if (vid) {
+        vid.play().catch(() => {})
+      }
+    } else {
+      setIsPlaying(false)
+      const vid = videoRef.current
+      if (vid) {
+        vid.pause()
+        if (!featured) vid.currentTime = 0
+      }
+    }
+  }, [shouldPlay, shouldLoadVideo, featured])
+
   const handleMouseEnter = () => {
     setIsHovered(true)
-    if (!edit.previewVideo) return
-    if (!shouldLoadVideo) {
+    if (edit.previewVideo && !shouldLoadVideo) {
       setShouldLoadVideo(true)
-    } else if (videoRef.current) {
-      videoRef.current.currentTime = 0
-      videoRef.current.play().catch(() => {})
     }
   }
 
   const handleMouseLeave = () => {
     setIsHovered(false)
-    setIsPlaying(false)
-    if (videoRef.current) {
-      videoRef.current.pause()
-      videoRef.current.currentTime = 0
-    }
   }
 
   const mediaFrame = (
     <div
+      ref={frameRef}
       onClick={() => onSelect(edit)}
       data-cursor="play"
       className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-purple-300/15 bg-[#090612]"
     >
-      {edit.thumbnail && (
-        <img
-          src={edit.thumbnail}
-          alt={edit.title}
-          loading="lazy"
-          className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.04] ${
-            isPlaying ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
-      )}
+      <ParallaxMedia intensity={5}>
+        {edit.thumbnail && (
+          <img
+            src={edit.thumbnail}
+            alt={edit.title}
+            loading="lazy"
+            className={`h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.04] ${
+              shouldPlay && isPlaying ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+        )}
 
-      {shouldLoadVideo && edit.previewVideo && (
-        <video
-          ref={videoRef}
-          src={edit.previewVideo}
-          muted
-          loop
-          playsInline
-          autoPlay
-          onPlaying={() => {
-            if (isHovered) setIsPlaying(true)
-          }}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
-            isHovered && isPlaying ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
+        {shouldLoadVideo && edit.previewVideo && (
+          <video
+            ref={videoRef}
+            src={edit.previewVideo}
+            muted
+            loop
+            playsInline
+            autoPlay={shouldPlay}
+            onPlaying={() => {
+              if (shouldPlay) setIsPlaying(true)
+            }}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+              shouldPlay && isPlaying ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+      </ParallaxMedia>
 
       <div
         className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08060e]/75 via-[#08060e]/10 to-black/25 transition-opacity duration-300 ${
-          isHovered && isPlaying ? 'opacity-25' : 'opacity-100'
+          shouldPlay && isPlaying ? 'opacity-25' : 'opacity-100'
         }`}
       />
 
@@ -153,18 +173,18 @@ function VideoFrameCard({
       {edit.previewVideo && (
         <div
           className={`pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-purple-600/95 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-300 ${
-            isHovered && isPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'
+            shouldPlay && isPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1.5'
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-          Playing Preview
+          {featured && !isHovered ? 'Auto Preview' : 'Playing Preview'}
         </div>
       )}
 
       {/* Center Play Button */}
       <div
         className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
-          isHovered && isPlaying ? 'opacity-0' : 'opacity-100'
+          shouldPlay && isPlaying ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <div className="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-purple-200/40 bg-black/50 text-white backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:bg-purple-600 group-hover:border-purple-400">
@@ -214,10 +234,12 @@ function VideoFrameCard({
                   <button
                     type="button"
                     onClick={() => onSelect(edit)}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_rgba(147,51,234,0.4)] transition-all hover:brightness-110"
+                    className="group/roll inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_rgba(147,51,234,0.4)] transition-all hover:brightness-110"
                   >
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                    Watch Edit
+                    <RollingText>
+                      <Play className="w-3.5 h-3.5 fill-white" />
+                      Watch Edit
+                    </RollingText>
                   </button>
                 </Magnetic>
                 <a
@@ -283,10 +305,12 @@ function VideoFrameCard({
               <button
                 type="button"
                 onClick={() => onSelect(edit)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-purple-600/90 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-purple-500"
+                className="group/roll inline-flex items-center gap-1.5 rounded-full bg-purple-600/90 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-purple-500"
               >
-                <Play className="w-3 h-3 fill-white" />
-                Watch Edit
+                <RollingText>
+                  <Play className="w-3 h-3 fill-white" />
+                  Watch Edit
+                </RollingText>
               </button>
               <a
                 href={edit.instagramUrl}
@@ -532,18 +556,20 @@ export function PortfolioSection({
                                 <button
                                   type="button"
                                   onClick={() => handleOpenProject(project, 'live')}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_rgba(147,51,234,0.38)] transition-all hover:brightness-110"
+                                  className="group/roll inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_24px_rgba(147,51,234,0.38)] transition-all hover:brightness-110"
                                 >
-                                  <Globe className="w-3.5 h-3.5" />
-                                  Live Preview
+                                  <RollingText>
+                                    <Globe className="w-3.5 h-3.5" />
+                                    Live Preview
+                                  </RollingText>
                                 </button>
                               </Magnetic>
                               <button
                                 type="button"
                                 onClick={() => handleOpenProject(project, 'overview')}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-purple-400 hover:text-purple-200"
+                                className="group/roll inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-purple-400 hover:text-purple-200"
                               >
-                                Details
+                                <RollingText>Details</RollingText>
                               </button>
                               <a
                                 href={project.url}

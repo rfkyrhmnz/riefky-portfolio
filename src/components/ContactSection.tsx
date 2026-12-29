@@ -15,6 +15,7 @@ import { PROFILE } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal } from './MotionReveal'
+import { RollingText } from './RollingText'
 import { SurfaceCard } from './SurfaceCard'
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
@@ -327,7 +328,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(147,51,234,0.42)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed"
+                      className="group/roll w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(147,51,234,0.42)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed"
                     >
                       {status === 'submitting' ? (
                         <>
@@ -335,10 +336,10 @@ export function ContactSection() {
                           Sending...
                         </>
                       ) : (
-                        <>
+                        <RollingText>
                           <Send className="w-4 h-4" />
                           Send Message
-                        </>
+                        </RollingText>
                       )}
                     </button>
                   </Magnetic>

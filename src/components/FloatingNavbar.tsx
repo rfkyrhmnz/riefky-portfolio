@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { RollingText } from './RollingText'
 
 export type NavSectionId = 'home' | 'about' | 'portfolio' | 'contact'
 
@@ -66,9 +67,9 @@ export function FloatingNavbar({
           <button
             type="button"
             onClick={() => onNavigate('contact')}
-            className="hidden md:inline-flex items-center rounded-xl border border-purple-300/25 bg-purple-500/15 px-4 py-1.5 text-xs font-semibold text-purple-100 transition-all hover:bg-purple-500 hover:text-white hover:border-purple-400"
+            className="group/roll hidden md:inline-flex items-center rounded-xl border border-purple-300/25 bg-purple-500/15 px-4 py-1.5 text-xs font-semibold text-purple-100 transition-all hover:bg-purple-500 hover:text-white hover:border-purple-400"
           >
-            Let&apos;s Talk
+            <RollingText>Let&apos;s Talk</RollingText>
           </button>
         </nav>
       </div>

@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
 import { CustomCursor } from './components/CustomCursor'
+import { VelvetAmbientLight } from './components/VelvetAmbientLight'
 import { HeroParallax } from './components/HeroParallax'
 import { AboutSection, type PortfolioTab } from './components/AboutSection'
 import { PortfolioSection } from './components/PortfolioSection'
@@ -107,6 +108,9 @@ export default function App() {
         style={{ scaleX: smoothProgress }}
         className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-300"
       />
+
+      {/* Soft Cursor-Following Velvet Studio Light (Desktop, below Hero) */}
+      <VelvetAmbientLight active={activeSection !== 'home'} />
 
       {/* Velvet Purple-Black Floating Header */}
       <FloatingNavbar

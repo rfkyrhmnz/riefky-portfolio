@@ -5,6 +5,7 @@ import { EDUCATION_TIMELINE, PROFILE } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
 import { Magnetic } from './Magnetic'
 import { MotionReveal } from './MotionReveal'
+import { RollingText } from './RollingText'
 import { SurfaceCard } from './SurfaceCard'
 
 export type PortfolioTab = 'projects' | 'videos' | 'skills'
@@ -129,20 +130,24 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
                   <button
                     type="button"
                     onClick={() => onGoToWork('projects')}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(147,51,234,0.42)] transition-all hover:brightness-110 active:scale-[0.98]"
+                    className="group/roll inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(147,51,234,0.42)] transition-all hover:brightness-110 active:scale-[0.98]"
                   >
-                    Web Projects
-                    <ArrowUpRight className="w-4 h-4" />
+                    <RollingText>
+                      Web Projects
+                      <ArrowUpRight className="w-4 h-4" />
+                    </RollingText>
                   </button>
                 </Magnetic>
                 <Magnetic strength={0.2}>
                   <button
                     type="button"
                     onClick={() => onGoToWork('videos')}
-                    className="inline-flex items-center gap-2 rounded-full border border-purple-300/25 bg-purple-500/12 px-5 py-2.5 text-sm font-semibold text-purple-100 transition-all hover:border-purple-300/60 hover:bg-purple-500/25"
+                    className="group/roll inline-flex items-center gap-2 rounded-full border border-purple-300/25 bg-purple-500/12 px-5 py-2.5 text-sm font-semibold text-purple-100 transition-all hover:border-purple-300/60 hover:bg-purple-500/25"
                   >
-                    Video Edits
-                    <ArrowUpRight className="w-4 h-4" />
+                    <RollingText>
+                      Video Edits
+                      <ArrowUpRight className="w-4 h-4" />
+                    </RollingText>
                   </button>
                 </Magnetic>
 
