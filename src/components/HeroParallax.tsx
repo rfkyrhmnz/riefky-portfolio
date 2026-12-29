@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, Code2, Film } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 
 interface HeroParallaxProps {
@@ -86,8 +86,7 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
   const subjectY = useTransform(scrollYProgress, [0, 1], ['0%', '20%'])
   const subjectScale = useTransform(scrollYProgress, [0, 1], [1, 1.14])
 
-  const identityY = useTransform(scrollYProgress, [0, 0.75], ['0%', '-40%'])
-  const identityOpacity = useTransform(scrollYProgress, [0, 0.52], [1, 0])
+  const scrollIndicatorOpacity = useTransform(scrollYProgress, [0, 0.52], [1, 0])
 
   const darkCurtainOpacity = useTransform(scrollYProgress, [0.56, 0.98], [0, 1])
 
@@ -183,27 +182,6 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
           <PalmCanopySvg flip />
         </motion.div>
 
-        {/* LAYER 5: Clean Minimal Hero Header */}
-        <motion.div
-          style={{ y: identityY, opacity: identityOpacity }}
-          className="relative z-30 flex h-full flex-col items-center justify-start pt-24 sm:pt-32 px-5 text-center pointer-events-none"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#090d1b]/60 px-4 py-1.5 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
-          >
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-amber-50">
-              <Film className="w-3.5 h-3.5 text-amber-300" />
-              Motion VFX Editor
-              <span className="text-white/40">&amp;</span>
-              <Code2 className="w-3.5 h-3.5 text-sky-300" />
-              Web Developer
-            </span>
-          </motion.div>
-        </motion.div>
-
         {/* Floating Golden Embers */}
         <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
           {SUNSET_EMBERS.map((f) => (
@@ -231,7 +209,7 @@ export function HeroParallax({ onExploreAbout }: HeroParallaxProps) {
         <motion.button
           type="button"
           onClick={onExploreAbout}
-          style={{ opacity: identityOpacity }}
+          style={{ opacity: scrollIndicatorOpacity }}
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute bottom-5 right-4 sm:bottom-7 sm:right-10 z-30 flex items-center gap-2 rounded-full border border-amber-200/25 bg-[#060913]/65 px-3.5 py-2 text-amber-100/90 backdrop-blur-md hover:border-amber-300/60 hover:text-white transition-colors"
