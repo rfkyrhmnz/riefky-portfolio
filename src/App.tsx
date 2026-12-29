@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
-import { CustomCursor } from './components/CustomCursor'
 import { LiquidSilkCanvas } from './components/LiquidSilkCanvas'
 import { VelvetAmbientLight } from './components/VelvetAmbientLight'
 import { HeroParallax } from './components/HeroParallax'
@@ -122,9 +121,6 @@ export default function App() {
         activeSection={activeSection}
         onNavigate={scrollToSection}
       />
-
-      {/* Contextual Purple Custom Cursor (Desktop) */}
-      <CustomCursor />
 
       <main className="relative z-10">
         {/* 1. Beach Sunset Parallax Hero (melts seamlessly into #08060e) */}

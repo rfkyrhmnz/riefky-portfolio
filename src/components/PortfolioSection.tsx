@@ -123,7 +123,6 @@ function VideoFrameCard({
     <div
       ref={frameRef}
       onClick={() => onSelect(edit)}
-      data-cursor="play"
       className="relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-purple-300/15 bg-[#090612]"
     >
       <ParallaxMedia intensity={5}>
@@ -490,7 +489,6 @@ export function PortfolioSection({
                           {/* Real Browser Preview (7 cols) */}
                           <div
                             onClick={() => handleOpenProject(project, 'live')}
-                            data-cursor="view"
                             className={`lg:col-span-7 relative h-60 sm:h-80 w-full cursor-pointer overflow-hidden rounded-2xl border border-purple-300/15 ${
                               isReversed ? 'lg:order-2' : 'lg:order-1'
                             }`}

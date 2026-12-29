@@ -121,7 +121,6 @@ export function ShowreelBanner({ onSelectWork }: ShowreelBannerProps) {
                 <button
                   type="button"
                   onClick={() => onSelectWork('videos')}
-                  data-cursor="play"
                   className="group/roll inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_30px_rgba(147,51,234,0.45)] transition-all hover:brightness-110"
                 >
                   <RollingText>
