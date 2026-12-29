@@ -1,19 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Lenis from 'lenis'
-import { FuturisticCanvas } from './components/FuturisticCanvas'
 import { FloatingNavbar, type NavSectionId } from './components/FloatingNavbar'
 import { CustomCursor } from './components/CustomCursor'
 import { HeroParallax } from './components/HeroParallax'
 import { AboutSection, type PortfolioTab } from './components/AboutSection'
 import { PortfolioTransition } from './components/PortfolioTransition'
 import { PortfolioSection } from './components/PortfolioSection'
-import { DisciplineSpotlight } from './components/DisciplineSpotlight'
 import { ContactSection } from './components/ContactSection'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home')
-  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('all')
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>('projects')
   const lenisRef = useRef<Lenis | null>(null)
 
   // Butter-smooth inertia scroll (Lenis)
@@ -54,15 +52,14 @@ export default function App() {
     }
   }, [])
 
-  // Top plasma scroll progress bar
+  // Minimal hairline scroll progress bar
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 200,
+    damping: 32,
     restDelta: 0.001,
   })
 
-  // Track active section cleanly
   useEffect(() => {
     const handleScroll = () => {
       const scrollMid = window.scrollY + window.innerHeight * 0.42
@@ -97,7 +94,7 @@ export default function App() {
   }, [])
 
   const handleGoToWork = useCallback(
-    (tab: PortfolioTab = 'all') => {
+    (tab: PortfolioTab = 'projects') => {
       setPortfolioTab(tab)
       scrollToSection('portfolio')
     },
@@ -105,46 +102,39 @@ export default function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-[#04060c] selection:bg-cyan-400 selection:text-slate-950">
-      {/* Real-Time Interactive 3D Neural Constellation & Plasma Canvas */}
-      <FuturisticCanvas />
-
-      {/* Subtle micro-dot texture & glowing plasma scroll timeline */}
-      <div className="film-grain pointer-events-none fixed inset-0 z-[70] opacity-55" />
+    <div className="relative min-h-screen bg-[#050506] selection:bg-white selection:text-black">
+      {/* Hairline Scroll Progress */}
       <motion.div
         style={{ scaleX: smoothProgress }}
-        className="fixed top-0 left-0 right-0 z-[75] h-[3px] origin-left bg-gradient-to-r from-cyan-400 via-violet-500 to-amber-400 shadow-[0_0_16px_rgba(34,211,238,0.85)]"
+        className="fixed top-0 left-0 right-0 z-[75] h-[2px] origin-left bg-white/90"
       />
 
-      {/* Futuristic Liquid-Glass HUD Navigation */}
+      {/* Minimal Architectural Header */}
       <FloatingNavbar
         activeSection={activeSection}
         onNavigate={scrollToSection}
       />
 
-      {/* Desktop Holographic Custom Cursor */}
+      {/* Minimal Monochrome Custom Cursor (Desktop) */}
       <CustomCursor />
 
-      <main className="relative z-10">
+      <main>
         {/* 1. Beach Sunset Parallax Hero */}
         <HeroParallax onExploreAbout={() => scrollToSection('about')} />
 
-        {/* 2. Futuristic Orbital Profile Chamber & Velocity Plasma Marquee */}
+        {/* 2. Roto-Layer Portrait, Profile & Kinetic Marquee */}
         <AboutSection onGoToWork={handleGoToWork} />
 
-        {/* 3. 3D Perspective Cyber Horizon & Scroll-Scrubbed Ribbon */}
+        {/* 3. Motion-Graph Keyframe Scrub Divider */}
         <PortfolioTransition />
 
-        {/* 4. 3D HoloCard Motion VFX Theater + Web Engineering Systems */}
+        {/* 4. Strictly Grouped Showcase (Web Development vs Video Edits vs Capabilities) */}
         <PortfolioSection
           activeTab={portfolioTab}
           onTabChange={setPortfolioTab}
         />
 
-        {/* 5. Interactive Holographic Composition Monitor */}
-        <DisciplineSpotlight onSelectTab={handleGoToWork} />
-
-        {/* 6. Dark Liquid-Glass Contact Command Deck & Horizon Footer */}
+        {/* 5. Clean Matte Contact & Footer */}
         <ContactSection />
       </main>
     </div>
