@@ -2,10 +2,10 @@ import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Code2,
   Copy,
   ExternalLink,
@@ -14,13 +14,12 @@ import {
   Layers,
   Monitor,
   Play,
-  Sparkles,
   X,
 } from 'lucide-react'
 import {
+  CAPABILITY_CARDS,
   DEV_PROJECTS,
-  SKILL_CARDS,
-  VIDEO_EDIT_SLOTS,
+  VIDEO_PRODUCTION_CARDS,
   type DevProject,
 } from '../data/portfolioData'
 import type { PortfolioTab } from './FolderShowcase3D'
@@ -35,7 +34,6 @@ function ProjectRealPreview({ project }: { project: DevProject }) {
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-slate-950 flex flex-col">
-      {/* Sleek Browser Chrome Top Bar */}
       <div className="relative z-10 flex items-center justify-between gap-2 bg-[#0b1020] px-3 py-2 border-b border-white/10">
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
@@ -51,11 +49,10 @@ function ProjectRealPreview({ project }: { project: DevProject }) {
         </span>
       </div>
 
-      {/* Real Captured Screenshot of the Inside of the Website */}
       <div className="relative flex-1 overflow-hidden bg-[#060913]">
         <img
           src={project.previewImage}
-          alt={`Preview tampilan ${project.title}`}
+          alt={`${project.title} preview`}
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
@@ -95,14 +92,14 @@ export function PortfolioSection({
       setCopiedUrl(true)
       setTimeout(() => setCopiedUrl(false), 1800)
     } catch {
-      // Ignore clipboard failure in restricted contexts
+      // Ignore clipboard failures in restricted contexts
     }
   }
 
-  const tabs: { id: PortfolioTab; label: string; badge: string }[] = [
-    { id: 'projects', label: 'Dev Projects', badge: '3' },
-    { id: 'videos', label: 'Video Edits', badge: 'Soon' },
-    { id: 'skills', label: 'Stack & FX', badge: '4' },
+  const tabs: { id: PortfolioTab; label: string; shortLabel: string; badge: string }[] = [
+    { id: 'projects', label: 'Web Projects', shortLabel: 'Web', badge: '3' },
+    { id: 'videos', label: 'Video Production', shortLabel: 'Video', badge: '3' },
+    { id: 'skills', label: 'Capabilities', shortLabel: 'Skills', badge: '4' },
   ]
 
   return (
@@ -120,17 +117,17 @@ export function PortfolioSection({
           className="text-center"
         >
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-blue-600">
-            Featured Works · Dev Focus
+            Featured Work
           </p>
           <h2 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-            Portofolio
+            Portfolio
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-600">
-            Fokus utama saat ini di project web development yang sudah live — sementara ruang showcase Video Edits sudah siap diisi dengan link karya editan berikutnya.
+            A curated selection of deployed web applications, video editing services, and core technical capabilities.
           </p>
         </motion.div>
 
-        {/* Elevated White Tab Switcher Bar (Exact Reference Frame #14-#16!) */}
+        {/* Tab Switcher */}
         <div className="mt-9 flex justify-center">
           <div className="grid grid-cols-3 w-full max-w-2xl rounded-2xl bg-white p-2 shadow-[0_14px_45px_rgba(15,23,42,0.09)] border border-slate-200/80">
             {tabs.map((tab) => {
@@ -156,7 +153,7 @@ export function PortfolioSection({
                     {tab.id === 'videos' && <Film className="w-4 h-4" />}
                     {tab.id === 'skills' && <Layers className="w-4 h-4" />}
                     <span className="hidden sm:inline">{tab.label}</span>
-                    <span className="sm:hidden">{tab.label.split(' ')[0]}</span>
+                    <span className="sm:hidden">{tab.shortLabel}</span>
                   </span>
                   <span
                     className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[10px] ${
@@ -173,10 +170,10 @@ export function PortfolioSection({
           </div>
         </div>
 
-        {/* Tab Content Panel */}
+        {/* Tab Panels */}
         <div className="relative mt-12">
           <AnimatePresence mode="wait">
-            {/* TAB 1: DEV PROJECTS (Primary Focus!) */}
+            {/* TAB 1: WEB PROJECTS */}
             {activeTab === 'projects' && (
               <motion.div
                 key="projects"
@@ -186,7 +183,6 @@ export function PortfolioSection({
                 transition={{ duration: 0.4 }}
                 className="relative"
               >
-                {/* Floating Blue Circular Prev / Next Carousel Buttons (Reference #15!) */}
                 <button
                   type="button"
                   onClick={() => scrollCarousel('left')}
@@ -217,14 +213,12 @@ export function PortfolioSection({
                       whileHover={{ y: -8 }}
                       className="group relative flex flex-col rounded-3xl bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80 transition-shadow hover:shadow-[0_24px_60px_rgba(37,99,235,0.16)]"
                     >
-                      {/* Real Website Inside Preview Container */}
                       <div
-                        onClick={() => handleOpenProject(project)}
+                        onClick={() => handleOpenProject(project, 'overview')}
                         className="relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl border border-slate-200/90 shadow-inner"
                       >
                         <ProjectRealPreview project={project} />
 
-                        {/* Hover Glass Overlay with Dual Quick Actions */}
                         <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#060913]/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
                           <button
                             type="button"
@@ -235,7 +229,7 @@ export function PortfolioSection({
                             className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-blue-500 transition-colors"
                           >
                             <Globe className="w-3.5 h-3.5" />
-                            Live Web
+                            Live Preview
                           </button>
                           <button
                             type="button"
@@ -246,12 +240,11 @@ export function PortfolioSection({
                             className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-slate-900 shadow-lg hover:bg-slate-100 transition-colors"
                           >
                             <Monitor className="w-3.5 h-3.5 text-blue-600" />
-                            Detail
+                            Details
                           </button>
                         </div>
                       </div>
 
-                      {/* Card Body */}
                       <div className="flex flex-1 flex-col pt-4 px-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-600">
@@ -270,7 +263,6 @@ export function PortfolioSection({
                           {project.shortDescription}
                         </p>
 
-                        {/* Tech badges */}
                         <div className="mt-4 flex flex-wrap gap-1.5">
                           {project.techStack.slice(0, 3).map((tech) => (
                             <span
@@ -282,7 +274,6 @@ export function PortfolioSection({
                           ))}
                         </div>
 
-                        {/* Actions Row */}
                         <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <button
@@ -296,7 +287,7 @@ export function PortfolioSection({
                             <button
                               type="button"
                               onClick={() => handleOpenProject(project, 'live')}
-                              title="Intip tampilan web langsung di dalam overlay"
+                              title="Open interactive website preview"
                               className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50/70 px-2.5 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
                             >
                               <Globe className="w-3.5 h-3.5" />
@@ -310,7 +301,7 @@ export function PortfolioSection({
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
                           >
-                            Buka
+                            Visit
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         </div>
@@ -321,7 +312,7 @@ export function PortfolioSection({
               </motion.div>
             )}
 
-            {/* TAB 2: VIDEO EDITS (Ready-to-Drop Cinema Slots!) */}
+            {/* TAB 2: VIDEO PRODUCTION */}
             {activeTab === 'videos' && (
               <motion.div
                 key="videos"
@@ -329,106 +320,82 @@ export function PortfolioSection({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.4 }}
+                className="grid grid-cols-1 md:grid-cols-3 gap-6"
               >
-                <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200/80 bg-blue-50/80 px-5 py-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md">
-                      <Film className="w-5 h-5" />
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">
-                        Showcase Video Edits — Siap Dipasang!
-                      </p>
-                      <p className="text-xs text-slate-600">
-                        Kirim link TikTok / Instagram Reels / YouTube / Google Drive editanmu kapan saja, langsung terpasang rapi dengan video modal overlay.
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="https://www.tiktok.com/@rfkyrhmnz?_r=1&_t=ZS-9CbT5Kry8cG"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition-colors"
+                {VIDEO_PRODUCTION_CARDS.map((card, idx) => (
+                  <motion.div
+                    key={card.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08 }}
+                    whileHover={{ y: -6 }}
+                    className="group flex flex-col rounded-3xl bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.08)] border border-slate-200/80"
                   >
-                    Cek TikTok @rfkyrhmnz
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {VIDEO_EDIT_SLOTS.map((slot, idx) => (
-                    <motion.div
-                      key={slot.id}
-                      initial={{ opacity: 0, y: 24 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: idx * 0.08 }}
-                      whileHover={{ y: -6 }}
-                      className="group rounded-3xl bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.08)] border border-slate-200/80"
+                    <div
+                      className={`relative h-48 rounded-2xl bg-gradient-to-br ${card.accent} p-4 text-white overflow-hidden flex flex-col justify-between`}
                     >
-                      {/* Cinema Timeline Frame Card */}
-                      <div
-                        className={`relative h-48 rounded-2xl bg-gradient-to-br ${slot.accent} p-4 text-white overflow-hidden flex flex-col justify-between`}
-                      >
-                        <div className="flex items-center justify-between font-mono text-[10px]">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-0.5 backdrop-blur-sm">
-                            <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
-                            SLOT READY
-                          </span>
-                          <span className="rounded bg-black/30 px-2 py-0.5">
-                            {slot.aspect}
-                          </span>
-                        </div>
+                      <div className="flex items-center justify-between font-mono text-[10px]">
+                        <span className="rounded-full bg-white/15 px-2.5 py-0.5 backdrop-blur-sm">
+                          POST-PRODUCTION
+                        </span>
+                        <span className="rounded bg-black/30 px-2 py-0.5">
+                          {card.aspect}
+                        </span>
+                      </div>
 
-                        <div className="flex justify-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/35 bg-white/15 backdrop-blur-md shadow-lg transition-transform duration-300 group-hover:scale-110">
-                            <Play className="w-6 h-6 fill-white text-white ml-0.5" />
-                          </div>
-                        </div>
-
-                        {/* Mini NLE Timeline Scrub Bar */}
-                        <div>
-                          <div className="flex items-center justify-between font-mono text-[10px] text-white/85 mb-1">
-                            <span className="inline-flex items-center gap-1">
-                              <Clock className="w-3 h-3" /> {slot.duration}
-                            </span>
-                            <span>60 FPS · PRO</span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-black/30 overflow-hidden flex gap-0.5 p-0.5">
-                            <span className="w-[38%] rounded-full bg-white/90" />
-                            <span className="w-[26%] rounded-full bg-sky-200/80" />
-                            <span className="w-[22%] rounded-full bg-white/60" />
-                          </div>
+                      <div className="flex justify-center">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md shadow-lg transition-transform duration-300 group-hover:scale-110">
+                          <Play className="w-5 h-5 fill-white text-white ml-0.5" />
                         </div>
                       </div>
 
-                      <div className="pt-4 px-1">
-                        <p className="font-mono text-[11px] font-semibold text-blue-600">
-                          {slot.style}
-                        </p>
-                        <h3 className="mt-1 font-display text-lg font-extrabold text-slate-900">
-                          {slot.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          {slot.description}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {slot.tags.map((t) => (
-                            <span
-                              key={t}
-                              className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
+                      <div className="h-1.5 w-full rounded-full bg-black/30 overflow-hidden flex gap-0.5 p-0.5">
+                        <span className="w-[42%] rounded-full bg-white/90" />
+                        <span className="w-[26%] rounded-full bg-sky-300/80" />
+                        <span className="w-[20%] rounded-full bg-white/55" />
                       </div>
-                    </motion.div>
-                  ))}
-                </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col pt-4 px-1">
+                      <p className="font-mono text-[11px] font-semibold text-blue-600">
+                        {card.style}
+                      </p>
+                      <h3 className="mt-1 font-display text-lg font-extrabold text-slate-900">
+                        {card.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">
+                        {card.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {card.deliverables.map((d) => (
+                          <span
+                            key={d}
+                            className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 pt-4 border-t border-slate-100">
+                        <a
+                          href={card.watchUrl}
+                          target={card.watchUrl.startsWith('http') ? '_blank' : undefined}
+                          rel={card.watchUrl.startsWith('http') ? 'noreferrer' : undefined}
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors"
+                        >
+                          {card.watchLabel}
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
               </motion.div>
             )}
 
-            {/* TAB 3: CORE STACK & OVERLAY FX */}
+            {/* TAB 3: CAPABILITIES */}
             {activeTab === 'skills' && (
               <motion.div
                 key="skills"
@@ -438,7 +405,7 @@ export function PortfolioSection({
                 transition={{ duration: 0.4 }}
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
-                {SKILL_CARDS.map((card, idx) => (
+                {CAPABILITY_CARDS.map((card, idx) => (
                   <motion.div
                     key={card.id}
                     initial={{ opacity: 0, y: 22 }}
@@ -449,7 +416,6 @@ export function PortfolioSection({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
-                        <Sparkles className="w-3.5 h-3.5" />
                         {card.category}
                       </span>
                       <span className="font-mono text-xs text-slate-400">
@@ -482,7 +448,7 @@ export function PortfolioSection({
         </div>
       </div>
 
-      {/* FULL ANIMATED GLASSMORPHIC PROJECT DETAIL OVERLAY MODAL */}
+      {/* PROJECT DETAIL & LIVE INTERACTIVE PREVIEW OVERLAY MODAL */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -500,7 +466,6 @@ export function PortfolioSection({
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-[0_30px_90px_rgba(0,0,0,0.45)] border border-slate-200"
             >
-              {/* Modal Top Bar */}
               <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-white/95 px-4 sm:px-6 py-3.5 sm:py-4 backdrop-blur-md">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-blue-600">
@@ -512,7 +477,6 @@ export function PortfolioSection({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* Switch Overview vs Live Iframe Preview */}
                   <div className="inline-flex rounded-xl bg-slate-100 p-1">
                     <button
                       type="button"
@@ -550,11 +514,10 @@ export function PortfolioSection({
                 </div>
               </div>
 
-              {/* Modal Content */}
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 {modalMode === 'overview' ? (
                   <>
-                    <div className="h-60 sm:h-80 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <div className="h-56 sm:h-80 w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
                       <ProjectRealPreview project={selectedProject} />
                     </div>
 
@@ -594,7 +557,7 @@ export function PortfolioSection({
                   </>
                 ) : (
                   <div className="space-y-3">
-                    <div className="relative h-[280px] sm:h-[420px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
+                    <div className="relative h-[300px] sm:h-[430px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
                       <iframe
                         src={selectedProject.url}
                         title={selectedProject.title}
@@ -603,12 +566,11 @@ export function PortfolioSection({
                       />
                     </div>
                     <p className="text-xs text-slate-500">
-                      Jika preview tidak muncul karena kebijakan keamanan browser/iframe, klik tombol <strong>Kunjungi Live Website</strong> di bawah untuk membuka langsung.
+                      If the embedded preview is restricted by your browser, use <strong>Visit Live Website</strong> below to open it directly in a new tab.
                     </p>
                   </div>
                 )}
 
-                {/* Modal Footer Actions */}
                 <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 min-w-0 sm:max-w-[60%]">
                     <span className="font-mono text-xs text-slate-600 truncate min-w-0">
@@ -639,7 +601,7 @@ export function PortfolioSection({
                     rel="noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.4)] hover:brightness-110 transition-all"
                   >
-                    Kunjungi Live Website
+                    Visit Live Website
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>

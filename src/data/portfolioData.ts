@@ -12,20 +12,18 @@ export interface DevProject {
   accentFrom: string
   accentTo: string
   previewImage: string
-  mockupType: 'expo' | 'suga' | 'rack'
   year: string
 }
 
-export interface VideoEditSlot {
+export interface VideoServiceCard {
   id: string
   title: string
   style: string
-  duration: string
   aspect: '16:9' | '9:16'
   description: string
-  tags: string[]
-  status: 'coming-soon' | 'live'
-  videoUrl?: string
+  deliverables: string[]
+  watchUrl: string
+  watchLabel: string
   accent: string
 }
 
@@ -36,63 +34,53 @@ export interface TimelineItem {
   meta: string
   tag: string
   period: string
-  icon: 'code' | 'layers' | 'globe' | 'film' | 'sparkles' | 'sliders'
+  icon: 'graduation' | 'school' | 'code' | 'film'
 }
 
-export interface SkillCard {
+export interface CapabilityCard {
   id: string
   name: string
-  category: 'Development' | 'Video Editing' | 'Motion & UI'
+  category: 'Web Development' | 'Video Production' | 'Visual Craft'
   level: string
   description: string
   tags: string[]
 }
 
-export interface GuestComment {
-  id: string
-  name: string
-  message: string
-  date: string
-  avatarUrl?: string
-}
-
 export const PROFILE = {
   fullName: 'Muhammad Riefky Rahmana',
   firstName: 'Riefky',
-  headlineRole: 'Video Editor & Developer',
+  email: 'riefkyrahmana35@gmail.com',
+  location: 'Malang, East Java, Indonesia',
+  headlineRole: 'Video Editor & Web Developer',
   heroTagline:
-    'Memadukan ritme visual sinematik dengan rekayasa web interaktif — membangun pengalaman digital yang hidup, responsif, dan penuh detail animasi.',
+    'Building modern web applications and crafting high-impact video edits — focused on clarity, smooth motion, and measurable results.',
   aboutBio:
-    'Sebagai seorang Video Editor dan Developer, aku fokus menggabungkan visual storytelling yang sinematik dengan pengembangan web modern. Bukan cuma fungsional, tapi juga menghadirkan interaksi, transisi, dan overlay yang terasa hidup di setiap frame.',
-  // Foto asli Muhammad Riefky Rahmana & tema sunset pantai
+    'I am an Informatics Engineering Education student at Universitas Negeri Malang working across web development and video post-production. I design and build responsive web applications while crafting structured, cinematic edits tailored to elevate brands, events, and digital products.',
   images: {
     heroBackground: '/images/hero-beach-sunset.jpg',
     heroSubject: '/images/hero-subject.png',
     portraitMain: '/images/portrait-main.png',
-    portraitAlter: '/images/portrait-alter.png',
-    trailEditing: '/images/hero-beach-sunset.jpg',
-    trailCoding: '/images/portrait-main.png',
   },
   socials: [
     {
       id: 'github',
       name: 'GitHub',
       handle: '@rfkyrhmnz',
-      label: 'Explore Code',
+      label: 'Repositories & Code',
       url: 'https://github.com/rfkyrhmnz',
     },
     {
       id: 'instagram',
       name: 'Instagram',
       handle: '@zrfkyyy_',
-      label: 'Daily & Visuals',
+      label: 'Visuals & Updates',
       url: 'https://www.instagram.com/zrfkyyy_?bqrl=aHJvMWMxOXhnczN3&utm_source=qr',
     },
     {
       id: 'tiktok',
       name: 'TikTok',
       handle: '@rfkyrhmnz',
-      label: 'Edits & Reels',
+      label: 'Short-Form Edits',
       url: 'https://www.tiktok.com/@rfkyrhmnz?_r=1&_t=ZS-9CbT5Kry8cG',
     },
   ],
@@ -102,223 +90,187 @@ export const DEV_PROJECTS: DevProject[] = [
   {
     id: 'um-expo-campus',
     title: 'UM Expo Campus',
-    subtitle: 'Portal Eksplorasi 10 Fakultas & 80 Prodi UM',
-    category: 'Interactive Web Portal',
+    subtitle: 'Interactive Campus Discovery Portal',
+    category: 'Web Application',
     url: 'https://um-expo-campus.vercel.app/',
-    hostBadge: 'Vercel Edge',
+    hostBadge: 'Vercel',
     shortDescription:
-      'Web interaktif pengenalan 10 fakultas dan 80 prodi di Universitas Negeri Malang lengkap dengan maskot Cakra, onboarding personal, dan eksplorasi kampus.',
+      'An interactive digital guide introducing 10 faculties and 80 academic programs at Universitas Negeri Malang, featuring personalized onboarding and mascot-led navigation.',
     fullDescription:
-      'UM Expo Campus adalah portal digital interaktif "Temukan Jalurmu di UM" yang memandu calon mahasiswa mengenal 10 fakultas dan 80 program studi di Universitas Negeri Malang bersama maskot Cakra melalui antarmuka yang fun, responsif, dan imersif.',
+      'UM Expo Campus ("Temukan Jalurmu di UM") is a dedicated campus showcase portal built to help prospective students explore 10 faculties and 80 study programs at Universitas Negeri Malang through an engaging, responsive web experience.',
     highlights: [
-      'Onboarding interaktif bersama maskot Cakra dengan sapaan personal',
-      'Eksplorasi lengkap 10 fakultas dan 80 program studi Universitas Negeri Malang',
-      'Desain visual kampus yang responsif di mobile & desktop, dideploy di Vercel',
+      'Guided onboarding flow with personalized visitor greeting and interactive campus mascot',
+      'Structured directory covering 10 faculties and 80 academic programs',
+      'Fully responsive layout optimized for fast loading on mobile and desktop',
     ],
-    techStack: ['Interactive Web', 'Responsive UI', 'Campus Explorer', 'Vercel'],
+    techStack: ['Interactive Web', 'Responsive UI', 'Frontend Architecture', 'Vercel'],
     accentFrom: '#2563eb',
     accentTo: '#f59e0b',
     previewImage: '/images/project-um-expo.png',
-    mockupType: 'expo',
     year: '2026',
   },
   {
     id: 'zibbwash',
     title: 'ZibbWash Laundry',
-    subtitle: 'Web Laundry Antar-Jemput & Real-Time Tracking',
+    subtitle: 'Pickup Delivery & Live Order Tracking Platform',
     category: 'Full-Stack Web App',
     url: 'https://u2xn3n0xo9bu-production-rcd9byjp.us-central1.suga.run/',
-    hostBadge: 'Suga Cloud · Live',
+    hostBadge: 'Cloud Production',
     shortDescription:
-      'Aplikasi web laundry modern dengan pesan antar-jemput gratis hingga 3 km, pantau status cucian real-time tiap tahap, kalkulasi tarif, dan kartu stamp loyalitas.',
+      'A full-stack laundry service web platform with doorstep pickup up to 3 km, real-time step-by-step order tracking, transparent weight-based pricing, and loyalty stamps.',
     fullDescription:
-      'ZibbWash ("Cucian bersih, prosesnya bisa kamu pantau") adalah aplikasi web full-stack untuk pemesanan laundry dari rumah. Pelanggan bisa memantau setiap progres cucian mulai dari dijemput kurir, ditimbang, dicuci, dikeringkan, dilipat hingga diantar kembali, lengkap dengan sistem 10 stamp gratis.',
+      'ZibbWash is a production full-stack web application designed to modernize everyday laundry services. Customers can schedule pickup, monitor every processing stage live from courier pickup through delivery, view weight-based pricing, and collect loyalty stamps.',
     highlights: [
-      'Live order tracking step-by-step dari penjemputan kurir hingga pengantaran',
-      'Transparansi tagihan berdasarkan berat timbangan aktual + kartu stamp loyalitas',
-      'Full-stack production deployment di Suga Cloud (us-central1)',
+      'Real-time order progress tracker covering pickup, weighing, washing, drying, folding, and delivery',
+      'Transparent weight-based billing calculation and digital 10-stamp loyalty rewards',
+      'Cloud-deployed full-stack architecture running in production',
     ],
-    techStack: ['Full-Stack Web', 'Live Tracking UI', 'Order System', 'Suga Cloud'],
+    techStack: ['Full-Stack Web', 'Live Order Tracking', 'Service Platform', 'Cloud Run'],
     accentFrom: '#0e7490',
     accentTo: '#38bdf8',
     previewImage: '/images/project-suga.png',
-    mockupType: 'suga',
     year: '2026',
   },
   {
     id: 'rack-and-route',
     title: 'Rack & Route',
-    subtitle: 'Simulasi 3D Media Pembelajaran Jaringan Komputer',
+    subtitle: '3D Computer Networking Learning Simulator',
     category: '3D Web Simulation',
     url: 'https://rack-and-route.vercel.app/',
-    hostBadge: 'Vercel Edge',
+    hostBadge: 'Vercel',
     shortDescription:
-      'Media pembelajaran interaktif berbasis simulasi 3D untuk Teknik Informatika — bangun topologi data center, atur alamat IP, dan amankan VLAN.',
+      'An interactive 3D educational simulation for Informatics students — design data center topologies, configure IP addressing, secure VLANs, and troubleshoot network incidents.',
     fullDescription:
-      'Rack & Route adalah game simulasi 3D jaringan komputer interaktif di browser. Pemain berperan sebagai arsitek data center untuk merancang topologi jaringan (ISP, Router, Switch, Server), mengonfigurasi IP addressing, serta mengamankan VLAN secara bertahap.',
+      'Rack & Route is a browser-based 3D computer networking simulation tailored for Informatics Engineering education. Users step into the role of a data center architect to build topologies across ISP, Router, Switch, and Server nodes while solving structured networking missions.',
     highlights: [
-      'Simulasi 3D interaktif topologi jaringan & rak server langsung di browser',
-      'Mencakup konfigurasi alamat IP, routing, dan pengamanan VLAN lintas bab & level',
-      'Media pembelajaran praktis untuk mahasiswa Teknik Informatika di Vercel',
+      'Interactive 3D topology simulation rendered directly inside the browser',
+      'Hands-on missions covering IP addressing, routing, VLAN security, and incident troubleshooting',
+      'Multi-chapter progression system across 4 chapters and 12 guided levels',
     ],
-    techStack: ['3D Simulation', 'GDevelop / WebGL', 'Networking Edu', 'Vercel'],
+    techStack: ['3D Simulation', 'WebGL / GDevelop', 'Networking Education', 'Vercel'],
     accentFrom: '#06b6d4',
     accentTo: '#3b82f6',
     previewImage: '/images/project-rack-route.png',
-    mockupType: 'rack',
     year: '2026',
   },
 ]
 
-export const VIDEO_EDIT_SLOTS: VideoEditSlot[] = [
+export const VIDEO_PRODUCTION_CARDS: VideoServiceCard[] = [
   {
-    id: 'reel-highlight',
-    title: 'Showreel & Cinematic Cuts',
-    style: 'Cinematic · Speed Ramp · Sound Design',
-    duration: '01:15',
-    aspect: '16:9',
-    description:
-      'Slot khusus untuk kompilasi editan terbaik Muhammad Riefky Rahmana — lengkap dengan transisi beat-sync, color grading, dan overlay dinamis. Link segera ditambahkan!',
-    tags: ['Color Grading', 'Speed Ramp', 'SFX Overlay'],
-    status: 'coming-soon',
-    accent: 'from-blue-600 to-cyan-500',
-  },
-  {
-    id: 'short-form-reels',
-    title: 'Short-Form Viral & TikTok Edits',
-    style: '9:16 Vertical · Motion Typography',
-    duration: '00:45',
+    id: 'short-form-social',
+    title: 'Short-Form Social & Reels',
+    style: '9:16 Vertical · High-Retention Pacing',
     aspect: '9:16',
     description:
-      'Koleksi video vertikal berkecepatan tinggi dengan retention pacing, kinetic typography, dan efek overlay modern untuk TikTok & Instagram Reels.',
-    tags: ['TikTok / Reels', 'Kinetic Text', 'Motion FX'],
-    status: 'coming-soon',
-    accent: 'from-indigo-600 to-purple-500',
+      'Fast-paced vertical edits engineered for TikTok and Instagram Reels — combining beat-synced transitions, kinetic typography, clean audio mixing, and strong visual hooks.',
+    deliverables: ['TikTok & Reels', 'Kinetic Typography', 'Sound Design'],
+    watchUrl: 'https://www.tiktok.com/@rfkyrhmnz?_r=1&_t=ZS-9CbT5Kry8cG',
+    watchLabel: 'Watch on TikTok',
+    accent: 'from-slate-900 via-blue-950 to-blue-700',
+  },
+  {
+    id: 'commercial-brand',
+    title: 'Brand & Promotional Edits',
+    style: '16:9 Widescreen · Color & Motion',
+    aspect: '16:9',
+    description:
+      'Polished promotional videos and product showcases featuring balanced color grading, seamless motion overlays, and clear narrative structure tailored for client campaigns.',
+    deliverables: ['Color Grading', 'Motion Overlays', 'Brand Storytelling'],
+    watchUrl: 'https://www.instagram.com/zrfkyyy_?bqrl=aHJvMWMxOXhnczN3&utm_source=qr',
+    watchLabel: 'View on Instagram',
+    accent: 'from-slate-900 via-indigo-950 to-sky-700',
   },
   {
     id: 'event-aftermovie',
-    title: 'Event & Creative Visual Edits',
-    style: 'Storytelling · Seamless Transitions',
-    duration: '02:00',
+    title: 'Event Recaps & Aftermovies',
+    style: '16:9 Cinema · Dynamic Storytelling',
     aspect: '16:9',
     description:
-      'Ruang showcase untuk dokumentasi event, aftermovie, maupun proyek visual kreatif lainnya. Siap di-embed begitu link video dikirim.',
-    tags: ['Aftermovie', 'Match Cut', 'Visual FX'],
-    status: 'coming-soon',
-    accent: 'from-sky-600 to-emerald-500',
+      'Energetic event highlights and campus or organization aftermovies built around rhythmic speed-ramps, match cuts, and atmospheric soundscapes.',
+    deliverables: ['Speed Ramping', 'Match Cuts', 'Atmospheric Audio'],
+    watchUrl: '#contact',
+    watchLabel: 'Request Showreel',
+    accent: 'from-slate-900 via-cyan-950 to-teal-700',
   },
 ]
 
-export const DEV_TIMELINE: TimelineItem[] = [
+export const EDUCATION_TIMELINE: TimelineItem[] = [
   {
     id: 1,
-    org: 'Frontend & Motion Engineering',
-    role: 'Interactive Web & Animation Specialist',
-    meta: 'React · TypeScript · Tailwind · Framer Motion',
-    tag: 'Primary Focus',
+    org: 'Universitas Negeri Malang',
+    role: 'Informatics Engineering Education (Pendidikan Teknik Informatika)',
+    meta: 'State University of Malang · East Java',
+    tag: 'Undergraduate',
+    period: '2024 – Present',
+    icon: 'graduation',
+  },
+  {
+    id: 2,
+    org: 'SMA Negeri 1 Tuban',
+    role: 'Social Sciences (IPS)',
+    meta: 'Tuban · East Java',
+    tag: 'High School',
+    period: '2021 – 2024',
+    icon: 'school',
+  },
+]
+
+export const EXPERTISE_TIMELINE: TimelineItem[] = [
+  {
+    id: 1,
+    org: 'Web Application Development',
+    role: 'Frontend & Full-Stack Web Engineering',
+    meta: 'React · TypeScript · Responsive UI · Cloud Deployment',
+    tag: 'Development',
     period: 'Active',
     icon: 'code',
   },
   {
     id: 2,
-    org: 'Full-Stack & Cloud Deployment',
-    role: 'Production Apps on Vercel & Cloud Run',
-    meta: 'UM Expo Campus · ZibbWash · Rack & Route',
-    tag: '3 Live Apps',
-    period: '2025 – 2026',
-    icon: 'globe',
-  },
-  {
-    id: 3,
-    org: 'UI Overlay & Experience Systems',
-    role: 'Parallax, Glassmorphism & Micro-Interactions',
-    meta: 'Visual Polish · Responsive · 60fps Motion',
-    tag: 'Craft',
-    period: 'Continuous',
-    icon: 'layers',
-  },
-]
-
-export const EDITOR_TIMELINE: TimelineItem[] = [
-  {
-    id: 1,
-    org: 'Cinematic Video Editing',
-    role: 'Rhythm Cutting, Pacing & Storytelling',
-    meta: 'Timeline Precision · Beat Sync · Audio Layering',
-    tag: 'Video Editor',
+    org: 'Video Editing & Post-Production',
+    role: 'Visual Storytelling, Pacing & Motion Graphics',
+    meta: 'Color Grading · Kinetic Overlays · Short-Form & Event Edits',
+    tag: 'Post-Production',
     period: 'Active',
     icon: 'film',
   },
-  {
-    id: 2,
-    org: 'Motion Graphics & Overlays',
-    role: 'HUD Elements, Transitions & Visual FX',
-    meta: 'Keyframes · Compositing · Light Leaks & Masks',
-    tag: 'Visual FX',
-    period: 'Active',
-    icon: 'sparkles',
-  },
-  {
-    id: 3,
-    org: 'Video Showcase Integration',
-    role: 'Reel & Edit Links Pipeline Ready',
-    meta: 'TikTok @rfkyrhmnz · Instagram @zrfkyyy_',
-    tag: 'Next Update',
-    period: 'Coming Soon',
-    icon: 'sliders',
-  },
 ]
 
-export const SKILL_CARDS: SkillCard[] = [
+export const CAPABILITY_CARDS: CapabilityCard[] = [
   {
-    id: 'web-motion',
-    name: 'Interactive Web & Motion UI',
-    category: 'Development',
-    level: 'Core Craft',
-    description:
-      'Membangun web dengan scroll-linked parallax, reveal mask interaktif, 3D hover transforms, dan transisi halaman yang mulus.',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-  },
-  {
-    id: 'cloud-deploy',
-    name: 'Web App Architecture & Deploy',
-    category: 'Development',
+    id: 'web-engineering',
+    name: 'Modern Web Development',
+    category: 'Web Development',
     level: 'Production Ready',
     description:
-      'Dari konsep hingga live deployment di Vercel dan layanan cloud modern dengan performa cepat dan struktur kode bersih.',
-    tags: ['Vite', 'Next.js', 'Vercel', 'Cloud Deployment'],
+      'End-to-end development of fast, responsive web portals, business platforms, and interactive digital products built with clean, maintainable architecture.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite & Vercel'],
+  },
+  {
+    id: 'interactive-ui',
+    name: 'Interactive UI & Motion',
+    category: 'Visual Craft',
+    level: 'Specialty',
+    description:
+      'Fluid scroll choreography, responsive layouts, modal workflows, and subtle micro-interactions that elevate user engagement without sacrificing speed.',
+    tags: ['Framer Motion', 'Responsive Design', 'UI Architecture', 'Performance'],
   },
   {
     id: 'video-editing',
     name: 'Video Editing & Pacing',
-    category: 'Video Editing',
+    category: 'Video Production',
     level: 'Core Craft',
     description:
-      'Merangkai footage dengan ritme cutting presisi, speed-ramp mulus, serta sound design yang membangun atmosfer.',
-    tags: ['Storytelling', 'Beat Sync', 'Color Grading', 'SFX'],
+      'Structured editing for commercial promos, short-form social content, and event recaps with precise rhythm, color balance, and clean audio layering.',
+    tags: ['Storytelling', 'Beat Sync', 'Color Grading', 'Audio Mixing'],
   },
   {
-    id: 'overlay-fx',
-    name: 'Overlays, Masking & Visual FX',
-    category: 'Motion & UI',
-    level: 'Signature Style',
+    id: 'motion-graphics',
+    name: 'Motion Graphics & Overlays',
+    category: 'Visual Craft',
+    level: 'Post-Production',
     description:
-      'Ciri khas layering visual: masking dinamis, glassmorphism, film grain, HUD overlay, dan efek transisi berkelas sinema.',
-    tags: ['Masking', 'Compositing', 'Motion Overlay', 'Kinetic UI'],
-  },
-]
-
-export const INITIAL_COMMENTS: GuestComment[] = [
-  {
-    id: 'c-1',
-    name: 'Visitor',
-    message: 'Keren banget transisi parallax sama overlay-nya, berasa buka showcase sinematik!',
-    date: 'Dec 2026',
-  },
-  {
-    id: 'c-2',
-    name: 'Dev Peer',
-    message: 'Clean banget kombinasi Video Editor + Developer-nya. Ditunggu update reel video editannya bang Riefky!',
-    date: 'Dec 2026',
+      'Custom typography animations, transitions, and visual overlays designed to give video campaigns and web experiences a distinct, modern polish.',
+    tags: ['Kinetic Text', 'Compositing', 'Transitions', 'Visual Identity'],
   },
 ]

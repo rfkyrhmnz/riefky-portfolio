@@ -1,107 +1,98 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  AlertCircle,
+  Briefcase,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
-  ImagePlus,
+  Loader2,
   Mail,
+  MapPin,
   MessageSquare,
   Send,
   User,
 } from 'lucide-react'
-import {
-  INITIAL_COMMENTS,
-  PROFILE,
-  type GuestComment,
-} from '../data/portfolioData'
+import { PROFILE } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
 
-const STORAGE_KEY = 'riefky_portfolio_comments_v1'
+type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
 
 export function ContactSection() {
-  // Contact message form state
   const [senderName, setSenderName] = useState('')
   const [senderEmail, setSenderEmail] = useState('')
+  const [subject, setSubject] = useState('Web Development Project')
   const [senderMessage, setSenderMessage] = useState('')
-  const [contactToast, setContactToast] = useState(false)
+  const [status, setStatus] = useState<SubmitState>('idle')
+  const [errorDetail, setErrorDetail] = useState('')
+  const [copiedEmail, setCopiedEmail] = useState(false)
 
-  // Guestbook / Komentar state (persisted in localStorage)
-  const [comments, setComments] = useState<GuestComment[]>(() => {
+  const handleCopyEmail = async () => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed
-      }
+      await navigator.clipboard.writeText(PROFILE.email)
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 1800)
     } catch {
-      // Ignore storage errors
+      // Ignore clipboard failure
     }
-    return INITIAL_COMMENTS
-  })
+  }
 
-  const [commentName, setCommentName] = useState('')
-  const [commentText, setCommentText] = useState('')
-  const [avatarPreview, setAvatarPreview] = useState<string | undefined>(undefined)
-  const [commentToast, setCommentToast] = useState(false)
-  const avatarInputRef = useRef<HTMLInputElement>(null)
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!senderName.trim() || !senderEmail.trim() || !senderMessage.trim()) return
 
-  useEffect(() => {
+    setStatus('submitting')
+    setErrorDetail('')
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(comments))
-    } catch {
-      // Ignore quota errors
-    }
-  }, [comments])
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: senderName.trim(),
+            email: senderEmail.trim(),
+            inquiry_type: subject,
+            message: senderMessage.trim(),
+            _replyto: senderEmail.trim(),
+            _subject: `Portfolio Inquiry (${subject}) — ${senderName.trim()}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        }
+      )
 
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!senderName.trim() || !senderMessage.trim()) return
-    setContactToast(true)
-    setSenderName('')
-    setSenderEmail('')
-    setSenderMessage('')
-    window.setTimeout(() => setContactToast(false), 3200)
-  }
-
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file || file.size > 5 * 1024 * 1024) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setAvatarPreview(reader.result)
+      const data = await response.json().catch(() => null)
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(
+          data?.message || 'Unable to send your message right now. Please try email directly.'
+        )
       }
+
+      setStatus('success')
+      setSenderName('')
+      setSenderEmail('')
+      setSenderMessage('')
+    } catch (err) {
+      setStatus('error')
+      setErrorDetail(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message right now. Please reach out directly via email.'
+      )
     }
-    reader.readAsDataURL(file)
   }
 
-  const handleAddComment = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!commentName.trim() || !commentText.trim()) return
-
-    const now = new Date()
-    const formattedDate = now.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-
-    const next: GuestComment = {
-      id: `c-${Date.now()}`,
-      name: commentName.trim(),
-      message: commentText.trim(),
-      date: formattedDate,
-      avatarUrl: avatarPreview,
-    }
-
-    setComments((prev) => [next, ...prev])
-    setCommentName('')
-    setCommentText('')
-    setAvatarPreview(undefined)
-    if (avatarInputRef.current) avatarInputRef.current.value = ''
-    setCommentToast(true)
-    window.setTimeout(() => setCommentToast(false), 2600)
-  }
+  const mailtoFallback = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+    `Portfolio Inquiry: ${subject}`
+  )}&body=${encodeURIComponent(
+    `Name: ${senderName}\nEmail: ${senderEmail}\n\n${senderMessage}`
+  )}`
 
   return (
     <section
@@ -117,96 +108,229 @@ export function ContactSection() {
           className="mb-12 text-center"
         >
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-blue-600">
-            03 // CONNECT &amp; COLLABORATE
+            03 // CONTACT
           </p>
           <h2 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
             Let&apos;s Work Together
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-slate-600">
-            Tertarik kolaborasi di project web development atau video editing? Kirim pesan langsung atau terhubung lewat sosial mediaku di bawah.
+            Have a web development project or video editing inquiry? Send a message directly below and I will respond promptly.
           </p>
         </motion.div>
 
-        {/* Exact Reference Two-Column Bento Grid (#19-#20) */}
+        {/* Clean 2-Column Client Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          {/* LEFT COLUMN (5 cols): Contact Form + Find Me Social Card */}
-          <div className="lg:col-span-5 space-y-7">
-            {/* 1. Kirim Pesan Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              className="rounded-3xl bg-white p-6 sm:p-7 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
-            >
-              <h3 className="font-display text-xl font-extrabold text-slate-900">
-                Hubungi Saya
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                Ada ide project web atau video edit? Tinggalkan pesan aja ya..!
-              </p>
+          {/* LEFT COLUMN (7 cols): Real Working Inquiry Form -> riefkyrahmana35@gmail.com */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-8 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
+          >
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+              Send a Message
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm text-slate-500">
+              Share your project scope, timeline, or collaboration details.
+            </p>
 
-              <form onSubmit={handleSendMessage} className="mt-5 space-y-3.5">
-                <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="text"
-                    required
-                    value={senderName}
-                    onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Nama Anda"
-                    className="w-full rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
-                  />
+            <form onSubmit={handleSendMessage} className="mt-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+                    />
+                  </div>
                 </div>
 
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="email"
-                    required
-                    value={senderEmail}
-                    onChange={(e) => setSenderEmail(e.target.value)}
-                    placeholder="Email Anda"
-                    className="w-full rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
-                  />
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+                    />
+                  </div>
                 </div>
+              </div>
 
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Inquiry Type
+                </label>
+                <div className="relative">
+                  <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                  <select
+                    name="inquiry_type"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+                  >
+                    <option value="Web Development Project">Web Development Project</option>
+                    <option value="Video Editing & Post-Production">Video Editing &amp; Post-Production</option>
+                    <option value="Full-Stack & Visual Collaboration">Full-Stack &amp; Visual Collaboration</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Message
+                </label>
                 <div className="relative">
                   <MessageSquare className="pointer-events-none absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
                   <textarea
-                    rows={4}
+                    name="message"
+                    rows={5}
                     required
                     value={senderMessage}
                     onChange={(e) => setSenderMessage(e.target.value)}
-                    placeholder="Pesan Anda"
+                    placeholder="Tell me about your project, goals, and preferred timeline..."
                     className="w-full resize-none rounded-xl border border-slate-200/80 bg-slate-50/90 py-3 pl-10 pr-4 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
                   />
                 </div>
+              </div>
 
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-all hover:brightness-110 active:scale-[0.98]"
-                >
-                  <Send className="w-4 h-4" />
-                  Kirim Pesan
-                </button>
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Sending Message...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send Message
+                  </>
+                )}
+              </button>
 
-                <AnimatePresence>
-                  {contactToast && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-700"
+              <AnimatePresence>
+                {status === 'success' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-800"
+                  >
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                    <span>
+                      Message sent successfully. Thank you for reaching out — I will reply to your email shortly.
+                    </span>
+                  </motion.div>
+                )}
+
+                {status === 'error' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="space-y-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm text-rose-800"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+                      <span>{errorDetail}</span>
+                    </div>
+                    <a
+                      href={mailtoFallback}
+                      className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline"
                     >
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      Pesan terkirim! Terima kasih sudah menghubungi Riefky.
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </form>
+                      Open directly in your email app →
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </form>
+          </motion.div>
+
+          {/* RIGHT COLUMN (5 cols): Direct Contact + Social Channels (No photo card!) */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Direct Contact Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              className="rounded-3xl bg-white p-6 sm:p-7 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-xl font-extrabold text-slate-900">
+                  Direct Contact
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Available
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Email
+                  </p>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors truncate"
+                    >
+                      {PROFILE.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-3 h-3 text-emerald-600" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 px-1 text-sm text-slate-600">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <MapPin className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs text-slate-400">Location</p>
+                    <p className="font-semibold text-slate-800">{PROFILE.location}</p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
 
-            {/* 2. Find Me Social Links + Featured Portrait Card (Reference #20!) */}
+            {/* Social Links Card */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -214,7 +338,7 @@ export function ContactSection() {
               className="rounded-3xl bg-white p-6 sm:p-7 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
             >
               <h3 className="font-display text-xl font-extrabold text-slate-900">
-                Find Me
+                Connect
               </h3>
 
               <div className="mt-4 divide-y divide-slate-100">
@@ -254,190 +378,6 @@ export function ContactSection() {
                   )
                 })}
               </div>
-
-              {/* Rounded Bottom Featured Identity Photo Card (matching reference #20!) */}
-              <div className="relative mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-[#060913] aspect-[16/10]">
-                <img
-                  src={PROFILE.images.heroBackground}
-                  alt="Sunset beach backdrop"
-                  className="absolute inset-0 h-full w-full object-cover opacity-75"
-                />
-                <img
-                  src={PROFILE.images.portraitMain}
-                  alt={PROFILE.fullName}
-                  className="relative z-10 h-full w-full object-contain object-bottom transition-transform duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#060913]/92 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3.5 right-3.5 z-30 flex items-end justify-between text-white">
-                  <div>
-                    <p className="font-display text-sm font-bold leading-tight">
-                      {PROFILE.fullName}
-                    </p>
-                    <p className="font-mono text-[10px] text-blue-300">
-                      {PROFILE.headlineRole}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[9px] backdrop-blur-md">
-                    OPEN TO COLLAB
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* RIGHT COLUMN (7 cols): Interactive Guestbook Form + Komentar Feed */}
-          <div className="lg:col-span-7 space-y-7">
-            {/* 1. Komentar Submission Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              className="rounded-3xl bg-white p-6 sm:p-7 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
-            >
-              <form onSubmit={handleAddComment} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Nama
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={commentName}
-                    onChange={(e) => setCommentName(e.target.value)}
-                    placeholder="Masukkan nama kamu"
-                    className="w-full rounded-xl border border-slate-200/80 bg-slate-50/90 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Komentar
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={commentText}
-                    onChange={(e) => setCommentText(e.target.value)}
-                    placeholder="Tulis komentar atau kesan kamu di sini..."
-                    className="w-full resize-none rounded-xl border border-slate-200/80 bg-slate-50/90 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Foto Profil <span className="font-normal text-slate-400">(opsional)</span>
-                  </label>
-                  <input
-                    ref={avatarInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleAvatarChange}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => avatarInputRef.current?.click()}
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/90 py-3 px-4 text-xs sm:text-sm font-semibold text-slate-600 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-600 transition-all"
-                  >
-                    {avatarPreview ? (
-                      <>
-                        <img
-                          src={avatarPreview}
-                          alt="Avatar preview"
-                          className="h-6 w-6 rounded-full object-cover"
-                        />
-                        Foto dipilih · Klik untuk ganti
-                      </>
-                    ) : (
-                      <>
-                        <ImagePlus className="w-4 h-4" />
-                        Choose Profile Photo
-                      </>
-                    )}
-                  </button>
-                  <p className="mt-1.5 text-center text-[11px] text-slate-400">
-                    Max file size: 5MB
-                  </p>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-all hover:brightness-110 active:scale-[0.98]"
-                >
-                  <Send className="w-4 h-4" />
-                  Kirim Komentar
-                </button>
-
-                <AnimatePresence>
-                  {commentToast && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="flex items-center gap-2 rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2 text-xs font-semibold text-blue-700"
-                    >
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      Komentar kamu berhasil ditambahkan!
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </form>
-            </motion.div>
-
-            {/* 2. Komentar Feed Card (Reference #20!) */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              className="rounded-3xl bg-white p-6 sm:p-7 shadow-[0_14px_45px_rgba(15,23,42,0.08)] border border-slate-200/80"
-            >
-              <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <MessageSquare className="w-4 h-4" />
-                </span>
-                <h3 className="font-display text-lg sm:text-xl font-extrabold text-slate-900">
-                  Komentar{' '}
-                  <span className="text-blue-600">({comments.length})</span>
-                </h3>
-              </div>
-
-              <div className="mt-4 divide-y divide-slate-100 max-h-[360px] overflow-y-auto pr-1">
-                <AnimatePresence initial={false}>
-                  {comments.map((item) => (
-                    <motion.div
-                      key={item.id}
-                      initial={{ opacity: 0, y: -12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex items-start justify-between gap-4 py-4"
-                    >
-                      <div className="flex items-start gap-3">
-                        {item.avatarUrl ? (
-                          <img
-                            src={item.avatarUrl}
-                            alt={item.name}
-                            className="h-9 w-9 shrink-0 rounded-full object-cover border border-slate-200"
-                          />
-                        ) : (
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 border border-slate-200">
-                            {item.name.slice(0, 1).toUpperCase()}
-                          </div>
-                        )}
-                        <div>
-                          <p className="text-sm font-bold text-slate-900">
-                            {item.name}
-                          </p>
-                          <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            {item.message}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="shrink-0 font-mono text-[11px] text-slate-400">
-                        {item.date}
-                      </span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
             </motion.div>
           </div>
         </div>
@@ -445,7 +385,7 @@ export function ContactSection() {
         {/* Footer */}
         <footer className="mt-20 pt-8 border-t border-slate-200/80 text-center">
           <p className="text-xs sm:text-sm text-slate-500">
-            © 2026 <strong className="font-semibold text-slate-800">{PROFILE.fullName}</strong>. All Rights Reserved.
+            © 2026 <strong className="font-semibold text-slate-800">{PROFILE.fullName}</strong>. All rights reserved.
           </p>
         </footer>
       </div>

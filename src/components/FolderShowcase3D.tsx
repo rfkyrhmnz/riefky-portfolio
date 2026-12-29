@@ -26,14 +26,14 @@ const FOLDERS: FolderConfig[] = [
   {
     id: 'projects',
     count: '3',
-    label: 'Dev Projects',
+    label: 'Web Projects',
     accent: 'from-blue-500 to-sky-400',
     cards: [
       {
         title: 'UM Expo Campus',
         tag: 'VERCEL',
         gradient: 'from-blue-600 via-blue-500 to-sky-400',
-        lines: ['10 Fakultas', '80 Prodi'],
+        lines: ['10 Faculties', '80 Programs'],
         image: '/images/project-um-expo.png',
       },
       {
@@ -54,53 +54,53 @@ const FOLDERS: FolderConfig[] = [
   },
   {
     id: 'videos',
-    count: 'Soon',
-    label: 'Video Edits',
-    accent: 'from-violet-500 to-fuchsia-400',
+    count: '3',
+    label: 'Video Production',
+    accent: 'from-indigo-500 to-cyan-400',
     cards: [
       {
-        title: 'Showreel Cut',
-        tag: '16:9',
-        gradient: 'from-slate-800 via-blue-900 to-sky-700',
-        lines: ['00:01:15:00', 'Beat Sync'],
-      },
-      {
-        title: 'TikTok Reels',
+        title: 'Short-Form Reels',
         tag: '9:16',
-        gradient: 'from-rose-600 via-fuchsia-600 to-indigo-600',
-        lines: ['Motion Text', 'Overlay FX'],
+        gradient: 'from-slate-800 via-blue-900 to-sky-700',
+        lines: ['High Retention', 'Beat Sync'],
       },
       {
-        title: 'Aftermovie',
+        title: 'Brand Promos',
+        tag: '16:9',
+        gradient: 'from-indigo-700 via-blue-700 to-cyan-600',
+        lines: ['Color Grade', 'Motion FX'],
+      },
+      {
+        title: 'Event Aftermovie',
         tag: '4K',
-        gradient: 'from-amber-500 via-orange-600 to-rose-600',
-        lines: ['Color Grade', 'SFX Layers'],
+        gradient: 'from-slate-900 via-cyan-800 to-teal-600',
+        lines: ['Storytelling', 'Sound Mix'],
       },
     ],
   },
   {
     id: 'skills',
-    count: '4+',
-    label: 'Core Stack',
+    count: '4',
+    label: 'Capabilities',
     accent: 'from-emerald-500 to-cyan-400',
     cards: [
       {
-        title: 'React & TS',
+        title: 'Web Engineering',
         tag: 'DEV',
         gradient: 'from-sky-600 via-blue-600 to-indigo-700',
-        lines: ['Motion UI', 'Type-Safe'],
+        lines: ['React & TS', 'Production'],
       },
       {
-        title: 'Overlays FX',
-        tag: 'VISUAL',
-        gradient: 'from-purple-600 via-indigo-600 to-blue-600',
-        lines: ['Masking', 'Parallax'],
+        title: 'UI & Motion',
+        tag: 'DESIGN',
+        gradient: 'from-indigo-600 via-blue-600 to-sky-500',
+        lines: ['Responsive', 'Interactions'],
       },
       {
-        title: 'Video Suite',
-        tag: 'EDIT',
-        gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
-        lines: ['Timeline', 'Grading'],
+        title: 'Post-Production',
+        tag: 'VIDEO',
+        gradient: 'from-teal-600 via-cyan-600 to-blue-600',
+        lines: ['Editing', 'Grading'],
       },
     ],
   },
@@ -119,10 +119,10 @@ export function FolderShowcase3D({ onSelectTab }: FolderShowcase3DProps) {
         className="mb-12 text-center"
       >
         <p className="font-mono text-xs uppercase tracking-[0.26em] text-blue-400">
-          Interactive Archive
+          Selected Archive
         </p>
         <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
-          Hover & Klik Folder untuk Membuka Karya
+          Explore by Discipline
         </h3>
       </motion.div>
 
@@ -133,31 +133,26 @@ export function FolderShowcase3D({ onSelectTab }: FolderShowcase3DProps) {
             <motion.button
               key={folder.id}
               type="button"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
               onMouseEnter={() => setHoveredId(folder.id)}
               onMouseLeave={() => setHoveredId(null)}
               onFocus={() => setHoveredId(folder.id)}
               onClick={() => onSelectTab(folder.id)}
               className="group relative mx-auto w-full max-w-[300px] h-[245px] perspective-1000 text-left focus:outline-none"
             >
-              {/* Soft ambient under-glow */}
               <div
                 className={`pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr ${folder.accent} opacity-0 blur-2xl transition-opacity duration-500 ${
                   isOpen ? 'opacity-20' : 'group-hover:opacity-20'
                 }`}
               />
 
-              {/* Back Folder Plate with top-right Mac-style tab */}
               <div className="relative h-full w-full preserve-3d">
-                {/* Folder Tab */}
                 <div className="absolute right-0 top-3 h-10 w-[46%] rounded-t-2xl border-t border-x border-white/15 bg-gradient-to-b from-[#2a3142] to-[#1a2030]" />
-                {/* Folder Back Body */}
                 <div className="absolute inset-x-0 bottom-0 top-10 rounded-2xl rounded-tr-none border border-white/15 bg-gradient-to-b from-[#23293a] via-[#131826] to-[#0b0f1b] shadow-[0_24px_50px_rgba(0,0,0,0.65)]" />
 
-                {/* Peeking 3 Fan-Out Cards Inside Folder */}
                 <div className="pointer-events-none absolute inset-x-4 bottom-8 top-6 flex items-end justify-center">
                   {folder.cards.map((card, ci) => {
                     const spreadX = ci === 0 ? -24 : ci === 2 ? 24 : 0
@@ -221,7 +216,6 @@ export function FolderShowcase3D({ onSelectTab }: FolderShowcase3DProps) {
                   })}
                 </div>
 
-                {/* Front Translucent Glass Pocket (Tilts open in 3D!) */}
                 <motion.div
                   animate={{
                     rotateX: isOpen ? -28 : 0,
@@ -231,7 +225,6 @@ export function FolderShowcase3D({ onSelectTab }: FolderShowcase3DProps) {
                   style={{ transformOrigin: 'bottom center', zIndex: 25 }}
                   className="absolute inset-x-0 bottom-0 h-[156px] rounded-2xl border border-white/18 bg-gradient-to-b from-white/[0.11] via-[#131929]/85 to-[#0b0f1b]/95 backdrop-blur-md shadow-[0_-4px_24px_rgba(0,0,0,0.35)] overflow-hidden"
                 >
-                  {/* Top bevel notch curve */}
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
                   <div className="flex h-full flex-col justify-between p-5">
                     <div className="flex items-center justify-between">
