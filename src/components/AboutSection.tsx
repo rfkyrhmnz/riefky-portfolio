@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowUpRight, Code2, Film, GraduationCap, MapPin, School } from 'lucide-react'
 import { EDUCATION_TIMELINE, PROFILE, PROGRAMMING_LANGUAGES } from '../data/portfolioData'
 import { SocialIcon } from './SocialIcon'
@@ -17,14 +17,36 @@ interface AboutSectionProps {
 
 export function AboutSection({ onGoToWork }: AboutSectionProps) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const portraitStageRef = useRef<HTMLDivElement>(null)
+
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
   })
 
-  // Smooth multi-depth parallax for background kinetic type & foreground cutout portrait
-  const bgTypeLeft = useTransform(scrollYProgress, [0, 1], ['-5%', '7%'])
-  const bgTypeRight = useTransform(scrollYProgress, [0, 1], ['7%', '-5%'])
+  // Dedicated scroll tracker for staggered Left -> Center / Right -> Center convergence behind portrait
+  const { scrollYProgress: rawPortraitProgress } = useScroll({
+    target: portraitStageRef,
+    offset: ['start 96%', 'center 52%'],
+  })
+  const smoothPortraitProgress = useSpring(rawPortraitProgress, {
+    stiffness: 115,
+    damping: 24,
+    mass: 0.45,
+  })
+
+  // Line 1 (ZRFKYYY): enters from LEFT -> CENTER
+  const line1X = useTransform(smoothPortraitProgress, [0, 0.52], ['-70%', '0%'])
+  const line1Opacity = useTransform(smoothPortraitProgress, [0, 0.34], [0, 1])
+
+  // Line 2 (MOTION): enters from RIGHT -> CENTER
+  const line2X = useTransform(smoothPortraitProgress, [0.2, 0.74], ['70%', '0%'])
+  const line2Opacity = useTransform(smoothPortraitProgress, [0.2, 0.56], [0, 1])
+
+  // Line 3 (DEV · VFX): enters from LEFT -> CENTER
+  const line3X = useTransform(smoothPortraitProgress, [0.38, 0.94], ['-70%', '0%'])
+  const line3Opacity = useTransform(smoothPortraitProgress, [0.38, 0.78], [0, 1])
+
   const portraitY = useTransform(scrollYProgress, [0, 1], ['22px', '-24px'])
 
   return (
@@ -73,33 +95,36 @@ export function AboutSection({ onGoToWork }: AboutSectionProps) {
 
         {/* Main 2-Column Living Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-12 sm:pt-16 items-center">
-          {/* LEFT (5 cols): Open Roto-Layer Parallax Portrait Stage (No cramped box, no radar rings!) */}
-          <div className="lg:col-span-5 relative flex items-end justify-center min-h-[370px] sm:min-h-[440px] overflow-hidden">
+          {/* LEFT (5 cols): Open Roto-Layer Parallax Portrait Stage */}
+          <div
+            ref={portraitStageRef}
+            className="lg:col-span-5 relative flex items-end justify-center min-h-[370px] sm:min-h-[440px] overflow-hidden"
+          >
             {/* Soft Volumetric Purple-Magenta Keylight behind subject */}
             <div className="pointer-events-none absolute top-[35%] left-1/2 -translate-x-1/2 h-64 w-64 rounded-full bg-gradient-to-tr from-purple-600/35 via-fuchsia-500/25 to-violet-400/20 blur-3xl animate-pulse-glow" />
 
-            {/* Oversized Sliding Kinetic Background Type Layer behind Cutout Portrait */}
+            {/* Scroll-Converging Staggered Kinetic Type Layer behind Cutout Portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-1.5 select-none overflow-hidden"
+              className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center gap-2 select-none overflow-hidden"
             >
               <motion.span
-                style={{ x: bgTypeLeft }}
-                className="font-display text-[78px] sm:text-[98px] font-extrabold leading-[0.88] tracking-tight text-purple-200/[0.06] whitespace-nowrap will-change-transform"
+                style={{ x: line1X, opacity: line1Opacity }}
+                className="font-display text-[56px] sm:text-[72px] lg:text-[76px] font-extrabold leading-[0.88] tracking-tight text-purple-200/[0.11] whitespace-nowrap will-change-transform"
               >
                 ZRFKYYY
               </motion.span>
               <motion.span
-                style={{ x: bgTypeRight }}
-                className="font-display text-[78px] sm:text-[98px] font-extrabold leading-[0.88] tracking-tight text-transparent whitespace-nowrap will-change-transform"
+                style={{ x: line2X, opacity: line2Opacity }}
+                className="font-display text-[56px] sm:text-[72px] lg:text-[76px] font-extrabold leading-[0.88] tracking-tight text-transparent whitespace-nowrap will-change-transform"
               >
-                <span style={{ WebkitTextStroke: '1.2px rgba(192,132,252,0.22)' }}>
+                <span style={{ WebkitTextStroke: '1.35px rgba(192,132,252,0.34)' }}>
                   MOTION
                 </span>
               </motion.span>
               <motion.span
-                style={{ x: bgTypeLeft }}
-                className="font-display text-[78px] sm:text-[98px] font-extrabold leading-[0.88] tracking-tight text-purple-200/[0.05] whitespace-nowrap will-change-transform"
+                style={{ x: line3X, opacity: line3Opacity }}
+                className="font-display text-[56px] sm:text-[72px] lg:text-[76px] font-extrabold leading-[0.88] tracking-tight text-purple-200/[0.1] whitespace-nowrap will-change-transform"
               >
                 DEV · VFX
               </motion.span>
