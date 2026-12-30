@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowUpRight, Code2, Play } from 'lucide-react'
+import { VIDEO_EDITS } from '../data/portfolioData'
 import { Magnetic } from './Magnetic'
 import { RollingText } from './RollingText'
 import type { PortfolioTab } from './AboutSection'
@@ -125,7 +126,7 @@ export function ShowreelBanner({ onSelectWork }: ShowreelBannerProps) {
                 >
                   <RollingText>
                     <Play className="w-3.5 h-3.5 fill-white" />
-                    Explore 7 Video Edits
+                    Explore {VIDEO_EDITS.length} Video Edits
                   </RollingText>
                 </button>
               </Magnetic>

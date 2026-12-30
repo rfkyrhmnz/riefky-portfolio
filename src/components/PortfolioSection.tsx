@@ -245,12 +245,12 @@ function VideoFrameCard({
                   </button>
                 </Magnetic>
                 <a
-                  href={edit.instagramUrl}
+                  href={edit.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-purple-400 hover:text-purple-200"
                 >
-                  Instagram
+                  {edit.platform}
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -278,10 +278,10 @@ function VideoFrameCard({
                 {edit.title}
               </h3>
               <a
-                href={edit.instagramUrl}
+                href={edit.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                title="Open on Instagram"
+                title={`Open on ${edit.platform}`}
                 className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-400 transition-all hover:border-purple-400 hover:bg-purple-600 hover:text-white"
               >
                 <ArrowUpRight className="w-4 h-4" />
@@ -315,12 +315,12 @@ function VideoFrameCard({
                 </RollingText>
               </button>
               <a
-                href={edit.instagramUrl}
+                href={edit.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-medium text-zinc-400 hover:text-purple-300 transition-colors"
               >
-                Open Reel →
+                {edit.platform === 'TikTok' ? 'Open TikTok →' : 'Open Reel →'}
               </a>
             </div>
           </div>
@@ -358,6 +358,11 @@ export function PortfolioSection({
       // Ignore clipboard failures
     }
   }
+
+  const amvGmvCount = VIDEO_EDITS.filter(
+    (v) => v.category.includes('GMV') || v.category.includes('AMV')
+  ).length
+  const motionCount = VIDEO_EDITS.length - amvGmvCount
 
   const filteredVideos = VIDEO_EDITS.filter((v) => {
     if (videoFilter === 'all') return true
@@ -655,8 +660,8 @@ export function PortfolioSection({
                     {(
                       [
                         { id: 'all', label: `All (${VIDEO_EDITS.length})` },
-                        { id: 'amv-gmv', label: 'AMV & GMV (4)' },
-                        { id: 'motion', label: 'Motion & Beat-Sync (3)' },
+                        { id: 'amv-gmv', label: `AMV & GMV (${amvGmvCount})` },
+                        { id: 'motion', label: `Motion & Beat-Sync (${motionCount})` },
                       ] as { id: VideoSubFilter; label: string }[]
                     ).map((f) => (
                       <button
@@ -931,7 +936,9 @@ export function PortfolioSection({
               transition={{ duration: 0.35, ease: MOTION_EASE }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-[#110c1d] text-white shadow-2xl border border-purple-300/20"
+              className={`relative w-full ${
+                selectedVideo.platform === 'TikTok' ? 'max-w-2xl' : 'max-w-lg'
+              } max-h-[90vh] overflow-y-auto rounded-3xl bg-[#110c1d] text-white shadow-2xl border border-purple-300/20`}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/10 bg-[#110c1d]/95 px-5 py-4 backdrop-blur-md">
                 <div>
@@ -953,11 +960,19 @@ export function PortfolioSection({
               </div>
 
               <div className="p-5">
-                <div className="relative h-[470px] sm:h-[520px] w-full overflow-hidden rounded-2xl border border-purple-300/20 bg-black">
+                <div
+                  className={`relative w-full overflow-hidden rounded-2xl border border-purple-300/20 bg-black ${
+                    selectedVideo.platform === 'TikTok'
+                      ? 'aspect-video min-h-[260px]'
+                      : 'h-[470px] sm:h-[520px]'
+                  }`}
+                >
                   <iframe
                     src={selectedVideo.embedUrl}
                     title={selectedVideo.title}
-                    className="h-full w-full bg-white"
+                    className={`h-full w-full ${
+                      selectedVideo.platform === 'TikTok' ? 'bg-black' : 'bg-white'
+                    }`}
                     allow="autoplay; encrypted-media; picture-in-picture"
                     allowFullScreen
                     loading="lazy"
@@ -981,12 +996,12 @@ export function PortfolioSection({
 
                 <div className="mt-5 pt-4 border-t border-white/10 flex justify-end">
                   <a
-                    href={selectedVideo.instagramUrl}
+                    href={selectedVideo.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition-all"
                   >
-                    Watch Full Resolution on Instagram
+                    Watch Full Resolution on {selectedVideo.platform}
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>

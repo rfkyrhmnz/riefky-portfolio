@@ -19,10 +19,11 @@ export interface VideoEditItem {
   id: string
   title: string
   category: string
-  format: 'Reel' | 'IGTV'
+  format: 'Reel' | 'IGTV' | 'TikTok'
+  platform: 'Instagram' | 'TikTok'
   description: string
   tags: string[]
-  instagramUrl: string
+  sourceUrl: string
   embedUrl: string
   thumbnail?: string
   previewVideo?: string
@@ -177,10 +178,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Call of Duty GMV Edit',
     category: 'GMV · Motion VFX',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'Game music video edit combining dynamic 3D camera sweeps, beat-synced transitions, velocity flow, and crisp visual effects compositing.',
     tags: ['GMV', 'After Effects', '3D Camera', 'Beat Sync'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/DbySj0eAhKj/?bqrl=MWx1ajd4cXgzanRxaA==',
     embedUrl: 'https://www.instagram.com/reel/DbySj0eAhKj/embed/',
     thumbnail: '/images/video-edit-1.jpg',
@@ -192,10 +194,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Kinetic Typography GMV',
     category: 'GMV · Text Motion',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'High-energy gaming music video combining bold animated typography, beat-synced text transitions, directional blur, and punchy gameplay cuts.',
     tags: ['GMV', 'After Effects', 'Kinetic Typography', 'Beat Sync'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/C1ejH_frBGR/?knvt=MWtlMGdwNGNoM25yZw==',
     embedUrl: 'https://www.instagram.com/reel/C1ejH_frBGR/embed/',
     thumbnail: '/images/video-edit-2.jpg',
@@ -207,10 +210,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Atmospheric AMV & Kinetic Lyrics',
     category: 'AMV · Kinetic Motion',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'Story-driven animated edit combining warm golden color grading, atmospheric bloom overlays, and smooth kinetic typography synced to the track.',
     tags: ['AMV', 'Alight Motion', 'Kinetic Text', 'Color Grading'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/DbtRP0GSaxw/?fqnt=MWc1MTlxMWhnNGlkbg==',
     embedUrl: 'https://www.instagram.com/reel/DbtRP0GSaxw/embed/',
     thumbnail: '/images/video-edit-3.jpg',
@@ -222,10 +226,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Free Fire Montage GMV',
     category: 'GMV · Impact & VFX',
     format: 'IGTV',
+    platform: 'Instagram',
     description:
       'Action-packed Free Fire gameplay montage featuring sharp headshot sync, red glow impact overlays, velocity ramping, and energetic transitions.',
     tags: ['GMV', 'Alight Motion', 'Gameplay Montage', 'Impact VFX'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/tv/CYXZbnepCY3/?jplx=NDhzbDhjNTBxczBk',
     embedUrl: 'https://www.instagram.com/tv/CYXZbnepCY3/embed/',
     thumbnail: '/images/video-edit-4.jpg',
@@ -233,14 +238,47 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     accent: 'from-slate-950 via-indigo-950 to-blue-700',
   },
   {
+    id: 'kinetic-polaroid-motion',
+    title: 'Kinetic Typography & Polaroid Motion',
+    category: 'Motion Graphics · Typography',
+    format: 'TikTok',
+    platform: 'TikTok',
+    description:
+      'After Effects motion graphics edit combining neon-glow kinetic typography, 3D floating Polaroid photo compositions, outline text layers, and tight beat-synced camera transitions.',
+    tags: ['After Effects', 'Motion Graphics', 'Kinetic Typography', '3D Camera'],
+    sourceUrl:
+      'https://www.tiktok.com/@rfkyrhmnz/video/7398083806126689542',
+    embedUrl: 'https://www.tiktok.com/player/v1/7398083806126689542',
+    thumbnail: '/images/video-edit-8.jpg',
+    previewVideo: '/videos/preview-8.mp4',
+    accent: 'from-purple-950 via-fuchsia-950 to-indigo-800',
+  },
+  {
+    id: 'scrapbook-collage-motion',
+    title: 'Editorial Collage & Scrapbook Motion',
+    category: 'Motion Graphics · Collage',
+    format: 'TikTok',
+    platform: 'TikTok',
+    description:
+      'Mixed-media After Effects motion graphics piece built with animated paper collage layers, framed portrait galleries, vintage travel ID layouts, light leaks, and smooth 3D camera pans.',
+    tags: ['After Effects', 'Motion Graphics', 'Mixed Media', 'Collage Animation'],
+    sourceUrl:
+      'https://www.tiktok.com/@rfkyrhmnz/video/7400608056477863174',
+    embedUrl: 'https://www.tiktok.com/player/v1/7400608056477863174',
+    thumbnail: '/images/video-edit-9.jpg',
+    previewVideo: '/videos/preview-9.mp4',
+    accent: 'from-indigo-950 via-purple-900 to-amber-900',
+  },
+  {
     id: 'workshop-kulit-jagung',
     title: 'Layered Motion Graphics Edit',
     category: 'Motion Graphics · Compositing',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'Motion graphics edit featuring layered double-exposure blends, animated vintage film overlays, and smooth visual transitions.',
     tags: ['Motion Graphics', 'Compositing', 'Film Overlay', 'Smooth Transitions'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/Da9iYxIPcZ2/?knvt=cWo5NTlhNGozd2R3',
     embedUrl: 'https://www.instagram.com/reel/Da9iYxIPcZ2/embed/',
     thumbnail: '/images/video-edit-5.jpg',
@@ -252,10 +290,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Social UI Motion Graphics',
     category: 'Motion Graphics · UI Animation',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'Motion graphics edit built around floating social-card UI layouts, smooth 3D camera keyframes, and clean layered transitions.',
     tags: ['Motion Graphics', 'UI Animation', '3D Camera', 'Keyframing'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/DbCsYL6Pdzw/?jplx=MWxsb2NxYTN2NndqZA==',
     embedUrl: 'https://www.instagram.com/reel/DbCsYL6Pdzw/embed/',
     thumbnail: '/images/video-edit-6.jpg',
@@ -267,10 +306,11 @@ export const VIDEO_EDITS: VideoEditItem[] = [
     title: 'Beat-Sync Velocity & VFX Edit',
     category: 'Velocity · Beat-Sync VFX',
     format: 'Reel',
+    platform: 'Instagram',
     description:
       'High-impact beat-synced velocity edit combining punchy bass-drop transitions, rhythmic camera shakes, glowing motion overlays, and dynamic masking.',
     tags: ['Beat Sync', 'Velocity Edit', 'Impact VFX', 'Motion Overlays'],
-    instagramUrl:
+    sourceUrl:
       'https://www.instagram.com/reel/DbXPdYnPUah/?bqrl=ajV5M3hqbmljMWR2',
     embedUrl: 'https://www.instagram.com/reel/DbXPdYnPUah/embed/',
     thumbnail: '/images/video-edit-7.jpg',
