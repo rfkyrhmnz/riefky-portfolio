@@ -105,6 +105,28 @@ export const PROFILE = {
 
 export const DEV_PROJECTS: DevProject[] = [
   {
+    id: 'sidewalk-sentinel',
+    title: 'Sidewalk Sentinel',
+    subtitle: 'Real-Time AI Sidewalk Monitoring & Violation Detector',
+    category: 'AI Computer Vision',
+    url: 'https://sidewalk-sentinel.cloud.run/',
+    hostBadge: 'Cloud Run',
+    shortDescription:
+      'A real-time computer vision web application that turns any laptop or smartphone camera into an automated sidewalk monitor, detecting illegal sidewalk parking and riding through YOLO11 vehicle detection and sidewalk segmentation.',
+    fullDescription:
+      'Sidewalk Sentinel transforms everyday device cameras into live AI-powered sidewalk monitors without requiring dedicated IP cameras or manual video uploads. Powered by YOLO11 and OpenCV image segmentation, it automatically maps sidewalk zones, distinguishes stationary sidewalk parking from moving vehicles riding onto sidewalks, captures annotated photo evidence, and synchronizes devices through QR linking and a responsive Liquid Glass PWA interface.',
+    highlights: [
+      'Real-time YOLO11 vehicle detection and automated sidewalk segmentation with manual zone controls',
+      'Distinguishes stationary sidewalk parking from moving vehicles riding onto sidewalks with annotated evidence capture',
+      'Responsive Liquid Glass PWA with QR phone camera linking, incident reporting, and Google Cloud Run deployment',
+    ],
+    techStack: ['Python', 'YOLO11 & OpenCV', 'Liquid Glass PWA', 'Cloud Run'],
+    accentFrom: '#38bdf8',
+    accentTo: '#8b5cf6',
+    previewImage: '/images/project-sidewalk-sentinel.png',
+    year: '2026',
+  },
+  {
     id: 'um-expo-campus',
     title: 'UM Expo Campus',
     subtitle: 'Interactive Campus Discovery Portal',
